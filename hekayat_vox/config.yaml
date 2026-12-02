@@ -1,0 +1,111 @@
+# hekayat_vox configuration
+# Every value here is a default. A config.yaml placed inside a project folder
+# only needs the keys you want to change; it is merged on top of this file.
+# Relative paths are resolved from the project folder first, then from the
+# hekayat_vox folder (so fonts/ works from anywhere).
+
+paths:
+  script: script.txt          # Arabic script, one scene per paragraph (blank line between scenes)
+  images: images              # scene_01.jpg, scene_02.jpg ... (jpg / jpeg / png / webp)
+  voice: voice.mp3            # narration
+  music: music.mp3            # optional background music (looped if shorter than the video)
+  whoosh: sfx/whoosh.wav      # optional transition sound
+  logo: logo.png              # optional channel logo (PNG with transparency)
+  output: output              # final videos, captions .srt and QA frames
+  work: work                  # intermediate files (safe to delete)
+
+output:
+  name: hekayat               # -> output/hekayat_16x9.mp4 and output/hekayat_9x16.mp4
+  formats: [landscape, vertical]   # landscape = 1920x1080 (16:9), vertical = 1080x1920 (9:16)
+  fps: 30
+  crf: 18                     # x264 quality (lower = better/larger). 16-20 is a good range
+  preset: medium              # x264 speed: veryfast | faster | fast | medium | slow
+  audio_bitrate: 192k
+  jobs: auto                  # how many scenes to render in parallel (auto = CPU cores / 2)
+  qa_frames: true             # save a contact sheet of caption frames to output/qa/
+
+transcription:
+  engine: auto                # auto | faster-whisper | whisper | proportional (no AI, timing by text length)
+  model: medium
+  language: ar
+  device: auto                # auto | cpu | cuda
+  prompt_with_script: true    # give the start of the script to whisper as a spelling hint
+
+motion:                       # Ken Burns
+  sequence: [zoom_in, zoom_out, pan_left, pan_right]   # repeated over the scenes
+  zoom: 1.12                  # zoom amount for zoom_in / zoom_out
+  pan_zoom: 1.15              # zoom held while panning (gives room to move)
+  easing: smooth              # linear | smooth
+  supersample: 3              # render the image N times bigger before moving it: higher = smoother, slower
+  focus: [0.5, 0.5]           # crop centre (x, y) used when the image aspect differs (the 9:16 smart crop)
+
+look:                         # dark documentary grade
+  contrast: 1.08
+  saturation: 0.80
+  brightness: -0.04
+  gamma: 0.96
+  vignette: 0.55              # 0 disables, ~0.4 subtle, ~0.8 heavy
+  grain: 8                    # film grain strength, 0 disables
+  fade_in: 0.6                # fade from black at the very start (seconds)
+  fade_out: 0.6               # fade to black at the very end
+
+transitions:
+  type: paper                 # fade | paper | alternate (fade, paper, fade ...) | cut
+  duration: 0.4
+  whoosh_db: -8               # whoosh volume
+  whoosh_offset: 0.0          # move the whoosh earlier (-) or later (+) in seconds
+
+captions:
+  font: fonts/Cairo-Bold.ttf  # also included: fonts/Cairo-Black.ttf, fonts/NotoKufiArabic-Bold.ttf
+  engine: auto                # auto | raqm (Pillow) | harfbuzz (uharfbuzz + freetype-py)
+  style: lines                # lines (a box behind each line, VOX-like) | box (one box) | shadow (no box)
+  text_color: "#FFFFFF"
+  box_color: "#0A0A0C"
+  box_opacity: 0.78
+  accent_color: "#F2C14E"     # thin bar at the right (reading start) of the caption, "" to disable
+  shadow_opacity: 0.55
+  max_lines: 2
+  line_spacing: 1.18
+  fade: 0.12                  # fade in/out at the start and end of a caption run (seconds)
+  min_duration: 0.7
+  hold_after_speech: 0.5      # keep the last caption of a scene up this long after the words end
+  strip_exclamation: false    # true removes "!" too ("!!" is always reduced to one)
+  landscape:
+    size: 56
+    max_chars: 64             # longer sentences are split into several captions
+    max_width: 1500           # px
+    bottom_margin: 95         # px from the bottom edge
+  vertical:
+    size: 64
+    max_chars: 40
+    max_width: 920
+    bottom_margin: 470        # keeps captions above the Shorts/Reels/TikTok buttons
+
+logo:
+  landscape: {width: 150, margin: 44}
+  vertical: {width: 130, margin: 56}
+  opacity: 0.88
+
+closing_card:
+  duration: 2.0
+  text: "الحلقة كاملة على القناة"
+  subtext: ""                 # optional second line, e.g. the channel name
+  font: fonts/Cairo-Black.ttf
+  background: "#0B0B0E"
+  text_color: "#FFFFFF"
+  accent_color: "#F2C14E"
+  landscape: {size: 92, logo_width: 240}
+  vertical: {size: 92, logo_width: 300}
+
+audio:
+  voice_db: 0
+  music_db: -22               # music level under the narration
+  ducking: true               # lower the music further while the voice speaks
+  duck_threshold: 0.025
+  duck_ratio: 5
+  duck_attack: 25             # ms
+  duck_release: 600           # ms
+  music_fade_in: 2.0
+  fade_out: 2.0               # final audio fade out (seconds)
+  loudnorm: true              # normalise the final mix
+  target_lufs: -14

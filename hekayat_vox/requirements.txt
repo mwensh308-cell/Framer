@@ -1,0 +1,6 @@
+PyYAML>=6
+Pillow>=10          # with raqm for Arabic shaping (Linux/macOS wheels usually have it)
+numpy
+faster-whisper>=1.0 # local, free whisper (CPU or CUDA)
+uharfbuzz           # fallback Arabic shaping when Pillow has no raqm (e.g. Windows)
+freetype-py
