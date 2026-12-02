@@ -2,14 +2,16 @@
 <html lang="en" dir="ltr" class="boot">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07090f">
   <title>Wensh Dashboard</title>
   <!-- Inline favicon so the browser never requests a missing file -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='2' transform='rotate(45 8 8)' fill='%2322d3ee'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Scanlines, slow scan band and vignette over everything -->
   <div class="crt" aria-hidden="true"></div>
 
   <div class="app" id="app">
@@ -21,19 +23,61 @@
         <span class="brand-name">WENSH</span>
         <span class="brand-sep">/</span>
         <span class="brand-title" data-i18n="appTitle">DECISION PIPELINE</span>
-        <span class="version">v2.0.0</span>
+        <span class="version">v2.1.0</span>
       </div>
       <div class="header-right">
         <button class="lang-btn" id="langBtn" type="button" title="English / العربية (L)">
           <span data-lang="en">EN</span><span class="lang-sep">|</span><span data-lang="ar">ع</span>
         </button>
-        <span class="handle">@wensh</span>
+        <a class="ig" href="https://instagram.com/systemtmam" target="_blank" rel="noopener noreferrer" aria-label="Instagram @systemtmam">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="ig-dot" cx="17.3" cy="6.7" r="1.1"/></svg>
+          <span>@systemtmam</span>
+        </a>
       </div>
     </header>
 
-    <!-- ============ HERO: case + odometer ============ -->
-    <section class="hero panel boot-in" style="--i:1">
-      <div class="case-block">
+    <!-- ============ NODE GRAPH (hero) ============ -->
+    <main class="graph-panel panel boot-in" style="--i:1">
+      <div class="graph-head">
+        <div class="graph-head-left">
+          <span class="live"><i class="live-dot"></i><span id="liveLabel">live</span></span>
+          <span class="sys" id="sys"><i></i><span id="sysLabel">nominal</span></span>
+        </div>
+        <span class="route"><span data-i18n="route">route</span>: <b id="routeLabel">—</b></span>
+      </div>
+      <div class="stage" id="stage">
+        <!-- Back layer: connectors -->
+        <svg class="layer" id="graphBack" preserveAspectRatio="none" aria-hidden="true">
+          <g id="edges"></g>
+        </svg>
+        <!-- Middle layer: bloom, light pulses, sparks, dust (canvas, additive blending) -->
+        <canvas class="layer" id="fx" aria-hidden="true"></canvas>
+        <!-- Front layer: edge labels, nodes, classifier readouts -->
+        <svg class="layer" id="graphFront" preserveAspectRatio="none" role="img" aria-label="Decision pipeline node graph">
+          <defs>
+            <linearGradient id="beamGrad" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#ff3b5c" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="#ff3b5c" stop-opacity="0.6"/>
+              <stop offset="1" stop-color="#ff3b5c" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="sheen" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.08"/>
+              <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="gateClip"><path id="gateClipPath"/></clipPath>
+          </defs>
+          <g id="labels"></g>
+          <g id="nodes"></g>
+          <g id="readouts"></g>
+        </svg>
+      </div>
+    </main>
+
+    <!-- ============ SIDE COLUMN (right on desktop) ============ -->
+    <aside class="side">
+
+      <!-- Case + total -->
+      <section class="hero panel boot-in" style="--i:2">
         <div class="eyebrow">
           <span data-i18n="case">case</span>
           <span class="num case-num"><b id="caseNum">01</b><span class="muted">/<span id="caseTotal">12</span></span></span>
@@ -46,113 +90,87 @@
           <span class="source-chip num" id="source">—</span>
           <span class="detail-text" id="caseDetail"></span>
         </div>
-      </div>
-      <div class="total-block">
-        <div class="eyebrow" data-i18n="total">total decisions</div>
-        <div class="odometer" id="odometer" aria-hidden="true"></div>
-        <span class="sr-only" id="totalText"></span>
-        <div class="total-foot">
-          <span class="delta"><span class="num" id="delta">+0</span> <span data-i18n="thisCase">this case</span></span>
-          <svg class="spark" id="sparkDelta" viewBox="0 0 96 22" preserveAspectRatio="none" aria-hidden="true">
-            <path class="spark-area"/><path class="spark-line"/><circle class="spark-dot" r="2"/>
-          </svg>
+        <div class="hero-total">
+          <div class="total-left">
+            <div class="eyebrow" data-i18n="total">total decisions</div>
+            <div class="odometer" id="odometer" aria-hidden="true"></div>
+            <span class="sr-only" id="totalText"></span>
+          </div>
+          <div class="total-right">
+            <span class="delta"><span class="num" id="delta">+0</span> <span data-i18n="thisCase">this case</span></span>
+            <svg class="spark" id="sparkDelta" viewBox="0 0 96 22" preserveAspectRatio="none" aria-hidden="true">
+              <path class="spark-area"/><path class="spark-line"/><circle class="spark-dot" r="2"/>
+            </svg>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ STATS ============ -->
-    <section class="stats boot-in" style="--i:2">
-      <div class="stat panel">
-        <div class="eyebrow" data-i18n="latency">latency</div>
-        <div class="stat-row">
-          <div class="stat-val"><span class="num" id="latency">256</span><small>ms</small></div>
-          <svg class="spark" id="sparkLatency" viewBox="0 0 96 22" preserveAspectRatio="none" aria-hidden="true">
-            <path class="spark-area"/><path class="spark-line"/><circle class="spark-dot" r="2"/>
-          </svg>
+      <!-- Stats -->
+      <section class="stats boot-in" style="--i:3">
+        <div class="stat panel">
+          <div class="eyebrow" data-i18n="latency">latency</div>
+          <div class="stat-row">
+            <div class="stat-val"><span class="num" id="latency">—</span><small>ms</small></div>
+            <svg class="spark" id="sparkLatency" viewBox="0 0 96 22" preserveAspectRatio="none" aria-hidden="true">
+              <path class="spark-area"/><path class="spark-line"/><circle class="spark-dot" r="2"/>
+            </svg>
+          </div>
         </div>
-      </div>
-      <div class="stat panel">
-        <div class="eyebrow" data-i18n="cost">cost / case</div>
-        <div class="stat-val"><span class="num" id="cost">$0.42</span></div>
-        <div class="stat-sub" data-i18n="costSub">fixed · per case</div>
-      </div>
-      <div class="stat stat-conf panel">
-        <svg class="gauge" id="gauge" viewBox="0 0 120 66" aria-hidden="true">
-          <g id="gaugeTicks"></g>
-          <path class="gauge-track" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
-          <path class="gauge-fill" id="gaugeFill" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
-          <line class="gauge-threshold" x1="73.3" y1="19.1" x2="77.6" y2="5.8"/>
-          <line class="gauge-needle" id="gaugeNeedle" x1="60" y1="60" x2="60" y2="20"/>
-          <circle class="gauge-hub" cx="60" cy="60" r="3"/>
-        </svg>
-        <div class="conf-col">
-          <div class="eyebrow" data-i18n="confidence">confidence</div>
-          <div class="stat-val"><span class="num" id="conf">—</span></div>
-          <span class="tag" id="tag"></span>
+        <div class="stat panel">
+          <div class="eyebrow" data-i18n="cost">cost / case</div>
+          <div class="stat-val"><span class="num" id="cost">$0.42</span></div>
+          <div class="stat-sub"><span data-i18n="avg">avg</span> <span class="num" id="costAvg">$0.42</span></div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ NODE GRAPH ============ -->
-    <main class="graph-panel panel boot-in" style="--i:3">
-      <div class="graph-head">
-        <div class="graph-head-left">
-          <span class="live"><i class="live-dot"></i><span id="liveLabel">live</span></span>
-          <span class="sys" id="sys"><i></i><span id="sysLabel">nominal</span></span>
+        <div class="stat stat-conf panel">
+          <div class="conf-top">
+            <svg class="gauge" id="gauge" viewBox="0 0 120 66" aria-hidden="true">
+              <g id="gaugeTicks"></g>
+              <path class="gauge-track" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
+              <path class="gauge-fill" id="gaugeFill" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
+              <!-- 0.75 pass threshold sits at the top of the arc (range 0.50 to 1.00) -->
+              <line class="gauge-threshold" x1="60" y1="17" x2="60" y2="3"/>
+              <line class="gauge-needle" id="gaugeNeedle" x1="60" y1="60" x2="60" y2="20"/>
+              <circle class="gauge-hub" cx="60" cy="60" r="3"/>
+            </svg>
+            <div class="conf-col">
+              <div class="eyebrow" data-i18n="confidence">confidence</div>
+              <div class="stat-val"><span class="num" id="conf">—</span></div>
+              <span class="tag" id="tag"></span>
+            </div>
+          </div>
+          <div class="conf-spark-row">
+            <span class="mini-label" data-i18n="last12">last 12</span>
+            <svg class="conf-spark" id="sparkConf" aria-hidden="true">
+              <line class="conf-threshold" id="confThreshold"/>
+              <path class="conf-line" id="confLine"/>
+              <g id="confDots"></g>
+            </svg>
+          </div>
         </div>
-        <span class="route"><span data-i18n="route">route</span>: <b id="routeLabel">—</b></span>
-      </div>
-      <div class="stage" id="stage">
-        <!-- Back layer: connectors -->
-        <svg class="layer" id="graphBack" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <g id="edges"></g>
-        </svg>
-        <!-- Middle layer: light pulses, sparks, dust (canvas, additive blending) -->
-        <canvas class="layer" id="fx" aria-hidden="true"></canvas>
-        <!-- Front layer: nodes and readouts -->
-        <svg class="layer" id="graphFront" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Decision pipeline node graph">
-          <defs>
-            <filter id="bloom" x="-40%" y="-90%" width="180%" height="280%">
-              <feGaussianBlur stdDeviation="10"/>
-            </filter>
-            <linearGradient id="beamGrad" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="#ff3b5c" stop-opacity="0"/>
-              <stop offset="0.5" stop-color="#ff3b5c" stop-opacity="0.55"/>
-              <stop offset="1" stop-color="#ff3b5c" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="sheen" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/>
-              <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
-            </linearGradient>
-            <clipPath id="gateClip"><path id="gateClipPath"/></clipPath>
-          </defs>
-          <g id="nodes"></g>
-          <g id="readouts"></g>
-        </svg>
-      </div>
-    </main>
+      </section>
 
-    <!-- ============ EVENT LOG ============ -->
-    <section class="log panel boot-in" style="--i:4" id="log" aria-live="polite"></section>
+      <!-- Event log -->
+      <section class="log panel boot-in" style="--i:4" id="log" aria-live="polite"></section>
 
-    <!-- ============ CONTROLS + TIMELINE ============ -->
-    <footer class="controls boot-in" style="--i:5">
-      <div class="buttons">
-        <button class="ctrl ctrl-primary" id="playBtn" type="button" title="Pause / play (Space)">
-          <svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
-          <svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5z"/></svg>
-          <span id="playLabel">pause</span>
-        </button>
-        <button class="ctrl" id="nextBtn" type="button" title="Next case (→)">
-          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.6v10.8a.6.6 0 0 0 .9.5l7-5.4a.6.6 0 0 0 0-1l-7-5.4a.6.6 0 0 0-.9.5z"/><rect x="11.5" y="2.5" width="2" height="11" rx="1"/></svg>
-          <span data-i18n="next">next</span>
-        </button>
-        <button class="ctrl" id="speedBtn" type="button" title="Speed (S)">
-          <span data-i18n="speed">speed</span> <b class="num" id="speedLabel">1×</b>
-        </button>
-      </div>
-      <div class="timeline" id="timeline" role="group" aria-label="Cases"></div>
-    </footer>
+      <!-- Controls + timeline -->
+      <footer class="controls boot-in" style="--i:5">
+        <div class="buttons">
+          <button class="ctrl ctrl-primary" id="playBtn" type="button" title="Pause / play (Space)">
+            <svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+            <svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5z"/></svg>
+            <span id="playLabel">pause</span>
+          </button>
+          <button class="ctrl" id="nextBtn" type="button" title="Next case (→)">
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.6v10.8a.6.6 0 0 0 .9.5l7-5.4a.6.6 0 0 0 0-1l-7-5.4a.6.6 0 0 0-.9.5z"/><rect x="11.5" y="2.5" width="2" height="11" rx="1"/></svg>
+            <span data-i18n="next">next</span>
+          </button>
+          <button class="ctrl" id="speedBtn" type="button" title="Speed (S)">
+            <span data-i18n="speed">speed</span> <b class="num" id="speedLabel">1×</b>
+          </button>
+        </div>
+        <div class="timeline" id="timeline" role="group" aria-label="Cases"></div>
+      </footer>
+    </aside>
   </div>
 
   <script src="script.js"></script>
