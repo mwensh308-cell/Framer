@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Wensh Dashboard</title>
+  <!-- Inline favicon so the browser never requests a missing file -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='2' transform='rotate(45 8 8)' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ============ HEADER ============ -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">WENSH</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-title" data-i18n="appTitle">DECISION PIPELINE</span>
+        <span class="version">v1.0.0</span>
+      </div>
+      <div class="header-right">
+        <button class="lang-btn" id="langBtn" type="button" title="English / العربية (L)">
+          <span data-lang="en">EN</span><span class="lang-sep">|</span><span data-lang="ar">ع</span>
+        </button>
+        <span class="handle">@wensh</span>
+      </div>
+    </header>
+
+    <!-- ============ TOP BAR: case + big counter ============ -->
+    <section class="topbar panel">
+      <div class="case-block">
+        <div class="eyebrow">
+          <span data-i18n="case">case</span>
+          <span class="num case-num"><b id="caseNum">01</b><span class="muted">/<span id="caseTotal">12</span></span></span>
+        </div>
+        <div class="case-title" id="caseTitle">—</div>
+        <div class="case-detail" id="caseDetail"></div>
+        <div class="case-dots" id="caseDots" aria-hidden="true"></div>
+      </div>
+      <div class="total-block">
+        <div class="eyebrow" data-i18n="total">total decisions</div>
+        <div class="total num" id="total">0</div>
+        <div class="total-delta"><span class="num" id="delta">+0</span> <span data-i18n="thisCase">this case</span></div>
+      </div>
+    </section>
+
+    <!-- ============ FIXED STATS ============ -->
+    <section class="stats">
+      <div class="stat panel">
+        <div class="eyebrow" data-i18n="latency">latency</div>
+        <div class="stat-val"><span class="num" id="latency">256</span><small>ms</small></div>
+      </div>
+      <div class="stat panel">
+        <div class="eyebrow" data-i18n="cost">cost / case</div>
+        <div class="stat-val"><span class="num" id="cost">$0.42</span></div>
+      </div>
+      <div class="stat stat-conf panel">
+        <div class="eyebrow" data-i18n="confidence">confidence</div>
+        <div class="stat-val">
+          <span class="num" id="conf">—</span>
+          <span class="tag" id="tag"></span>
+        </div>
+        <div class="meter" aria-hidden="true"><i id="meterFill"></i><b class="meter-threshold"></b></div>
+      </div>
+    </section>
+
+    <!-- ============ NODE GRAPH ============ -->
+    <main class="graph-panel panel">
+      <div class="graph-head">
+        <span class="live"><i class="live-dot"></i><span id="liveLabel">live</span></span>
+        <span class="route"><span data-i18n="route">route</span>: <b id="routeLabel">—</b></span>
+      </div>
+      <svg id="graph" viewBox="0 0 600 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Decision pipeline node graph">
+        <defs>
+          <!-- Soft bloom used behind lit nodes (static, so cheap) -->
+          <filter id="bloom" x="-40%" y="-80%" width="180%" height="260%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+          <!-- Pulse glows: radial gradients instead of filters keep each frame cheap -->
+          <radialGradient id="pulseGrad">
+            <stop offset="0" class="stop-accent" stop-opacity="0.95"/>
+            <stop offset="0.45" class="stop-accent" stop-opacity="0.35"/>
+            <stop offset="1" class="stop-accent" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="pulseGradRed">
+            <stop offset="0" class="stop-fail" stop-opacity="0.95"/>
+            <stop offset="0.45" class="stop-fail" stop-opacity="0.35"/>
+            <stop offset="1" class="stop-fail" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g id="edges"></g>
+        <g id="pulses"></g>
+        <g id="nodes"></g>
+      </svg>
+    </main>
+
+    <!-- ============ EVENT LOG ============ -->
+    <section class="log panel" id="log" aria-live="polite"></section>
+
+    <!-- ============ CONTROLS ============ -->
+    <footer class="controls">
+      <button class="ctrl ctrl-primary" id="playBtn" type="button" title="Pause / play (Space)">
+        <svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+        <svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5z"/></svg>
+        <span id="playLabel">pause</span>
+      </button>
+      <button class="ctrl" id="nextBtn" type="button" title="Next case (→)">
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.6v10.8a.6.6 0 0 0 .9.5l7-5.4a.6.6 0 0 0 0-1l-7-5.4a.6.6 0 0 0-.9.5z"/><rect x="11.5" y="2.5" width="2" height="11" rx="1"/></svg>
+        <span data-i18n="next">next</span>
+      </button>
+      <button class="ctrl" id="speedBtn" type="button" title="Speed (S)">
+        <span data-i18n="speed">speed</span> <b class="num" id="speedLabel">1×</b>
+      </button>
+      <span class="hint num">space · → · s · l</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
