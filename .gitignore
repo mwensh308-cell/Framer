@@ -65,3 +65,9 @@ Icon
 /extras/Studio.framer/framer/design.vekter
 yarn-error.log
 /extras/Studio.framer/framer/version
+
+# Shorts pipeline scratch and media (kept local)
+work/*
+!work/font_test.sh
+input/
+output/
