@@ -1,0 +1,15 @@
+{
+  "title": "مين مع مين؟",
+  "people": [
+    {"id": "nasser", "name": "ناصر", "initials": "ن"},
+    {"id": "rifai", "name": "رفاعي", "initials": "ر"},
+    {"id": "nemr", "name": "عصام النمر", "initials": "ع"},
+    {"id": "badr", "name": "بدر", "initials": "ب"}
+  ],
+  "links": [
+    {"from": "nasser", "to": "rifai", "label": "أخ", "kind": "friend"},
+    {"from": "nasser", "to": "nemr", "label": "عدو", "kind": "enemy"},
+    {"from": "rifai", "to": "nemr", "label": "عدو", "kind": "enemy"},
+    {"from": "nasser", "to": "badr", "label": "شريك", "kind": "partner"}
+  ]
+}
