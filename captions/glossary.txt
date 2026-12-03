@@ -1,0 +1,10 @@
+# Glossary: one term per line (names, places, slang). Lines starting with # are ignored.
+# These are passed to Whisper as initial_prompt so it spells them right.
+# Keep it short (a few dozen terms); a very long prompt can make Whisper repeat itself.
+ناصر الدسوقي
+مايكل كورليوني
+رفاعي
+كاي
+وكيل نيابة
+الأسطورة
+الأب الروحي
