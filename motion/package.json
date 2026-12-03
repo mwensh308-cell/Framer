@@ -1,0 +1,23 @@
+{
+  "name": "hikayat-la-motion",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Story output/ep.mp4 --log=error --codec=h264 --pixel-format=yuv420p --color-space=bt709 --audio-codec=aac --concurrency=4",
+    "typecheck": "tsc --noEmit",
+    "demo-media": "bash scripts/make_demo_media.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

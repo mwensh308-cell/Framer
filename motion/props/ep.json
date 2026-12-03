@@ -1,0 +1,12 @@
+{
+  "bgVideo": "demo/bg.mp4",
+  "voiceover": "demo/voice.wav",
+  "captions": "demo/captions.json",
+  "showSafeZone": false,
+  "overlays": [
+    {"type": "hook", "from": 0, "to": 75, "props": {"text": "واحد سمع «لأ».. وواحد قالها", "highlightWords": ["قالها"]}},
+    {"type": "lowerThird", "from": 120, "props": {"title": "مايكل كورليوني", "subtitle": "«الأب الروحي» — 1972", "holdSec": 3}},
+    {"type": "counter", "from": 300, "to": 400, "props": {"from": 1972, "to": 2016, "separator": false, "label": "وبعدها بـ 44 سنة… في مصر"}},
+    {"type": "endCard", "props": {"text": "اشترك عشان تلحق الحلقة الجاية", "buttonText": "اشترك"}}
+  ]
+}
