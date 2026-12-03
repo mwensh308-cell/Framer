@@ -71,3 +71,4 @@ work/*
 !work/font_test.sh
 input/
 output/
+tools/.venv-ae/
