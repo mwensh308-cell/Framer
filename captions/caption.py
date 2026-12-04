@@ -3,12 +3,12 @@
 
   transcribe <input> [--out DIR] [--model medium] [--beam 5]
       ffmpeg -> 16 kHz mono wav -> faster-whisper (ar, word timestamps, VAD, glossary as initial_prompt)
-      writes words.json, transcript.txt, captions.ass (+ words_orig.json, audio.wav, meta.json)
+      writes words.json, transcript.txt, captions.ass, captions.srt (+ words_orig.json, audio.wav, meta.json)
   apply_edits [--out DIR]
       realigns your corrected transcript.txt to the original word timings (difflib), then rewrites
       words.json and captions.ass. Line breaks you make in transcript.txt become caption breaks.
   ass [--out DIR]
-      rebuild captions.ass from words.json only.
+      rebuild captions.ass + captions.srt from words.json only.
 """
 import argparse, difflib, json, os, re, subprocess, sys, time
 from pathlib import Path
@@ -95,9 +95,23 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},Caption,,0,0,0,,‏" + " ".join(parts))
     Path(path).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
+def write_srt(words, lines, path):
+    # Plain SRT (no styling) for NLEs such as DaVinci Resolve; same line breaks and timings as the .ass.
+    def t(x):
+        ms = int(round(max(0, x) * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s_, ms = divmod(ms, 1000)
+        return f"{h:02d}:{m:02d}:{s_:02d},{ms:03d}"
+    out = []
+    for li, ix in enumerate(lines):
+        st = words[ix[0]]['start']
+        nxt = words[lines[li+1][0]]['start'] if li + 1 < len(lines) else words[ix[-1]]['end'] + 0.5
+        en = min(nxt, words[ix[-1]]['end'] + 0.5)
+        out.append(f"{li+1}\n{t(st)} --> {t(en)}\n\u200f" + " ".join(words[j]['text'] for j in ix) + "\n")
+    Path(path).write_text("\n".join(out), encoding="utf-8")
+
 def save_all(out, words, lines):
     (out / 'words.json').write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding='utf-8')
     write_ass(words, lines, out / 'captions.ass')
+    write_srt(words, lines, out / 'captions.srt')
 
 def print_numbered(out):
     print("\n--- transcript.txt (edit this file, keep one caption line per line) ---")

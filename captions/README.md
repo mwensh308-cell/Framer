@@ -5,14 +5,14 @@ several times slower than real time). Language `ar`, word timestamps, VAD, `glos
 
 ```bash
 ./setup.sh                                            # once: local venv in .venv
-./transcribe.sh ../input/voice.mp4                    # -> out/voice/{words.json, transcript.txt, captions.ass}
+./transcribe.sh ../input/voice.mp4                    # -> out/voice/{words.json, transcript.txt, captions.ass, captions.srt}
 #    edit out/voice/transcript.txt (fix words; one caption line per line — your line breaks are kept)
 ./apply_edits.sh out/voice                            # realign edits to the original timings, rebuild json + ass
 ../tools/burn_subs.sh video.mp4 out/voice/captions.ass ../output/final.mp4
 ```
 Options: `./transcribe.sh in.mp4 out/dir --beam 1` (2x faster, slightly less accurate), `--model small`.
 
-Files per run (out/<name>/): `words.json` ([{text,start,end}] s), `transcript.txt`, `captions.ass`,
+Files per run (out/<name>/): `words.json` ([{text,start,end}] s), `transcript.txt`, `captions.ass`, `captions.srt` (plain SRT for Resolve/Premiere),
 plus `words_orig.json` (untouched ASR timings used by apply_edits), `audio.wav` (16 kHz mono), `meta.json` (RTF).
 
 captions.ass: 1080x1920, Cairo Bold 78, white + 6 px black outline, MarginV 420, alignment 2, RTL
