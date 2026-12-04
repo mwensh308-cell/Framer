@@ -74,3 +74,5 @@ output/
 tools/.venv-ae/
 3d/pylib/
 3d/__pycache__/
+.cache/
+out/
