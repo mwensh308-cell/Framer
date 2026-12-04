@@ -77,3 +77,10 @@ tools/.venv-ae/
 .cache/
 out/
 assets/photo/
+
+# fetch_url.py downloads: media stays local, the licence evidence (.info.json, .licence.txt) is committed
+assets/video/**/*.mp4
+assets/video/**/*.webm
+assets/video/**/*.mkv
+assets/video/**/*.m4a
+assets/video/**/*.part

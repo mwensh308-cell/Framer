@@ -1,0 +1,3 @@
+# My own YouTube channel(s): one channel ID (UC...) or @handle per line.
+# fetch_url.py downloads any upload from these channels without a Creative Commons check.
+# Only list channels you own.

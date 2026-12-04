@@ -1,0 +1,6 @@
+url: https://archive.org/details/king-tuts-tomb-1950
+why: Public-domain 1950 archive.org footage for the Tutankhamun short
+licence: Public domain
+licence_url: https://creativecommons.org/publicdomain/mark/1.0/
+evidence: archive.org collection ['feature_films_unsorted', 'feature_films', 'moviesandfilms'], licenseurl "https://creativecommons.org/publicdomain/mark/1.0/"
+checked: 2026-12-04T01:57:27
