@@ -76,3 +76,4 @@ tools/.venv-ae/
 3d/__pycache__/
 .cache/
 out/
+assets/photo/
