@@ -220,7 +220,16 @@ def main():
             # Wikimedia's standard thumbnail: the 2x responsive rendition (3840 px) when the original is that big,
             # else the 1x one (1920 px). Used with --thumb, or when originals are rate-limited (see fetch()).
             resp = ii.get('responsiveUrls') or {}
-            rendition = re.sub(r'\?utm_.*$', '', resp.get('2') or ii.get('thumburl') or row['url'])
+            scaled = [re.sub(r'\?utm_.*$', '', u) for u in (resp.get('2'), ii.get('thumburl')) if u and '/thumb/' in u]
+            if not scaled:
+                # original narrower than the requested size: the API hands back the original URL. Build the
+                # largest standard thumbnail width that is still smaller than the original (w.wiki/GHai).
+                m = re.match(r'https://upload\.wikimedia\.org/wikipedia/commons/(\w/\w\w)/([^?]+)', row['url'])
+                sw = next((s for s in (2560, 1920, 1280, 960, 500) if s < wdt), None)
+                if m and sw:
+                    scaled = [f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{m.group(1)}/{m.group(2)}/'
+                              f'{sw}px-{m.group(2)}']
+            rendition = scaled[0] if scaled else row['url']
             use_thumb = a.thumb or ORIGINALS_BLOCKED[0]
             src = rendition if use_thumb else row['url']
             out_ext = 'jpg' if ext in ('jpeg', 'jpe') else ext
