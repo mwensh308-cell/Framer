@@ -39,9 +39,46 @@ for i, part in enumerate(parts):
         sec["md"] = body.strip()
     sections.append(sec)
 
-out = {"title": title, "subtitle": subtitle, "note": note, "sections": sections}
+lines = src.split("\n")
+
+
+def under(word):
+    """Lines of the "### " section whose heading contains word."""
+    start = next(i for i, l in enumerate(lines) if l.startswith("### ") and word in l)
+    end = next((j for j in range(start + 1, len(lines)) if lines[j].startswith(("## ", "### "))), len(lines))
+    return lines[start + 1:end]
+
+
+numbered = re.compile(r"^\d+\. ")
+rules = 0
+for i, line in enumerate(lines):
+    # a bold line that announces rules, followed by a numbered list
+    if re.fullmatch(r"\*\*[^*]*قواعد[^*]*\*\*", line.strip()):
+        j = i + 1
+        while j < len(lines) and not lines[j].strip():
+            j += 1
+        while j < len(lines) and numbered.match(lines[j]):
+            rules += 1
+            j += 1
+
+pdf = ROOT / "machiavelli-trend-book.pdf"
+stats = {
+    "chapters": sum(1 for s in sections if s["id"].startswith("ch")),
+    "minutes": sum(s["minutes"] for s in sections),
+    "words": len(re.findall(r"\S+", src)),
+    "rules": rules,
+    "signs": sum(1 for l in under("علامات") if l.startswith("- ")),
+    "quotes": sum(1 for l in under("عبارات") if l.startswith("- ")),
+    "dates": sum(1 for l in under("خط زمني") if re.match(r"^\| *\d{4}", l)),
+    "questions": sum(1 for l in under("أسئلة") if numbered.match(l)),
+}
+if pdf.exists():
+    stats["pages"] = len(re.findall(rb"/Type\s*/Page[^s]", pdf.read_bytes()))
+
+out = {"title": title, "subtitle": subtitle, "note": note, "stats": stats, "sections": sections}
 (ROOT / "site" / "book.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8"
 )
 total = sum(s["minutes"] for s in sections)
 print(f"{len(sections)} sections, {total} min total, free: {[s['id'] for s in sections if s['free']]}")
+print("stats:", stats)
