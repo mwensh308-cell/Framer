@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميكافيلي في زمن التريند</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sharp, playful book launch that makes a 500-year-old political thinker feel like today's trend
+   IDEA the Renaissance balance scale: the lion and the fox from «الأمير» ch.18 weighed against each other under a Florentine arch
+   PICTURE a gold scale that tilts as the visitor answers «أسد ولا تعلب؟», a geometric lion on one pan and a fox on the other
+   COLOUR Florentine red fields, gold for the scale and actions, fox orange; white reading ground; night is the same red, deeper
+   TYPE Reem Kufi (geometric kufic) for headings + IBM Plex Sans Arabic for UI + Noto Naskh Arabic for reading the book
+   LAYOUT title across the top, scale beside the quiz card; phone: title, scale, quiz */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140b0c);--ink:light-dark(#1d1112,#f3e9e6);--mute:light-dark(#6a5556,#b9a4a1);--line:light-dark(#eadcda,#3a2627);--soft:light-dark(#f8f1ef,#1e1213);--r:light-dark(#7c1518,#5a0f13);--r2:light-dark(#5e0f12,#410a0d);--on:#fbf1ec;--onm:#e7c6be;--gold:#f0b53a;--goldi:#2a1700;--fox:#e2622b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+body.noscroll{overflow:hidden}
+a{color:inherit}
+svg{max-width:100%}
+h1,h2,h3{margin:0;font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.3;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+[hidden]{display:none!important}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--mute);max-width:62ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid transparent;font:700 16px/1.2 "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.gold{background:var(--gold);color:var(--goldi)}
+.btn.gold:hover{background:#ffc657}
+.btn.line{border-color:currentColor;background:transparent;color:inherit}
+.btn.line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--r);color:var(--on);border-bottom:1px solid #ffffff1f}
+.top .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw)}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Reem Kufi",sans-serif;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{flex:none;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--onm);font-weight:500}
+.nav a:hover{color:var(--on);background:#ffffff14}
+.top .btn{min-height:42px;padding:8px 18px}
+/* hero */
+.hero{background:var(--r);color:var(--on);padding-top:clamp(28px,4vw,52px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"t t" "p q";gap:clamp(20px,3vw,40px)}
+.ht{grid-area:t;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 48px}
+.ht h1{font-size:clamp(42px,6.2vw,84px);line-height:1.25;max-width:12ch}
+.ht p{font-size:clamp(17px,1.6vw,20px);color:var(--onm);max-width:36ch;padding-bottom:.5em}
+.ht p b{color:var(--on)}
+.hp{grid-area:p;display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;flex:1;min-height:300px;border-radius:24px;background:linear-gradient(180deg,var(--r2),color-mix(in srgb,var(--r2) 60%,var(--r)));overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tally{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-weight:700}
+.tally span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tally i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.quiz{grid-area:q;background:var(--r2);border-radius:24px;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:14px}
+.qn{color:var(--onm);font-weight:500;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:6px;border-radius:3px;background:#ffffff2e}
+.dots i.on{background:var(--gold)}
+.quiz h3{font:700 clamp(20px,1.9vw,24px)/1.55 "IBM Plex Sans Arabic",sans-serif}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:start;background:#ffffff10;color:var(--on);border:1.5px solid #ffffff30;border-radius:14px;padding:12px 16px;font:500 16px/1.55 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;min-height:48px}
+.opt:hover{background:#ffffff1f;border-color:#ffffff60}
+.opt.picked{background:var(--gold);color:var(--goldi);border-color:var(--gold)}
+.qnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qnav .btn{min-height:44px;padding:8px 16px}
+.rt{font-size:clamp(34px,3.6vw,46px)!important;color:var(--gold)}
+.quiz .row{display:flex;flex-wrap:wrap;gap:10px}
+.quiz .note{color:var(--onm)}
+/* inside: table of contents */
+.toc-list{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid var(--ink)}
+.toc-list li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.toc-list .lb{color:var(--mute);font-weight:500}
+.toc-list h3{font-size:clamp(22px,2.4vw,30px)}
+.toc-list p{color:var(--mute);margin-top:4px}
+.toc-list small{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.tag{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tag.free{background:var(--gold);color:var(--goldi)}
+.tag.paid{border:1.5px solid var(--line);color:var(--mute)}
+.tag .ic{width:14px;height:14px}
+/* timeline */
+.soft{background:var(--soft)}
+.bar{display:flex;height:56px;border-radius:14px;overflow:hidden;margin-top:34px;position:relative}
+.bar>span{display:block;line-height:56px;padding-inline:14px;font-weight:700;color:var(--on);white-space:nowrap;overflow:hidden}
+.bar .e1{background:color-mix(in srgb,var(--r) 55%,#a07a74)}
+.bar .e2{background:var(--gold);color:var(--goldi)}
+.bar .e3{background:var(--r)}
+.bar .e4{background:var(--ink);color:var(--bg)}
+.scalelbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+.era h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.era h3 i{width:14px;height:14px;border-radius:4px;flex:none}
+.era .yrs{font-size:14px;color:var(--mute);margin:2px 0 10px}
+.era ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.era li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;font-size:15px;line-height:1.55}
+.era li b{font-variant-numeric:tabular-nums}
+/* free */
+.free .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cover{width:clamp(200px,22vw,270px);aspect-ratio:2/3;border-radius:14px 4px 4px 14px;background:var(--r);color:var(--on);padding:24px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset -10px 0 0 -4px #00000040,10px 12px 0 -2px var(--line)}
+.cover .duo{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;border-bottom:3px solid var(--gold);padding-bottom:6px}
+.cover .duo svg{width:46%;height:auto}
+.cover strong{font:700 clamp(26px,2.8vw,34px)/1.3 "Reem Kufi",sans-serif}
+.cover small{color:var(--onm);font-size:13px;line-height:1.5;display:block;margin-top:6px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-weight:700}
+.stats li{white-space:nowrap}
+.quote{margin:22px 0;font:400 clamp(19px,1.9vw,22px)/1.95 "Noto Naskh Arabic","IBM Plex Sans Arabic",serif;padding:18px 22px;border-radius:16px;background:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+/* quotes rail */
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:12px;scrollbar-width:thin}
+.qc{flex:0 0 clamp(270px,31%,380px);scroll-snap-align:start;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:250px;background:var(--r);color:var(--on)}
+.qc:nth-child(3n+2){background:var(--gold);color:var(--goldi)}
+.qc:nth-child(3n){background:var(--ink);color:var(--bg)}
+.qc blockquote{margin:0;font:700 clamp(21px,2vw,25px)/1.6 "Reem Kufi",sans-serif}
+.qc .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qc cite{font-style:normal;font-size:14px;opacity:.85}
+.qc button{min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+/* prices */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{border:1.5px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.card.hot{background:var(--r);color:var(--on);border-color:var(--r)}
+.card .pick{align-self:flex-start;background:var(--gold);color:var(--goldi);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price strong{font:700 clamp(36px,3.4vw,46px)/1.1 "Reem Kufi",sans-serif;white-space:nowrap}
+.price s{color:var(--mute);white-space:nowrap}
+.sub{font-size:14px;color:var(--mute)}
+.card.hot .price s,.card.hot .sub{color:var(--onm)}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;align-content:start}
+.card li{display:flex;gap:8px;align-items:flex-start}
+.card li .ic{color:var(--r);margin-top:4px}
+.card.hot li .ic{color:var(--gold)}
+.card .btn{width:100%}
+/* join */
+.join{background:var(--r);color:var(--on)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.join .lead{color:var(--onm)}
+.perks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:17px}
+.perks li{display:flex;gap:10px;align-items:center}
+.perks .ic{color:var(--gold)}
+form.f{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.fld label{display:block;font-weight:700;margin-bottom:6px}
+.fld label small{font-weight:400;color:var(--mute)}
+.fld input[type=text],.fld input[type=email]{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:16px "IBM Plex Sans Arabic",sans-serif}
+.fld input:focus{border-color:var(--r);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--r) 25%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{margin:0;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.chips input:checked+label{background:var(--r);color:var(--on);border-color:var(--r)}
+.chips input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.st-msg{min-height:1.6em;font-weight:500}
+.st-msg.ok{color:light-dark(#1d7a3e,#86d9a3)}
+.st-msg.err{color:light-dark(#b4260c,#ff9a7a)}
+.priv{font-size:13px;color:var(--mute)}
+/* owner */
+.own{border:2px dashed var(--line);border-radius:22px;padding:24px}
+.own .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:12px 0 16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--mute)}
+/* faq */
+.faq .in{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-size:19px;font-weight:700;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--r)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 20px;color:var(--mute);font-size:17px;max-width:70ch}
+/* footer */
+footer{background:var(--r2);color:var(--onm)}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start}
+footer .logo{color:var(--on)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer nav a{text-decoration:none;padding:8px 0}
+footer small{display:block;font-size:13px;margin-top:6px}
+footer .in>small{flex-basis:100%}
+/* reader */
+#reader{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.rbar{background:var(--r);color:var(--on);display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px);position:relative}
+.rbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.rbar .btn{min-height:42px;padding:6px 14px;font-size:15px}
+.rbar .fs{display:flex;gap:6px}
+.rbar .fs button{width:44px;height:42px;border-radius:12px;border:1.5px solid #ffffff40;background:transparent;color:var(--on);font:700 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.rprog{position:absolute;inset:auto 0 0 0;height:4px;background:#ffffff1f}
+.rprog i{display:block;height:100%;width:0;background:var(--gold)}
+.rbody{overflow-y:auto;overscroll-behavior:contain;outline:none}
+.rwrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,56px);max-width:1120px;margin:0 auto;padding:32px max(4vw,16px) 80px}
+.toc{position:sticky;top:24px;align-self:start;display:grid;gap:4px}
+.toc button{display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:start;background:none;border:0;border-radius:10px;padding:10px 12px;font:500 15px/1.4 "IBM Plex Sans Arabic",sans-serif;color:var(--mute);cursor:pointer;min-height:44px}
+.toc button:hover{background:var(--soft)}
+.toc button.on{background:var(--soft);color:var(--ink);font-weight:700}
+.toc .ic{width:16px;height:16px}
+article{font:400 var(--rfs,19px)/1.95 "Noto Naskh Arabic","IBM Plex Sans Arabic",serif;max-width:68ch}
+article h1{font:700 clamp(36px,4.6vw,52px)/1.35 "Reem Kufi",sans-serif}
+article .bsub{font:500 19px "IBM Plex Sans Arabic",sans-serif;color:var(--mute);margin:12px 0 18px}
+article h2{font:700 clamp(28px,3.2vw,36px)/1.35 "Reem Kufi",sans-serif;margin:0 0 6px}
+article h3{font:700 23px/1.4 "Reem Kufi",sans-serif;margin:34px 0 10px}
+article h4{font:700 19px "IBM Plex Sans Arabic",sans-serif;margin:28px 0 8px}
+article p{margin:0 0 16px}
+article ul,article ol{margin:0 0 16px;padding-inline-start:26px}
+article li{margin-bottom:6px}
+article blockquote{margin:20px 0;padding:14px 20px;border-radius:14px;background:color-mix(in srgb,var(--gold) 22%,var(--bg))}
+article table{font:15px/1.5 "IBM Plex Sans Arabic",sans-serif;margin:10px 0 22px}
+.rs{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.rmeta{font:500 14px "IBM Plex Sans Arabic",sans-serif;color:var(--mute);margin-bottom:22px!important}
+.locked .tease{color:var(--mute);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.locked ul.subs{list-style:none;padding:0;font:500 16px "IBM Plex Sans Arabic",sans-serif;display:grid;gap:8px;margin:12px 0 20px}
+.locked ul.subs li{display:flex;gap:10px;align-items:center}
+.locked .row{display:flex;flex-wrap:wrap;gap:10px;font-family:"IBM Plex Sans Arabic",sans-serif}
+.locked .btn.line{color:var(--ink)}
+.disc{font:14px/1.7 "IBM Plex Sans Arabic",sans-serif;color:var(--mute);padding:12px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:34px}
+@media(max-width:1000px){
+.eras{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards{grid-template-columns:minmax(0,1fr);max-width:560px}
+}
+@media(max-width:860px){
+.hero .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "q"}
+.split,.free .in{grid-template-columns:minmax(0,1fr)}
+.free .cover{justify-self:center}
+.toc-list li{grid-template-columns:minmax(0,1fr) auto}
+.toc-list .lb{grid-column:1/-1}
+.rwrap{grid-template-columns:minmax(0,1fr);padding-top:0}
+.toc{position:sticky;top:0;z-index:2;display:flex;overflow-x:auto;background:var(--bg);margin-inline:calc(-1 * max(4vw,16px));padding:8px max(4vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.toc button{flex:none;white-space:nowrap;padding:8px 12px}
+.nav{display:none}
+.top .in{justify-content:space-between}
+}
+@media(max-width:600px){
+.eras{grid-template-columns:minmax(0,1fr)}
+.fig{min-height:250px}
+.bar span{font-size:13px;padding-inline:8px}
+.bar .lbl,.bar .e4{font-size:0}
+table{font-size:13px}
+th,td{padding:6px 4px}
+.rbar .lbl{display:none}
+.top .btn{padding:8px 14px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d685"/><stop offset="1" stop-color="#c8922c"/></linearGradient></defs>
+<symbol id="lion" viewBox="-62 -100 124 104">
+ <path d="M38,-24 C60,-24 62,-48 52,-60" fill="none" stroke="#b8662a" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="52" cy="-62" r="7" fill="#8a4a1e"/>
+ <rect x="-20" y="-28" width="10" height="28" rx="4" fill="#d29a3c"/><rect x="-6" y="-28" width="10" height="28" rx="4" fill="#e2ab48"/>
+ <rect x="22" y="-28" width="10" height="28" rx="4" fill="#d29a3c"/><rect x="34" y="-28" width="10" height="28" rx="4" fill="#e2ab48"/>
+ <ellipse cx="12" cy="-36" rx="38" ry="20" fill="#e7b553"/>
+ <path d="M-26,-36 A38,20 0 0 0 50,-36 Z" fill="#c9922f" opacity=".55"/>
+ <path d="M-10,-52 Q12,-58 40,-50" fill="none" stroke="#f6d488" stroke-width="3" stroke-linecap="round"/>
+ <polygon points="5.0,-60.0 -4.4,-52.1 -2.3,-40.1 -14.5,-40.1 -20.6,-29.5 -30.0,-37.3 -41.5,-33.2 -43.6,-45.2 -55.1,-49.4 -49.0,-60.0 -55.1,-70.6 -43.6,-74.8 -41.5,-86.8 -30.0,-82.7 -20.6,-90.5 -14.5,-79.9 -2.3,-79.9 -4.4,-67.9" fill="#b8662a"/>
+ <circle cx="-26" cy="-60" r="21" fill="#9a5222"/>
+ <circle cx="-17" cy="-74" r="6" fill="#e7b553"/>
+ <circle cx="-30" cy="-58" r="16" fill="#f0c869"/>
+ <path d="M-44,-62 A16,16 0 0 1 -18,-70" fill="none" stroke="#fbe3a6" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="-42" cy="-51" rx="9" ry="7" fill="#f8e0a4"/>
+ <path d="M-50,-56 l7,0 l-3.5,4.5 z" fill="#3b2412"/>
+ <circle cx="-35" cy="-63" r="2.6" fill="#2a1a0c"/>
+ <path d="M-46,-46 q4,3 8,0" fill="none" stroke="#3b2412" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+<symbol id="fox" viewBox="-62 -100 124 104">
+ <path d="M-22,-30 C-52,-30 -66,-58 -54,-82 C-42,-66 -34,-52 -12,-42 Z" fill="#e2622b"/>
+ <path d="M-54,-82 C-60,-74 -61,-66 -57,-60 C-51,-66 -50,-75 -54,-82 Z" fill="#fff3e6"/>
+ <rect x="-18" y="-26" width="8" height="26" rx="3" fill="#c8501f"/><rect x="-6" y="-26" width="8" height="26" rx="3" fill="#d85a25"/>
+ <rect x="14" y="-26" width="8" height="26" rx="3" fill="#c8501f"/><rect x="26" y="-26" width="8" height="26" rx="3" fill="#d85a25"/>
+ <rect x="-18" y="-9" width="8" height="9" rx="3" fill="#3a1d10"/><rect x="-6" y="-9" width="8" height="9" rx="3" fill="#3a1d10"/><rect x="14" y="-9" width="8" height="9" rx="3" fill="#3a1d10"/><rect x="26" y="-9" width="8" height="9" rx="3" fill="#3a1d10"/>
+ <ellipse cx="6" cy="-32" rx="30" ry="16" fill="#e2622b"/>
+ <path d="M-24,-32 A30,16 0 0 0 36,-32 Z" fill="#b8471a" opacity=".5"/>
+ <ellipse cx="26" cy="-36" rx="9" ry="12" fill="#fff3e6"/>
+ <path d="M14,-56 L18,-82 L31,-59 Z" fill="#c8501f"/>
+ <path d="M18,-61 L20,-75 L27,-61 Z" fill="#3a1d10"/>
+ <path d="M12,-56 L42,-62 L60,-48 L36,-40 Q18,-40 12,-56 Z" fill="#e2622b"/>
+ <path d="M16,-58 L40,-62" stroke="#f3874f" stroke-width="3" stroke-linecap="round"/>
+ <path d="M36,-40 L60,-48 L46,-41 Q40,-37 36,-40 Z" fill="#fff3e6"/>
+ <circle cx="60" cy="-48" r="3.2" fill="#2a1508"/>
+ <path d="M33,-54 q5,-4 10,0 q-5,2.5 -10,0 z" fill="#2a1508"/>
+</symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-ck" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="in">
+  <a class="logo" href="#top"><svg width="34" height="30" viewBox="-62 -100 124 104" aria-hidden="true"><use href="#fox" x="-62" y="-100" width="124" height="104"/></svg>ميكافيلي في زمن التريند</a>
+  <nav class="nav" aria-label="أقسام الموقع">
+   <a href="#quiz">أسد ولا تعلب؟</a><a href="#inside">جوّه الكتاب</a><a href="#life">حياته</a><a href="#free">اقرا ببلاش</a><a href="#quotes">اقتباسات</a><a href="#prices">الأسعار</a>
+  </nav>
+  <a class="btn gold" href="#join">احجز نسختك</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero band" aria-labelledby="h1">
+ <div class="in">
+  <div class="ht">
+   <h1 id="h1">ميكافيلي في زمن التريند</h1>
+   <p>كتاب بالمصري عن راجل من القرن الـ16 بيشرحلك <b>السوشيال ميديا والشغل والعلاقات</b>. ابدأ باختبار سريع: انت أسد ولا تعلب؟</p>
+  </div>
+  <div class="hp">
+   <div class="fig"><svg id="scale" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ميزان بين الأسد والتعلب بيميل حسب إجاباتك">
+    <path d="M110,400 V215 A190,190 0 0 1 490,215 V400 Z" fill="#ffffff0d"/>
+    <path d="M140,400 V222 A160,160 0 0 1 460,222 V400" fill="none" stroke="#ffffff1c" stroke-width="2"/>
+    <rect x="0" y="384" width="600" height="16" fill="#00000033"/>
+    <path d="M236,388 L364,388 L346,362 L254,362 Z" fill="#a8771f"/>
+    <rect x="291" y="130" width="18" height="236" rx="5" fill="url(#gd)"/>
+    <rect x="291" y="130" width="6" height="236" rx="3" fill="#fff" opacity=".25"/>
+    <g id="beam"><rect x="96" y="117" width="408" height="12" rx="6" fill="url(#gd)"/><circle cx="100" cy="123" r="9" fill="#e9b247"/><circle cx="500" cy="123" r="9" fill="#e9b247"/></g>
+    <circle cx="300" cy="123" r="14" fill="#f3c560"/><circle cx="300" cy="123" r="5" fill="#a8771f"/>
+    <g id="panF"><path d="M0,0 L-66,128 M0,0 L66,128" stroke="#f0cf86" stroke-width="2"/><use href="#fox" x="-75" y="5" width="150" height="126"/><path d="M-72,128 Q0,158 72,128 Z" fill="#b8892f"/><rect x="-74" y="123" width="148" height="7" rx="3.5" fill="#f0c35a"/></g>
+    <g id="panL"><path d="M0,0 L-66,128 M0,0 L66,128" stroke="#f0cf86" stroke-width="2"/><use href="#lion" x="-75" y="5" width="150" height="126"/><path d="M-72,128 Q0,158 72,128 Z" fill="#b8892f"/><rect x="-74" y="123" width="148" height="7" rx="3.5" fill="#f0c35a"/></g>
+   </svg></div>
+   <div class="tally" aria-live="polite"><span><i style="background:#e7b553"></i>أسد: <b id="cL">0</b></span><span><i style="background:var(--fox)"></i>تعلب: <b id="cF">0</b></span><span><i style="background:#fff"></i>طيبة: <b id="cH">0</b></span></div>
+  </div>
+  <div class="quiz" id="quiz" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band" id="inside" aria-labelledby="h-in">
+ <div class="in">
+  <h2 id="h-in">خمس فصول، من فلورنسا لتيك توك</h2>
+  <p class="lead">الحكاية الحقيقية، وأفكار «الأمير» بالمصري، وبعدين نقراها على الشاشة والشغل والعلاقات. وفي الآخر عبارات للاقتباس، وخط زمني، وأسئلة للنقاش.</p>
+  <ol class="toc-list" id="tocList"></ol>
+ </div>
+</section>
+
+<section class="band soft" id="life" aria-labelledby="h-life">
+ <div class="in">
+  <h2 id="h-life">58 سنة عاشها، و500 سنة شهرة</h2>
+  <p class="lead">حياة ميكافيلي على مقياس حقيقي: 29 سنة قبل الوظيفة، و14 سنة جوّه الحكومة، و15 سنة منفي بيكتب. وبعد موته بخمس سنين بس، اتنشر «الأمير».</p>
+  <div class="bar" role="img" aria-label="خط زمني لحياة ميكافيلي من 1469 لـ1532">
+   <span class="e1" style="width:46%">فلورنسا</span><span class="e2" style="width:22.2%">الموظف</span><span class="e3" style="width:23.8%">المنفى<span class="lbl"> والكتابة</span></span><span class="e4" style="width:8%">بعده</span>
+  </div>
+  <div class="scalelbl"><span>1469</span><span>1532 وبعدها</span></div>
+  <div class="eras" id="eras"></div>
+ </div>
+</section>
+
+<section class="band free" id="free" aria-labelledby="h-free">
+ <div class="in">
+  <div class="cover" aria-hidden="true">
+   <div class="duo"><svg viewBox="-62 -100 124 104" style="transform:scaleX(-1)"><use href="#fox" x="-62" y="-100" width="124" height="104"/></svg><svg viewBox="-62 -100 124 104" style="transform:scaleX(-1)"><use href="#lion" x="-62" y="-100" width="124" height="104"/></svg></div>
+   <div><strong>ميكافيلي في زمن التريند</strong><small>إزاي راجل من القرن الـ16 بيشرحلك السوشيال ميديا والشغل والعلاقات، بالمصري</small></div>
+  </div>
+  <div>
+   <h2 id="h-free">اقرا المقدمة والفصل الأول ببلاش</h2>
+   <ul class="stats"><li>5 فصول</li><li>3 ملاحق</li><li>أسئلة للنقاش</li><li id="mins">حوالي 30 دقيقة قراية</li></ul>
+   <p class="quote">«وبالليل، يرجع البيت، ويقلع هدومه المليانة طين، ويلبس هدوم رسمية كأنه رايح قصر. ويدخل أوضة المكتب، ويقعد يكلّم الكتّاب والقادة القدام في كتبهم.»</p>
+   <div class="ctas">
+    <a class="btn gold" href="#read">ابدأ القراية</a>
+    <button class="btn line" type="button" id="dlbtn" hidden><svg class="ic"><use href="#i-dl"/></svg>نزّل الجزء المجاني</button>
+   </div>
+   <p class="note" id="dlmsg" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band soft" id="quotes" aria-labelledby="h-q">
+ <div class="in">
+  <div class="qhead">
+   <div><h2 id="h-q">اقتباسات جاهزة للبوست</h2><p class="lead">من «الأمير» مترجمة بالمصري بتصرف، ومن الكتاب. انسخ اللي يعجبك.</p></div>
+   <div class="arrows"><button type="button" id="qprev" aria-label="اللي قبله"><svg class="ic"><use href="#i-prev"/></svg></button><button type="button" id="qnext" aria-label="اللي بعده"><svg class="ic"><use href="#i-next"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="الاقتباسات"></div>
+ </div>
+</section>
+
+<section class="band" id="prices" aria-labelledby="h-pr">
+ <div class="in">
+  <h2 id="h-pr">احجز نسختك بسعر الإطلاق</h2>
+  <p class="lead">اللي في قائمة الانتظار بياخد خصم 40% لأول 72 ساعة بعد الإطلاق. الدفع بالكارت، أو المحافظ الإلكترونية، أو في منافذ فوري.</p>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="band join" id="join" aria-labelledby="h-join">
+ <div class="in split">
+  <div>
+   <h2 id="h-join">احجز مكانك في قائمة الانتظار</h2>
+   <p class="lead">سيب إيميلك، وأول ما الكتاب ينزل هيوصلك إشعار ولينك الخصم.</p>
+   <ul class="perks">
+    <li><svg class="ic"><use href="#i-ck"/></svg>خصم 40% لأول 72 ساعة</li>
+    <li><svg class="ic"><use href="#i-ck"/></svg>رسالة واحدة يوم الإطلاق، من غير إزعاج</li>
+    <li><svg class="ic"><use href="#i-ck"/></svg>تقدر تغيّر الباقة في أي وقت</li>
+   </ul>
+  </div>
+  <form class="f" id="jf" novalidate>
+   <div class="fld"><label for="jn">اسمك <small>(اختياري)</small></label><input type="text" id="jn" autocomplete="given-name" maxlength="60"></div>
+   <div class="fld"><label for="je">إيميلك</label><input type="email" id="je" autocomplete="email" maxlength="120" dir="ltr" placeholder="name@gmail.com" required></div>
+   <div class="fld"><label>الباقة اللي ناوي عليها</label><div class="chips" id="plans" role="radiogroup" aria-label="الباقة"></div></div>
+   <button class="btn gold" type="submit" id="jbtn">احجزلي مكان</button>
+   <p class="st-msg" id="jst" role="status"></p>
+   <p class="priv">مش هنستخدم إيميلك غير في إشعار الإطلاق، ومش هنشاركه مع حد.</p>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="owner" hidden aria-labelledby="h-own">
+ <div class="in own">
+  <h2 id="h-own">قائمة الانتظار</h2>
+  <p class="note">القسم ده باين ليك انت بس كصاحب الصفحة.</p>
+  <div class="row"><b id="ocount"></b><span id="oplans"></span><button class="btn line" type="button" id="ocsv">انسخ القائمة (CSV)</button><span class="note" id="omsg" aria-live="polite"></span></div>
+  <div class="scroll"><table><thead><tr><th>الاسم</th><th>الإيميل</th><th>الباقة</th><th>التاريخ</th></tr></thead><tbody id="orows"></tbody></table></div>
+ </div>
+</section>
+
+<section class="band faq soft" id="faq" aria-labelledby="h-faq">
+ <div class="in">
+  <h2 id="h-faq">أسئلة بتتسأل كتير</h2>
+  <div style="margin-top:20px">
+   <details open><summary>هو الكتاب بيعلّمني أتلاعب بالناس؟</summary><p>لأ. الكتاب بيشرح أفكار ميكافيلي عشان تفهم اللعبة وتحمي نفسك منها. وفيه فصل كامل عن علامات الشخص الميكافيلي وإزاي تتعامل معاه.</p></details>
+   <details><summary>لازم أكون قريت «الأمير» قبل كده؟</summary><p>خالص. الكتاب بيحكيلك الحكاية من الأول، وبيشرح كل فكرة بأمثلة من حياتنا.</p></details>
+   <details><summary>ينفع أستخدمه في بحث أو موضوع تعبير؟</summary><p>أيوه، وفي الملاحق خط زمني وأسئلة للنقاش. بس خلي بالك: الاقتباسات من «الأمير» مترجمة للعامية بتصرف، وجنب كل واحدة رقم الفصل، فارجع للترجمة الفصحى أو الأصل لو هتنقل نص حرفي.</p></details>
+   <details><summary>الكتاب كله بالعامية؟</summary><p>أيوه، الحكي والشرح كله بالمصري، بلغة بسيطة زي ما بنتكلم.</p></details>
+   <details><summary>هستلم الكتاب إزاي؟</summary><p>بعد الدفع هيوصلك لينك تحميل على طول على الإيميل، ونسخة تقراها على الموقع من أي جهاز.</p></details>
+   <details><summary>لو الكتاب معجبنيش؟</summary><p>عندك 14 يوم. لو حسيت إنه مفادكش، ابعتلنا وهنرجعلك فلوسك.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="in">
+  <div>
+   <a class="logo" href="#top">ميكافيلي في زمن التريند</a>
+   <small>كتاب بالمصري عن السلطة والصورة والناس.</small>
+   <small>للتواصل: <span dir="ltr">hello@machiavelli-trend.com</span></small>
+   <small>الدومين والإيميل مقترحين لحد ما يتحجزوا، والأسعار مبدئية.</small>
+  </div>
+  <nav aria-label="روابط الفوتر"><a href="#quiz">أسد ولا تعلب؟</a><a href="#inside">جوّه الكتاب</a><a href="#life">حياته</a><a href="#read">اقرا ببلاش</a><a href="#quotes">اقتباسات</a><a href="#join">قائمة الانتظار</a></nav>
+  <small>© 2026 ميكافيلي في زمن التريند. الاختبار للتسلية، مش اختبار نفسي.</small>
+ </div>
+</footer>
+
+<div id="reader" hidden role="dialog" aria-modal="true" aria-label="قراية الكتاب">
+ <div class="rbar">
+  <a class="btn line" href="#free"><span>رجوع<span class="lbl"> للموقع</span></span></a>
+  <b id="rtitle">ميكافيلي في زمن التريند</b>
+  <div class="fs"><button type="button" id="fsm" aria-label="صغّر الخط">أ−</button><button type="button" id="fsp" aria-label="كبّر الخط">أ+</button></div>
+  <div class="rprog"><i id="rpb"></i></div>
+ </div>
+ <div class="rbody" id="rbody" tabindex="-1">
+  <div class="rwrap">
+   <nav class="toc" id="toc" aria-label="الفهرس"></nav>
+   <article id="rtext"><p>بنحمّل الكتاب...</p></article>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const mins=n=>n===1?'دقيقة':n===2?'دقيقتين':n<=10?n+' دقايق':n+' دقيقة';
+const lockSvg='<svg class="ic"><use href="#i-lock"/></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- the scale ---------- */
+const beam=$('#beam'),pL=$('#panL'),pF=$('#panF');
+let ang=0,raf=0;
+function place(a){
+ const r=a*Math.PI/180,c=Math.cos(r)*200,s=Math.sin(r)*200;
+ beam.setAttribute('transform',`rotate(${a.toFixed(2)} 300 123)`);
+ pL.setAttribute('transform',`translate(${(300+c).toFixed(1)} ${(123+s).toFixed(1)})`);
+ pF.setAttribute('transform',`translate(${(300-c).toFixed(1)} ${(123-s).toFixed(1)})`);
+}
+function tilt(to){
+ cancelAnimationFrame(raf);
+ if(reduce){ang=to;place(ang);return}
+ const from=ang,t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3)*Math.cos(k*5)*(1-k);ang=from+(to-from)*Math.min(1.08,e);place(ang);if(k<1)raf=requestAnimationFrame(step);else{ang=to;place(ang)}};
+ raf=requestAnimationFrame(step);
+}
+
+/* ---------- quiz ---------- */
+const Q=[
+ ['مديرك نسب شغلك لنفسه قدام الكل في الاجتماع. هتعمل إيه؟',[['F','أسكت، وبعد الاجتماع أبعت إيميل فيه الشغل بتاريخه، ومديره في النسخة.'],['L','أقاطعه وأقول قدام الكل إن ده شغلي.'],['H','أكلمه على انفراد وأقوله بهدوء إن ده ضايقني.']]],
+ ['صاحبك طلب منك سلفة كبيرة، وانت شاكك إنه هيرجّعها.',[['L','أقوله لأ بصراحة ومن غير لف.'],['H','أديله مبلغ أقدر أستغنى عنه وأعتبره هدية.'],['F','أقوله إن فلوسي متربطة دلوقتي، وأقترح عليه حل تاني.']]],
+ ['في جروب الشغل، فيه ناس بتتريق على زميل غايب.',[['H','أدافع عن الزميل بهدوء وأفترض إنهم بيهزروا.'],['F','مدخلش، بس أحفظ مين اللي بيتريق وأحسب حسابه بعد كده.'],['L','أقول قدام الكل إن ده ميصحش.']]],
+ ['جالك عرض شغل أحسن، وشغلك الحالي محتاجك.',[['F','أستخدم العرض في التفاوض من غير ما أقول تفاصيله، وأشوف مين يدفع أكتر.'],['L','أروح لمديري وأقوله: يا تزود مرتبي يا همشي.'],['H','أقبل العرض، وأسلّم شغلي القديم كويس قبل ما أمشي.']]],
+ ['حد نشر عنك كلام غلط على السوشيال.',[['L','أرد عليه علني بالدليل.'],['F','مردّش بنفسي، وأخلي ناس تانية توصّل الحقيقة.'],['H','أبعتله رسالة خاصة وأطلب منه يمسح الكلام.']]],
+ ['فيه ترقية واحدة، وانت وزميلك متقدمين عليها.',[['H','أقول لزميلي بصراحة إننا الاتنين متقدمين، والأحسن يكسب.'],['L','أشتغل ضعف وأخلي أرقامي هي اللي تتكلم.'],['F','أقرب من صاحب القرار وأعرف هو بيدوّر على إيه بالظبط.']]],
+ ['خناقة في العيلة، وكل طرف عايزك معاه.',[['F','أسمع من الكل، ومقولش رأيي لحد ما أفهم مين ماسك الخيوط.'],['H','أحاول أصالح الكل حتى لو على حسابي.'],['L','أقول رأيي بوضوح حتى لو هيزعّل حد.']]],
+ ['حسابك على السوشيال عامل إزاي؟',[['L','بنزّل اللي أنا عايزه، ومش فارق معايا حد.'],['H','بنزّل حياتي زي ما هي، باللي حلو واللي وحش.'],['F','كل بوست محسوب: إمتى أنزله، وإيه اللي يبان، وإيه اللي يستخبى.']]]];
+const RES={
+ L:['انت أسد','قوي وصريح، والناس بتعمل حسابك. بس ميكافيلي بيقولك إن الأسد مبيشوفش الفخاخ: القوة من غير فهم للعبة ممكن توقّعك في أول كمين.','اقرا الفصل الرابع: سياسة المكتب من غير ما تبقى «توكسيك».'],
+ F:['انت تعلب','بتقرا الناس والمواقف كويس، وبتحسبها قبل ما تتحرك. بس التعلب لوحده مبيقدرش على الديابة، وكتر الحسابات بيتعب صاحبه ويبعّد الناس.','اقرا الفصل الخامس: الفرق بين الفهم والتلاعب.'],
+ H:['انت الطيب','بتختار الصراحة والطيبة حتى لو هتخسر. ميكافيلي كان هيقولك إن ده خطر وسط ناس مش طيبين، والكتاب بيقولك إزاي تحمي نفسك من غير ما تتغير.','اقرا الفصل الخامس: إزاي تحمي نفسك.'],
+ P:['انت الأمير','بتعرف إمتى تبقى أسد وإمتى تبقى تعلب. ده بالظبط اللي ميكافيلي كان بيدوّر عليه. السؤال بقى: بتستخدم الشطارة دي في إيه؟','اقرا الخاتمة: هل ظلمنا ميكافيلي؟']};
+const qs=load('mk-quiz',{a:[]});
+if(!Array.isArray(qs.a))qs.a=[];
+const counts=()=>{const c={L:0,F:0,H:0};qs.a.forEach(x=>{if(c[x]!=null)c[x]++});return c};
+function result(c){
+ if(c.L>=3&&c.F>=3)return 'P';
+ const m=Math.max(c.L,c.F,c.H);
+ if(c.L===m&&c.F===m)return 'P';
+ return c.H===m&&c.H>c.L&&c.H>c.F?'H':c.L>=c.F?'L':'F';
+}
+function drawQuiz(){
+ const c=counts(),i=qs.a.length;
+ $('#cL').textContent=c.L;$('#cF').textContent=c.F;$('#cH').textContent=c.H;
+ tilt(Math.max(-20,Math.min(20,(c.L-c.F)*5)));
+ const dots=Q.map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('');
+ if(i<Q.length){
+  const q=Q[i];
+  $('#quiz').innerHTML=`<p class="qn"><span>أسد ولا تعلب؟ سؤال ${i+1} من ${Q.length}</span><span class="dots" aria-hidden="true">${dots}</span></p><h3>${q[0]}</h3><div class="opts">${q[1].map(o=>`<button type="button" class="opt" data-t="${o[0]}">${o[1]}</button>`).join('')}</div><div class="qnav"><button type="button" class="btn line" id="qback"${i?'':' disabled'}>السؤال اللي فات</button><span class="note">اختار أقرب حاجة ممكن تعملها فعلاً.</span></div>`;
+ }else{
+  const k=result(c),r=RES[k];
+  $('#quiz').innerHTML=`<p class="qn"><span>نتيجتك</span><span class="dots" aria-hidden="true">${dots}</span></p><h3 class="rt">${r[0]}</h3><p>${r[1]}</p><p><b>${r[2]}</b></p><div class="row"><button type="button" class="btn gold" id="qcopy">انسخ نتيجتك</button><a class="btn line" href="#read">اقرا ببلاش</a><button type="button" class="btn line" id="qagain">عيد الاختبار</button></div><p class="note" id="qmsg">اختبار للتسلية، مش اختبار نفسي.</p>`;
+ }
+ save('mk-quiz',qs);
+}
+$('#quiz').addEventListener('click',async e=>{
+ const o=e.target.closest('.opt');
+ if(o){o.classList.add('picked');qs.a.push(o.dataset.t);setTimeout(drawQuiz,reduce?0:220);return}
+ if(e.target.closest('#qback')){qs.a.pop();drawQuiz();return}
+ if(e.target.closest('#qagain')){qs.a=[];drawQuiz();return}
+ if(e.target.closest('#qcopy')){
+  const c=counts(),r=RES[result(c)];
+  const txt=`عملت اختبار «أسد ولا تعلب؟» من كتاب «ميكافيلي في زمن التريند» وطلعت: ${r[0]}. (أسد ${c.L}، تعلب ${c.F}، طيبة ${c.H})`;
+  try{await navigator.clipboard.writeText(txt);$('#qmsg').textContent='اتنسخت. الصقها في البوست.'}catch(err){$('#qmsg').textContent=txt}
+ }
+});
+place(0);drawQuiz();
+
+/* ---------- table of contents ---------- */
+const CH=[
+ ['الفصل الأول','الحكاية: مين ميكافيلي؟','من مكتب الحكومة للسجن للمزرعة: إزاي اتكتب «الأمير» وكان في الأصل طلب توظيف.','فلورنسا، وتشيزري بورجيا، والسجن، وجواب فيتوري',1],
+ ['الفصل التاني','«الأمير» بالمصري','الأفكار اللي قلبت الدنيا، والتكملة اللي فيديوهات تيك توك مبتقولهاش.','الخوف ولا الحب، والأسد والتعلب، ودمنة بتاعنا، والحظ والشطارة',0],
+ ['الفصل التالت','على الشاشة والسوشيال ميديا','الفلتر، ومحتوى «السيجما»، وليه بنحب الشخصيات الميكافيلية في المسلسلات.','من «صراع العروش» لـ«الحشاشين»، والخوارزمية الأمير الجديد',0],
+ ['الفصل الرابع','ميكافيلي في الشغل','«قولّي مين حواليك»، والمطبّلاتية، وإزاي تفهم سياسة المكتب من غير ما تبقى سام.','6 قواعد عملية تحميك في الشغل',0],
+ ['الفصل الخامس','العلاقات وعلم النفس','من كتاب لمقياس نفسي: الثالوث المظلم، وعلامات الشخص الميكافيلي، وإزاي تحمي نفسك.','7 قواعد، أولها الثقة بالتقسيط',0]];
+$('#tocList').innerHTML=CH.map(c=>`<li><span class="lb">${c[0]}</span><div><h3>${c[1]}</h3><p>${c[2]}</p><small>${c[3]}</small></div>${c[4]?'<span class="tag free">ببلاش</span>':`<span class="tag paid">${lockSvg}في النسخة الكاملة</span>`}</li>`).join('');
+
+/* ---------- life timeline ---------- */
+const ERAS=[
+ ['فلورنسا','1469–1498','color-mix(in srgb,var(--r) 55%,#a07a74)',[['1469','بيتولد في فلورنسا، في قلب عصر النهضة.'],['1494','الفرنساويين بيدخلوا إيطاليا، وآل ميديتشي بيتطردوا.'],['1498','إعدام الواعظ سافونارولا.']]],
+ ['الموظف','1498–1512','var(--gold)',[['1498','بيستلم وظيفة كبيرة في حكومة الجمهورية.'],['1502','مهمته عند تشيزري بورجيا.'],['1503','مشروع نهر أرنو مع ليوناردو دافنشي.'],['1506','بيأسس جيش من أهل فلورنسا.']]],
+ ['المنفى والكتابة','1512–1527','var(--r)',[['1512','الجمهورية بتسقط، وبيترفد.'],['1513','السجن والتعذيب، وبعدها «الأمير».'],['1521','«فن الحرب»، الكتاب الوحيد اللي اتنشر وهو عايش.'],['1527','الجمهورية بترجع، وهو بيموت بعدها بأسابيع.']]],
+ ['الشهرة','1532 ولحد النهارده','var(--ink)',[['1532','«الأمير» بيتنشر رسمياً.'],['1559','الكنيسة بتمنع كتبه.'],['1970','مقياس الميكافيلية في علم النفس.'],['1998','«قوانين القوة الـ48».'],['2002','«الثالوث المظلم».']]]];
+$('#eras').innerHTML=ERAS.map(e=>`<div class="era"><h3><i style="background:${e[2]}"></i>${e[0]}</h3><p class="yrs">${e[1]}</p><ul>${e[3].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul></div>`).join('');
+
+/* ---------- quotes ---------- */
+const QT=[
+ ['الكل شايف شكلك، وقليلين اللي عارفين حقيقتك.','«الأمير»، الفصل 18'],
+ ['الأحسن إنهم يخافوا منك عن إنهم يحبوك، لو مش هتقدر تجمع الاتنين. بس إياك يكرهوك.','«الأمير»، الفصل 17'],
+ ['الناس بتنسى موت أبوها أسرع ما بتنسى ورثها.','«الأمير»، الفصل 17'],
+ ['الأذى مرة واحدة، والخير بالتقسيط.','«الأمير»، الفصل 8'],
+ ['لو عايز تحكم على ذكاء حد، بص على اللي حواليه.','«الأمير»، الفصل 22'],
+ ['الحظ نهر بيفيض، والشاطر بيبني السد وهو هادي.','«الأمير»، الفصل 25'],
+ ['اللي يكبّر غيره بإيده، بيضيّع نفسه.','«الأمير»، الفصل 3'],
+ ['اقرا ميكافيلي عشان تعرف التعالب، مش عشان تبقى واحد منهم.','من الكتاب'],
+ ['اللي بيعامل صحابه بقوانين القصور، هيعيش في قصر لوحده.','من الكتاب'],
+ ['نكره الميكافيلية في الواقع، ونسقّفلها على الشاشة.','من الكتاب'],
+ ['اللي بتشوفه على السوشيال شباك، مش بيت.','من الكتاب'],
+ ['خليك تعلب في الفهم، وإنسان في التعامل.','من الكتاب']];
+const rail=$('#rail');
+rail.innerHTML=QT.map((q,i)=>`<figure class="qc" style="margin:0"><blockquote>«${q[0]}»</blockquote><div class="ft"><cite>${q[1]}${q[1].startsWith('«')?' (ترجمة بتصرف)':''}</cite><button type="button" data-q="${i}">انسخ</button></div></figure>`).join('');
+rail.addEventListener('click',async e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QT[+b.dataset.q];const t=`«${q[0]}» ${q[1]==='من الكتاب'?'من كتاب «ميكافيلي في زمن التريند»':'ميكافيلي، '+q[1]}`;try{await navigator.clipboard.writeText(t);b.textContent='اتنسخ'}catch(err){b.textContent='مقدرناش ننسخ'}setTimeout(()=>{b.textContent='انسخ'},1800)});
+const cards=()=>[...rail.children];
+function go(d){const r=rail.getBoundingClientRect();const list=cards();
+ const vis=list.findIndex(c=>{const b=c.getBoundingClientRect();return b.right<=r.right+2&&b.left>=r.left-2});
+ const t=list[Math.max(0,Math.min(list.length-1,(vis<0?0:vis)+d))];if(t)t.scrollIntoView({block:'nearest',inline:'start',behavior:reduce?'auto':'smooth'})}
+$('#qnext').addEventListener('click',()=>go(1));
+$('#qprev').addEventListener('click',()=>go(-1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(1)}if(e.key==='ArrowRight'){e.preventDefault();go(-1)}});
+
+/* ---------- prices ---------- */
+const PLANS=[
+ {k:'free',n:'مجاني',p:0,f:['المقدمة والفصل الأول كاملين','اختبار «أسد ولا تعلب؟»','الاقتباسات الجاهزة للبوست']},
+ {k:'digital',n:'الكتاب الرقمي',p:99,u:4,hot:1,f:['الكتاب كامل: 5 فصول والخاتمة','الملاحق: اقتباسات، وخط زمني، وأسئلة نقاش','نسخة للتحميل ونسخة للقراية على الموقع']},
+ {k:'club',n:'نسخة نوادي القراية',p:179,u:7,f:['كل اللي في الكتاب الرقمي','دليل نقاش لنوادي القراية والمدارس','بوسترات الاقتباسات جاهزة للطباعة']}];
+const launch=p=>Math.round(p*.6);
+$('#cards').innerHTML=PLANS.map(x=>`<div class="card${x.hot?' hot':''}">${x.hot?'<span class="pick">ننصح بيها</span>':''}<h3>${x.n}</h3><div class="price">${x.p?`<strong>${launch(x.p)} ج</strong><s>${x.p} ج</s>`:'<strong>ببلاش</strong>'}</div><p class="sub">${x.p?`سعر الإطلاق لأول 72 ساعة، وبرّه مصر ${x.u}$`:'من غير تسجيل'}</p><ul>${x.f.map(f=>`<li><svg class="ic"><use href="#i-ck"/></svg>${f}</li>`).join('')}</ul>${x.p?`<button class="btn ${x.hot?'gold':'line'}" type="button" data-plan="${x.k}">احجز بسعر الإطلاق</button>`:'<a class="btn line" href="#read">اقرا دلوقتي</a>'}</div>`).join('');
+const PL=[['digital','الكتاب الرقمي'],['club','نوادي القراية'],['undecided','لسه مقررتش']];
+$('#plans').innerHTML=PL.map((p,i)=>`<input type="radio" name="plan" id="pl-${p[0]}" value="${p[0]}"${i===0?' checked':''}><label for="pl-${p[0]}">${p[1]}</label>`).join('');
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;const r=$('#pl-'+b.dataset.plan);if(r)r.checked=true;location.hash='join';setTimeout(()=>$('#je').focus({preventScroll:true}),450)});
+
+/* ---------- waitlist (artifact db) ---------- */
+let DB=null,USER=null,UID=null;
+const say=(t,c)=>{const m=$('#jst');m.textContent=t;m.className='st-msg'+(c?' '+c:'')};
+$('#jf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('#jn').value.trim(),email=$('#je').value.trim(),plan=(document.querySelector('input[name=plan]:checked')||{}).value||'undecided';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('اكتب إيميل صحيح، زي name@gmail.com','err');$('#je').focus();return}
+ if(!DB||!UID){say('التسجيل مش شغال في المعاينة دي. هيشتغل أول ما الموقع يتربط بقائمة الانتظار.','err');return}
+ const btn=$('#jbtn');btn.disabled=true;say('بنسجّلك...');
+ const doc=DB.doc('waitlist/'+UID),body={name,email,plan,at:Date.now()};
+ try{
+  try{await doc.set(body)}catch(err){if(err&&err.code==='unavailable'){await new Promise(r=>setTimeout(r,600+Math.random()*900));await doc.set(body)}else throw err}
+  say(`تمام، اتسجلت. هنبعتلك على ${email} يوم الإطلاق.`,'ok');btn.textContent='حدّث بياناتي';
+ }catch(err){say(err&&err.code==='quota_exceeded'?'القائمة اتملت دلوقتي. جرّب تاني بعدين.':'مقدرناش نسجّلك من الحساب ده. جرّب تاني بعدين.','err')}
+ finally{btn.disabled=false}
+});
+function startOwner(){
+ $('#owner').hidden=false;
+ let rows=[];
+ const names=Object.fromEntries(PL);
+ const draw=()=>{
+  $('#ocount').textContent=rows.length?`${rows.length} مشترك`:'لسه محدش اشترك';
+  const c={};rows.forEach(r=>{const k=names[r.plan]||'لسه مقررتش';c[k]=(c[k]||0)+1});
+  $('#oplans').textContent=Object.entries(c).map(([k,v])=>`${k}: ${v}`).join('، ');
+  $('#orows').innerHTML=rows.map(r=>`<tr><td>${esc(r.name||'—')}</td><td dir="ltr" style="text-align:start">${esc(r.email||'')}</td><td>${esc(names[r.plan]||'لسه مقررتش')}</td><td style="white-space:nowrap">${r.at?new Date(+r.at).toLocaleDateString('ar-EG'):''}</td></tr>`).join('');
+ };
+ const tm=setTimeout(()=>{$('#omsg').textContent='القائمة لسه بتتحمّل...'},10000);
+ DB.collection('waitlist').orderBy('at','desc').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(tm);$('#omsg').textContent=''}rows=s.docs.map(d=>d.data()||{});draw()},()=>{clearTimeout(tm);$('#omsg').textContent='مقدرناش نحمّل القائمة.'});
+ $('#ocsv').addEventListener('click',async()=>{
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=['name,email,plan,date',...rows.map(r=>[r.name,r.email,r.plan,r.at?new Date(+r.at).toLocaleDateString('en-CA'):''].map(q).join(','))].join('\n');
+  try{await navigator.clipboard.writeText(csv);$('#omsg').textContent='اتنسخت.'}catch(e){$('#omsg').textContent='المتصفح رفض النسخ.'}
+ });
+}
+
+/* ---------- reader ---------- */
+let BOOK=null,openTo=null;
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+function md(src){
+ const L=src.split('\n');let o='',i=0,m;
+ const blk=/^(#{2,4} |>|\||- |\d+\. )/;
+ while(i<L.length){
+  const l=L[i];
+  if(!l.trim()){i++;continue}
+  if(m=l.match(/^(#{2,4}) (.+)/)){o+=`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`;i++;continue}
+  if(l.startsWith('>')){const b=[];while(i<L.length&&L[i].startsWith('>'))b.push(L[i++].replace(/^>\s?/,''));o+=`<blockquote>${b.map(inl).join('<br>')}</blockquote>`;continue}
+  if(l.startsWith('|')){const r=[];while(i<L.length&&L[i].startsWith('|'))r.push(L[i++]);const c=x=>x.trim().replace(/^\||\|$/g,'').split('|').map(t=>t.trim());
+   o+=`<div class="scroll"><table><thead><tr>${c(r[0]).map(t=>`<th>${inl(t)}</th>`).join('')}</tr></thead><tbody>${r.slice(2).map(x=>`<tr>${c(x).map(t=>`<td>${inl(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;continue}
+  if(l.startsWith('- ')){const it=[];while(i<L.length&&L[i].startsWith('- '))it.push(L[i++].slice(2));o+='<ul>'+it.map(t=>`<li>${inl(t)}</li>`).join('')+'</ul>';continue}
+  if(m=l.match(/^(\d+)\. /)){const st=m[1],it=[];while(i<L.length&&/^\d+\. /.test(L[i]))it.push(L[i++].replace(/^\d+\. /,''));o+=`<ol start="${st}">${it.map(t=>`<li>${inl(t)}</li>`).join('')}</ol>`;continue}
+  const p=[];while(i<L.length&&L[i].trim()&&!blk.test(L[i]))p.push(L[i++]);o+=`<p>${inl(p.join(' '))}</p>`;
+ }
+ return o;
+}
+function secHtml(s){
+ if(s.free)return `<section class="rs" id="r-${s.id}"><h2>${esc(s.title)}</h2><p class="rmeta">${mins(s.minutes)} قراية، ببلاش</p>${md(s.md)}</section>`;
+ return `<section class="rs locked" id="r-${s.id}"><h2>${esc(s.title)}</h2><p class="rmeta">في النسخة الكاملة، ${mins(s.minutes)} قراية</p>${s.teaser?`<p class="tease">${esc(s.teaser)}</p>`:''}<ul class="subs">${s.subs.map(x=>`<li>${lockSvg}${esc(x)}</li>`).join('')}</ul><div class="row"><a class="btn gold" href="#join">احجز بسعر الإطلاق</a><a class="btn line" href="#prices">شوف الباقات</a></div></section>`;
+}
+function renderBook(){
+ if(!BOOK)return;
+ $('#rtext').innerHTML=`<h1>${esc(BOOK.title)}</h1><p class="bsub">${esc(BOOK.subtitle)}</p><p class="disc">${esc(BOOK.note)}</p>`+BOOK.sections.map(secHtml).join('');
+ $('#toc').innerHTML=BOOK.sections.map(s=>`<button type="button" data-id="${s.id}"><span>${esc(s.title.split(':')[0])}</span>${s.free?'':lockSvg}</button>`).join('');
+ $('#mins').textContent=`حوالي ${BOOK.sections.reduce((a,s)=>a+s.minutes,0)} دقيقة قراية`;
+}
+const rb=$('#rbody');
+document.documentElement.style.setProperty('--rfs',load('mk-fs',19)+'px');
+function setFs(d){const v=Math.max(16,Math.min(26,(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--rfs'))||19)+d));document.documentElement.style.setProperty('--rfs',v+'px');save('mk-fs',v)}
+$('#fsm').addEventListener('click',()=>setFs(-1));
+$('#fsp').addEventListener('click',()=>setFs(1));
+$('#toc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=$('#r-'+b.dataset.id);if(t)rb.scrollTo({top:t.offsetTop-(innerWidth<=860?70:16),behavior:reduce?'auto':'smooth'})});
+let ticking=false,saveT=0;
+rb.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+ ticking=false;const max=rb.scrollHeight-rb.clientHeight;$('#rpb').style.width=(max>0?rb.scrollTop/max*100:0)+'%';
+ let cur=null;document.querySelectorAll('.rs').forEach(s=>{if(s.offsetTop<=rb.scrollTop+140)cur=s});
+ document.querySelectorAll('.toc button').forEach(b=>{const on=!!cur&&('r-'+b.dataset.id)===cur.id;b.classList.toggle('on',on);if(on&&innerWidth<=860)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+ if(cur)$('#rtitle').textContent=cur.querySelector('h2').textContent;
+ clearTimeout(saveT);saveT=setTimeout(()=>save('mk-pos',rb.scrollTop),400);
+})});
+function openReader(target){
+ const r=$('#reader');const was=!r.hidden;r.hidden=false;document.body.classList.add('noscroll');
+ const go=()=>{const t=target&&$('#r-'+target);rb.scrollTop=t?t.offsetTop-16:(was?rb.scrollTop:load('mk-pos',0));rb.dispatchEvent(new Event('scroll'))};
+ if(BOOK)requestAnimationFrame(go);else openTo=go;
+ rb.focus({preventScroll:true});
+}
+function closeReader(){$('#reader').hidden=true;document.body.classList.remove('noscroll')}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==='read'||h.startsWith('read-'))openReader(h.slice(5));else closeReader()}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#reader').hidden)location.hash='free'});
+fetch('book.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{BOOK=d;renderBook();if(openTo){requestAnimationFrame(openTo);openTo=null}}).catch(()=>{$('#rtext').innerHTML='<p>مقدرناش نحمّل الكتاب دلوقتي. جرّب تفتح الصفحة تاني.</p>'});
+route();
+
+function freeHtml(){
+ const body=BOOK.sections.filter(s=>s.free).map(s=>`<h2>${esc(s.title)}</h2>${md(s.md)}`).join('');
+ return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ميكافيلي في زمن التريند: الجزء المجاني</title><style>body{font:19px/1.9 "Noto Naskh Arabic",Tahoma,serif;max-width:40em;margin:40px auto;padding:0 20px;color:#1d1112}h1,h2,h3,h4{line-height:1.4;font-family:Tahoma,sans-serif;color:#7c1518}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #dcc;padding:6px 8px;text-align:start}blockquote{background:#fbeccc;margin:1em 0;padding:12px 18px;border-radius:10px}</style></head><body><h1>${esc(BOOK.title)}</h1><p><b>${esc(BOOK.subtitle)}</b></p><p>${esc(BOOK.note)}</p>${body}<hr><p>الكتاب كامل في <b>ميكافيلي في زمن التريند</b>: 5 فصول، وخاتمة، و3 ملاحق.</p></body></html>`;
+}
+
+/* ---------- capabilities: db, user, downloads ---------- */
+(async()=>{
+ const use=window.claude&&window.claude.use;
+ if(!use)return;
+ const [db,user,dl]=await Promise.all([use('db'),use('user'),use('downloads')].map(p=>Promise.resolve(p).catch(()=>null)));
+ DB=db;USER=user;
+ if(dl){
+  $('#dlbtn').hidden=false;
+  $('#dlbtn').addEventListener('click',async()=>{
+   if(!BOOK){$('#dlmsg').textContent='الكتاب لسه بيتحمّل، ثواني وجرّب.';return}
+   try{await dl.save({filename:'machiavelli-trend-free.html',data:freeHtml()});$('#dlmsg').textContent='الملف اتنزل. افتحه من أي متصفح.'}catch(e){$('#dlmsg').textContent='التحميل اتلغى.'}
+  });
+ }
+ if(USER){try{UID=await USER.id()}catch(e){UID=null}}
+ if(DB&&UID){
+  try{const s=await DB.doc('waitlist/'+UID).get();if(s.exists){const d=s.data()||{};$('#jn').value=d.name||'';$('#je').value=d.email||'';const r=$('#pl-'+d.plan);if(r)r.checked=true;say('انت في القائمة بالفعل. تقدر تعدّل بياناتك.','ok');$('#jbtn').textContent='حدّث بياناتي'}}catch(e){}
+ }
+ if(DB&&USER){let ed=false;try{ed=await USER.canEdit()}catch(e){}if(ed)startOwner()}
+})();
+}
+</script>
+</body>
+</html>
