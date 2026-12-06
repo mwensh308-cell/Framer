@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راتبك يكفي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, practical book launch for young Egyptians who run out of salary by the 20th
+   IDEA the paper salary envelopes a grandmother kept in the wardrobe: البيت، المزاج، بكرة
+   PICTURE three kraft envelopes with banknotes rising out of them, sized live from the visitor's salary
+   COLOUR banknote green fields, kraft paper envelopes, one sharp orange for actions; night is the same green, deeper
+   TYPE Alexandria (Egyptian display sans) for headings and UI + Noto Naskh Arabic for reading the book
+   LAYOUT title across the top, controls beside the envelopes; phone: title, envelopes, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1612);--ink:light-dark(#0f241c,#e6efe9);--mute:light-dark(#4b5f56,#9fb3aa);--line:light-dark(#dbe4de,#22362d);--soft:light-dark(#f0f5f1,#11211a);--g:light-dark(#0d4a37,#0b3729);--g2:light-dark(#0a3b2c,#082a1f);--on:#f2f7f3;--onm:#bcd3c6;--acc:#ff5a1f;--acci:#2b0d00;--k1:#dcb57e;--k2:#bd8d54;--k3:#8f6337;--b1:#d4ead0;--b2:#a3cda9;--bi:#3e7a51}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Alexandria,"Noto Naskh Arabic",Tahoma,sans-serif;overflow-x:clip}
+body.noscroll{overflow:hidden}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+[hidden]{display:none!important}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--mute);max-width:60ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid transparent;font:700 16px/1.2 Alexandria,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.acc{background:var(--acc);color:var(--acci)}
+.btn.acc:hover{background:#ff7340}
+.btn.line{border-color:currentColor;background:transparent;color:inherit}
+.btn.line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--g);color:var(--on);border-bottom:1px solid #ffffff1a}
+.top .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{flex:none;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--onm);font-weight:500}
+.nav a:hover{color:var(--on);background:#ffffff14}
+.top .btn{min-height:42px;padding:8px 18px}
+/* hero */
+.hero{background:var(--g);color:var(--on);padding-top:clamp(28px,4vw,52px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"t t" "c p";gap:clamp(20px,3vw,40px)}
+.ht{grid-area:t;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 48px;justify-content:space-between}
+.ht h1{font-size:clamp(54px,7.6vw,100px);font-weight:800;line-height:1.2}
+.ht p{font-size:clamp(17px,1.6vw,20px);color:var(--onm);max-width:34ch;padding-bottom:.6em}
+.ht p b{color:var(--on)}
+.hc{grid-area:c;display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--g2);border-radius:20px;padding:22px}
+.panel label{display:block;font-weight:700;margin-bottom:8px}
+.money{position:relative}
+.money input{width:100%;height:60px;border-radius:14px;border:0;padding:0 18px 0 52px;font:800 26px Alexandria,sans-serif;color:#0f241c;background:#fff;direction:ltr;text-align:right}
+.money span{position:absolute;left:18px;top:50%;translate:0 -50%;color:#4b5f56;font-weight:700}
+input[type=range]{width:100%;margin:16px 0 4px;accent-color:var(--acc);height:28px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--onm)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{margin:0;padding:10px 16px;border-radius:999px;border:1.5px solid #ffffff40;font-weight:700;cursor:pointer;direction:ltr;min-height:44px;display:flex;align-items:center}
+.chips input:checked+label{background:var(--k1);color:#2a1a08;border-color:var(--k1)}
+.chips input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+.hint{font-size:14px;color:var(--onm);margin-top:10px;min-height:1.6em}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hp{grid-area:p;display:flex;flex-direction:column}
+.stage{position:relative;border-radius:24px;background:linear-gradient(170deg,#ffffff14,#ffffff03 60%);padding:clamp(18px,3vw,32px) clamp(14px,3vw,32px) 0}
+.envs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,28px);height:clamp(250px,30vw,350px)}
+.env{position:relative;height:100%}
+.env::after{content:"";position:absolute;inset-inline:6%;bottom:-9px;height:16px;border-radius:50%;background:#00000040}
+.back{position:absolute;inset:auto 0 0 0;height:64%;background:var(--k2);border-radius:12px 12px 10px 10px}
+.cash{position:absolute;inset-inline:10%;bottom:22%;height:calc(28% + var(--h,.5) * 50%);transition:height .6s cubic-bezier(.3,1.4,.5,1)}
+.cash i{position:absolute;inset:0;border-radius:6px;border:1.5px solid var(--bi);background:radial-gradient(ellipse 22% 9% at 50% 13%,#ffffff8c 0 70%,transparent 72%),repeating-linear-gradient(0deg,transparent 0 11px,#3e7a512e 11px 12px),linear-gradient(var(--b1),var(--b2))}
+.cash i:nth-child(1){rotate:-4deg;translate:-6% 3%;filter:brightness(.93)}
+.cash i:nth-child(2){rotate:3deg;translate:5% 1%;filter:brightness(.97)}
+.front{position:absolute;inset:auto 0 0 0;height:56%;border-radius:4px 4px 12px 12px;background:linear-gradient(180deg,var(--k1),#cda266);color:#2a1a08;display:flex;flex-direction:column;justify-content:flex-end;padding:10px clamp(8px,1.4vw,16px) 12px;overflow:hidden}
+.front::before{content:"";position:absolute;inset:0;background:var(--k3);opacity:.28;clip-path:polygon(0 0,50% 44%,100% 0,100% 6%,50% 50%,0 6%)}
+.front b{font-size:clamp(13px,1.3vw,16px);position:relative}
+.front strong{font-size:clamp(19px,2.3vw,30px);font-weight:800;white-space:nowrap;position:relative;line-height:1.15}
+.front small{font-size:13px;font-weight:700;opacity:.7;position:relative;direction:ltr;text-align:right}
+.descs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,28px);padding:20px 0 18px;font-size:13px;color:var(--onm);line-height:1.45}
+.sum{margin-top:14px;font-size:18px}
+.sum b{color:var(--k1);white-space:nowrap}
+.sum small{display:block;font-size:14px;color:var(--onm);margin-top:4px}
+/* who */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.who ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.who li{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.7vw,20px);font-weight:500}
+.who li .ic{width:30px;height:30px;color:var(--k2);stroke-width:1.6}
+.who .not{margin-top:18px;color:var(--mute)}
+/* route */
+.soft{background:var(--soft)}
+.route{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}
+.route::before{content:"";position:absolute;top:22px;inset-inline:6%;height:6px;border-radius:3px;background:var(--g)}
+.st{position:relative;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pill{background:var(--g);color:var(--on);font-weight:800;font-size:18px;min-height:50px;padding:0 20px;border-radius:999px;display:flex;align-items:center;border:4px solid var(--soft);margin-bottom:6px}
+.st:nth-child(5) .pill{background:var(--acc);color:var(--acci)}
+.st .n{font-size:13px;color:var(--mute);font-weight:500}
+.st p{color:var(--mute)}
+.st ul{margin:6px 0 0;padding-inline-start:18px;font-size:14px;color:var(--mute)}
+/* free reading */
+.free .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cover{width:clamp(190px,22vw,270px);aspect-ratio:2/3;border-radius:14px 4px 4px 14px;background:var(--g);color:var(--on);padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:inset -10px 0 0 -4px #00000030,inset 14px 0 0 -8px #ffffff1c,10px 12px 0 -2px var(--line)}
+.cover .mini{display:flex;gap:7px;align-items:flex-end;height:84px}
+.cover .mini i{flex:1;height:44px;border-radius:3px;background:var(--k1);position:relative}
+.cover .mini i::before{content:"";position:absolute;inset-inline:16%;bottom:40%;height:var(--m);border-radius:2px;background:var(--b2);z-index:-1}
+.cover .mini i{isolation:auto}
+.cover .mini{isolation:isolate}
+.cover strong{font-size:clamp(30px,3.4vw,42px);line-height:1.2;font-weight:800}
+.cover small{color:var(--onm);font-size:13px;line-height:1.5}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-weight:700}
+.stats li{white-space:nowrap}
+.quote{margin:22px 0;font:400 clamp(19px,1.9vw,22px)/1.9 "Noto Naskh Arabic",serif;padding:18px 22px;border-radius:16px;background:var(--soft)}
+/* challenge */
+.ch .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:18px 0 8px}
+.meter i{display:block;height:100%;background:var(--g);border-radius:6px;transition:width .4s}
+.grid30{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:18px}
+.day{aspect-ratio:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px Alexandria,sans-serif;cursor:pointer;position:relative;padding:0}
+.day[data-w="1"]{border-color:color-mix(in srgb,var(--g) 30%,var(--line))}
+.day.done{background:var(--g);color:var(--on);border-color:var(--g)}
+.day.sel{outline:3px solid var(--acc);outline-offset:2px}
+.det{position:sticky;top:96px;background:var(--soft);border-radius:20px;padding:24px}
+.det .wk{color:var(--mute);font-weight:500}
+.det h3{font-size:24px;margin:10px 0 18px;line-height:1.35}
+.det .row{display:flex;flex-wrap:wrap;gap:8px}
+.det .btn.line{color:var(--ink);min-height:44px;padding:8px 16px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
+/* prices */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px;align-items:stretch}
+.card{border:1.5px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.card.hot{background:var(--g);color:var(--on);border-color:var(--g)}
+.card .tag{align-self:flex-start;background:var(--k1);color:#2a1a08;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price strong{font-size:clamp(36px,3.4vw,46px);font-weight:800;line-height:1;white-space:nowrap}
+.price s{color:var(--mute);white-space:nowrap}
+.card.hot .price s,.card.hot .sub{color:var(--onm)}
+.sub{font-size:14px;color:var(--mute)}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1}
+.card li{display:flex;gap:8px;align-items:flex-start}
+.card li .ic{color:var(--g);margin-top:3px}
+.card.hot li .ic{color:var(--k1)}
+.card .btn{width:100%}
+.card .btn.line{color:inherit}
+/* join */
+.join{background:var(--g);color:var(--on)}
+.join .split{align-items:center}
+.join .lead{color:var(--onm)}
+.perks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:17px}
+.perks li{display:flex;gap:10px;align-items:center}
+.perks .ic{color:var(--k1)}
+form.f{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.fld label{display:block;font-weight:700;margin-bottom:6px}
+.fld label small{font-weight:400;color:var(--mute)}
+.fld input[type=text],.fld input[type=email]{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:16px Alexandria,sans-serif}
+.fld input:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 25%,transparent)}
+.f .chips label{border-color:var(--line);color:var(--ink)}
+.f .chips input:checked+label{background:var(--g);color:var(--on);border-color:var(--g)}
+.st-msg{min-height:1.6em;font-weight:500}
+.st-msg.ok{color:light-dark(#0d6b45,#7fd6a6)}
+.st-msg.err{color:light-dark(#b4260c,#ff9a7a)}
+.priv{font-size:13px;color:var(--mute)}
+/* owner */
+.own{border:2px dashed var(--line);border-radius:22px;padding:24px}
+.own .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:12px 0 16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--mute)}
+/* faq */
+.faq .in{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-size:19px;font-weight:700;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--g)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 20px;color:var(--mute);font-size:17px;max-width:70ch}
+/* footer */
+footer{background:var(--g2);color:var(--onm)}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start}
+footer .logo{color:var(--on)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer nav a{text-decoration:none;padding:8px 0}
+footer small{display:block;font-size:13px;margin-top:6px}
+/* reader */
+#reader{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.rbar{background:var(--g);color:var(--on);display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px);position:relative}
+.rbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.rbar .btn{min-height:42px;padding:6px 14px;font-size:15px}
+.rbar .fs{display:flex;gap:6px}
+.rbar .fs button{width:44px;height:42px;border-radius:12px;border:1.5px solid #ffffff40;background:transparent;color:var(--on);font:700 16px Alexandria,sans-serif;cursor:pointer}
+.rprog{position:absolute;inset:auto 0 0 0;height:4px;background:#ffffff1f}
+.rprog i{display:block;height:100%;width:0;background:var(--acc)}
+.rbody{overflow-y:auto;overscroll-behavior:contain;outline:none}
+.rwrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,56px);max-width:1120px;margin:0 auto;padding:32px max(4vw,16px) 80px}
+.toc{position:sticky;top:24px;align-self:start;display:grid;gap:4px}
+.toc button{display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:start;background:none;border:0;border-radius:10px;padding:10px 12px;font:500 15px/1.4 Alexandria,sans-serif;color:var(--mute);cursor:pointer;min-height:44px}
+.toc button:hover{background:var(--soft)}
+.toc button.on{background:var(--soft);color:var(--ink);font-weight:700}
+.toc .ic{width:16px;height:16px}
+article{font:400 var(--rfs,19px)/1.95 "Noto Naskh Arabic",serif;max-width:68ch}
+article h1{font:800 clamp(38px,5vw,56px)/1.3 Alexandria,sans-serif}
+article .bsub{font:500 19px Alexandria,sans-serif;color:var(--mute);margin:16px 0 18px}
+article h2{font:800 clamp(28px,3.4vw,38px)/1.3 Alexandria,sans-serif;margin:0 0 6px}
+article h3{font:700 23px/1.3 Alexandria,sans-serif;margin:34px 0 10px}
+article h4{font:700 19px Alexandria,sans-serif;margin:28px 0 8px}
+article p{margin:0 0 16px}
+article ul,article ol{margin:0 0 16px;padding-inline-start:26px}
+article li{margin-bottom:6px}
+article li.ck{list-style:none;position:relative}
+article li.ck::before{content:"";position:absolute;inset-inline-start:-26px;top:.55em;width:15px;height:15px;border:2px solid var(--mute);border-radius:4px}
+article blockquote{margin:20px 0;padding:14px 20px;border-radius:14px;background:color-mix(in srgb,var(--k1) 26%,var(--bg))}
+article table{font:15px/1.5 Alexandria,sans-serif;margin:10px 0 22px}
+article .scroll{margin-inline:-4px}
+.rs{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.rmeta{font:500 14px Alexandria,sans-serif;color:var(--mute);margin-bottom:22px!important}
+.lock .tease{color:var(--mute);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.lock ul.subs{list-style:none;padding:0;font:500 16px Alexandria,sans-serif;display:grid;gap:8px;margin:12px 0 20px}
+.lock ul.subs li{display:flex;gap:10px;align-items:center}
+.lock .row{display:flex;flex-wrap:wrap;gap:10px;font-family:Alexandria,sans-serif}
+.lock .btn.line{color:var(--ink)}
+.disc{font:14px/1.7 Alexandria,sans-serif;color:var(--mute);padding:12px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:34px}
+@media(max-width:1000px){
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.route{grid-template-columns:minmax(0,1fr);gap:28px}
+.route::before{top:0;bottom:0;inset-inline:40px auto;width:6px;height:auto}
+.st{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:18px;align-items:start}
+.st .pill{grid-row:span 4;justify-content:center;padding:0 8px;font-size:16px}
+}
+@media(max-width:860px){
+.hero .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "c"}
+.split,.ch .in,.free .in{grid-template-columns:minmax(0,1fr)}
+.free .cover{justify-self:center}
+.det{position:static}
+.grid30{grid-template-columns:repeat(6,minmax(0,1fr))}
+.rwrap{grid-template-columns:minmax(0,1fr);padding-top:0}
+.toc{position:sticky;top:0;z-index:2;display:flex;overflow-x:auto;background:var(--bg);margin-inline:calc(-1 * max(4vw,16px));padding:8px max(4vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.toc button{flex:none;white-space:nowrap;padding:8px 12px}
+.nav{display:none}
+.top .in{justify-content:space-between}
+}
+@media(max-width:600px){
+.cards{grid-template-columns:minmax(0,1fr)}
+.envs{height:230px}
+.descs{font-size:12.5px}
+table{font-size:13px}
+th,td{padding:6px 4px}
+.rbar .lbl{display:none}
+.top .btn{padding:8px 14px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cash,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-env" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.5 7.5 12 13l8.5-5.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-ck" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="in">
+  <a class="logo" href="#top" aria-label="راتبك يكفي">
+   <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><rect x="7" y="2" width="20" height="16" rx="2" fill="#a3cda9" stroke="#3e7a51" stroke-width="1.5"/><rect x="2" y="11" width="30" height="18" rx="3" fill="#dcb57e"/><path d="M2.5 12 17 21l14.5-9" fill="none" stroke="#8f6337" stroke-width="1.6"/></svg>
+   راتبك يكفي
+  </a>
+  <nav class="nav" aria-label="أقسام الموقع">
+   <a href="#calc">الظروف</a><a href="#inside">جوّه الكتاب</a><a href="#free">اقرا ببلاش</a><a href="#challenge">تحدي الـ30 يوم</a><a href="#prices">الأسعار</a><a href="#faq">أسئلة</a>
+  </nav>
+  <a class="btn acc" href="#join">احجز نسختك</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero band" id="calc" aria-labelledby="h1">
+ <div class="in">
+  <div class="ht">
+   <h1 id="h1">راتبك يكفي</h1>
+   <p>كتاب بالمصري بيعلّمك تقسّم مرتبك على <b>تلات ظروف</b>، وتحوّش من غير ما تعيش محروم، في 30 يوم. جرّب على مرتبك دلوقتي.</p>
+  </div>
+  <div class="hp">
+   <div class="stage">
+    <div class="envs" id="envs" role="img" aria-label="تقسيم المرتب على تلات ظروف"></div>
+    <div class="descs" id="descs"></div>
+   </div>
+   <p class="sum" id="sum" aria-live="polite"></p>
+  </div>
+  <div class="hc">
+   <div class="panel">
+    <label for="sal">مرتبك الصافي في الشهر</label>
+    <div class="money"><input id="sal" type="number" inputmode="numeric" min="0" step="100" value="12000"><span>ج</span></div>
+    <input id="rng" type="range" min="2000" max="60000" step="500" value="12000" aria-label="المرتب">
+    <div class="scale"><span>2,000</span><span>60,000</span></div>
+    <div class="chips" role="radiogroup" aria-label="نسبة الظروف">
+     <input type="radio" name="pre" id="p50" value="50"><label for="p50">50 / 30 / 20</label>
+     <input type="radio" name="pre" id="p60" value="60" checked><label for="p60">60 / 20 / 20</label>
+     <input type="radio" name="pre" id="p70" value="70"><label for="p70">70 / 20 / 10</label>
+    </div>
+    <p class="hint" id="hint"></p>
+   </div>
+   <div class="ctas">
+    <a class="btn acc" href="#read">اقرا الفصل الأول ببلاش</a>
+    <a class="btn line" href="#join">احجز بخصم 40%</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band who" aria-labelledby="h-who">
+ <div class="in split">
+  <div>
+   <h2 id="h-who">الكتاب ده ليك لو...</h2>
+   <p class="lead">مش محاضرة عن الفلوس، ولا كلام عن «الأغنيا بيفكروا إزاي». نظام بسيط معمول على مقاس حياتنا: الإيجار، والجمعية، ورمضان والعيد، والتقسيط، والدهب.</p>
+  </div>
+  <div>
+   <ul>
+    <li><svg class="ic"><use href="#i-env"/></svg>مرتبك ثابت، بس بيخلص قبل آخر الشهر.</li>
+    <li><svg class="ic"><use href="#i-env"/></svg>نفسك تحوّش من زمان، وكل مرة تبدأ وتقف بعد شهر.</li>
+    <li><svg class="ic"><use href="#i-env"/></svg>عليك أقساط أو سلف أو كارت، وحاسس إنها مش بتخلص.</li>
+    <li><svg class="ic"><use href="#i-env"/></svg>شغال فريلانس ودخلك بيطلع وينزل.</li>
+    <li><svg class="ic"><use href="#i-env"/></svg>سامع عن الاستثمار وخايف تبدأ غلط.</li>
+   </ul>
+   <p class="not">ومش ليك لو مستني طريقة تكسب بيها فلوس كتير بسرعة. مفيش هنا سحر، فيه نظام.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band soft" id="inside" aria-labelledby="h-in">
+ <div class="in">
+  <h2 id="h-in">خمس محطات، من الفوضى للنظام</h2>
+  <p class="lead">فصل كل أسبوع تقريباً، وفي آخر كل فصل تمرين. وفي آخر الكتاب خطة 30 يوم وتلات قوالب جاهزة للطباعة.</p>
+  <ol class="route" id="route"></ol>
+ </div>
+</section>
+
+<section class="band free" id="free" aria-labelledby="h-free">
+ <div class="in">
+  <div class="cover" aria-hidden="true">
+   <div class="mini"><i style="--m:52px"></i><i style="--m:40px"></i><i style="--m:40px"></i></div>
+   <div><strong>راتبك يكفي</strong><br><small>دليل عملي بالمصري عشان تدير فلوسك وتحوّش في 30 يوم</small></div>
+  </div>
+  <div>
+   <h2 id="h-free">اقرا المقدمة والفصل الأول ببلاش</h2>
+   <ul class="stats"><li>5 فصول</li><li>خطة 30 يوم</li><li>3 قوالب جاهزة</li><li id="mins">حوالي 30 دقيقة قراية</li></ul>
+   <p class="quote">«النهارده 20 في الشهر. كريم فاتح تطبيق البنك وبيبص للرقم كأنه بيبص لنتيجة امتحان مذاكرلوش. المرتب نزل من عشرين يوم بس، ولسه قدامه عشر أيام كاملين.»</p>
+   <div class="ctas">
+    <a class="btn acc" href="#read" id="readbtn">ابدأ القراية</a>
+    <button class="btn line" type="button" id="dlbtn" hidden><svg class="ic"><use href="#i-dl"/></svg>نزّل الجزء المجاني</button>
+   </div>
+   <p class="note" id="dlmsg" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band soft ch" id="challenge" aria-labelledby="h-ch">
+ <div class="in">
+  <div>
+   <h2 id="h-ch">تحدي الـ30 يوم</h2>
+   <p class="lead">مهمة صغيرة كل يوم، مش بتاخد أكتر من 20 دقيقة. علّم على اللي خلّصته، وتقدّمك بيتحفظ على جهازك.</p>
+   <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+   <p id="prog" aria-live="polite"></p>
+   <div class="grid30" id="grid30" role="group" aria-label="أيام التحدي"></div>
+  </div>
+  <div class="det" aria-live="polite">
+   <p class="wk" id="dwk"></p>
+   <h3 id="dtask"></h3>
+   <div class="row">
+    <button class="btn acc" type="button" id="dtog"></button>
+    <button class="btn line" type="button" id="dprev">السابق</button>
+    <button class="btn line" type="button" id="dnext">اللي بعده</button>
+   </div>
+   <p class="note" id="exnote">علّمنا أول 3 أيام كمثال. <button class="linkbtn" type="button" id="reset">امسح وابدأ من الأول</button></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="prices" aria-labelledby="h-pr">
+ <div class="in">
+  <h2 id="h-pr">اختار باقتك، واحجزها بسعر الإطلاق</h2>
+  <p class="lead">اللي في قائمة الانتظار بياخد خصم 40% لأول 72 ساعة بعد الإطلاق. الدفع بالكارت، أو المحافظ الإلكترونية، أو في منافذ فوري.</p>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="band join" id="join" aria-labelledby="h-join">
+ <div class="in split">
+  <div>
+   <h2 id="h-join">احجز مكانك في قائمة الانتظار</h2>
+   <p class="lead">سيب إيميلك، وأول ما الكتاب ينزل هيوصلك إشعار ولينك الخصم.</p>
+   <ul class="perks">
+    <li><svg class="ic"><use href="#i-ck"/></svg>خصم 40% لأول 72 ساعة</li>
+    <li><svg class="ic"><use href="#i-ck"/></svg>رسالة واحدة يوم الإطلاق، من غير إزعاج</li>
+    <li><svg class="ic"><use href="#i-ck"/></svg>تقدر تغيّر الباقة في أي وقت</li>
+   </ul>
+  </div>
+  <form class="f" id="jf" novalidate>
+   <div class="fld"><label for="jn">اسمك <small>(اختياري)</small></label><input type="text" id="jn" autocomplete="given-name" maxlength="60"></div>
+   <div class="fld"><label for="je">إيميلك</label><input type="email" id="je" autocomplete="email" maxlength="120" dir="ltr" placeholder="name@gmail.com" required></div>
+   <div class="fld"><label>الباقة اللي ناوي عليها</label>
+    <div class="chips" id="plans" role="radiogroup" aria-label="الباقة"></div>
+   </div>
+   <button class="btn acc" type="submit" id="jbtn">احجزلي مكان</button>
+   <p class="st-msg" id="jst" role="status"></p>
+   <p class="priv">مش هنستخدم إيميلك غير في إشعار الإطلاق، ومش هنشاركه مع حد.</p>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="owner" hidden aria-labelledby="h-own">
+ <div class="in own">
+  <h2 id="h-own">قائمة الانتظار</h2>
+  <p class="note">القسم ده باين ليك انت بس كصاحب الصفحة.</p>
+  <div class="row"><b id="ocount"></b><span id="oplans"></span><button class="btn line" type="button" id="ocsv">انسخ القائمة (CSV)</button><span class="note" id="omsg" aria-live="polite"></span></div>
+  <div class="scroll"><table><thead><tr><th>الاسم</th><th>الإيميل</th><th>الباقة</th><th>التاريخ</th></tr></thead><tbody id="orows"></tbody></table></div>
+ </div>
+</section>
+
+<section class="band faq soft" id="faq" aria-labelledby="h-faq">
+ <div class="in">
+  <h2 id="h-faq">أسئلة بتتسأل كتير</h2>
+  <div style="margin-top:20px">
+   <details open><summary>الكتاب كله بالعامية المصرية؟</summary><p>أيوه، من أول صفحة لآخر صفحة، بلغة بسيطة زي ما بنتكلم، ومع أمثلة بالأرقام من حياتنا: كريم ومرتبه الـ12 ألف هيمشي معاك في الكتاب كله.</p></details>
+   <details><summary>مرتبي صغير، الكتاب هينفعني؟</summary><p>النظام معمول للمرتبات العادية مش الكبيرة. فيه نسبة 70/20/10 مخصوص للي الأساسيات واكلة مرتبه. ولو طبقت النظام بجد ولسه المرتب مش مكفي الأساسيات، الكتاب بيقولك بصراحة إن المشكلة ساعتها في الدخل، وبيقولك تبدأ منين.</p></details>
+   <details><summary>أنا فريلانسر ودخلي مش ثابت؟</summary><p>فيه جزء كامل عن الدخل المتغير: إزاي تعمل ميزانيتك على أقل شهر، و«ظرف التسوية» اللي بيشيلك في الشهور الوحشة.</p></details>
+   <details><summary>الكتاب هيقولّي أستثمر في إيه؟</summary><p>بيشرح الاختيارات المتاحة للمبتدئ في مصر: الشهادات، والدهب، والصناديق، والبورصة، ومخاطرة كل واحد وعلامات النصب. بس مش بيدي توصية شخصية، والقرار في الآخر قرارك.</p></details>
+   <details><summary>هستلم الكتاب إزاي؟</summary><p>بعد الدفع هيوصلك لينك تحميل على طول على الإيميل، ونسخة تقراها على الموقع من أي جهاز.</p></details>
+   <details><summary>لو الكتاب مفادنيش؟</summary><p>عندك 14 يوم. لو طبقت التمارين وحسيت إنه مفادكش، ابعتلنا وهنرجعلك فلوسك.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="in">
+  <div>
+   <a class="logo" href="#top">راتبك يكفي</a>
+   <small>كتاب بالمصري عن الفلوس والتحويش.</small>
+   <small>للتواصل: <span dir="ltr">hello@ratebak-yekfy.com</span></small>
+   <small>الدومين والإيميل مقترحين لحد ما يتحجزوا، والأسعار مبدئية.</small>
+  </div>
+  <nav aria-label="روابط الفوتر"><a href="#calc">الحاسبة</a><a href="#inside">جوّه الكتاب</a><a href="#read">اقرا ببلاش</a><a href="#challenge">التحدي</a><a href="#prices">الأسعار</a><a href="#join">قائمة الانتظار</a></nav>
+  <small>© 2026 راتبك يكفي. الكتاب للتوعية المالية العامة، ومش نصيحة استثمارية شخصية.</small>
+ </div>
+</footer>
+
+<div id="reader" hidden role="dialog" aria-modal="true" aria-label="قراية الكتاب">
+ <div class="rbar">
+  <a class="btn line" href="#free">رجوع<span class="lbl">للموقع</span></a>
+  <b id="rtitle">راتبك يكفي</b>
+  <div class="fs"><button type="button" id="fsm" aria-label="صغّر الخط">أ−</button><button type="button" id="fsp" aria-label="كبّر الخط">أ+</button></div>
+  <div class="rprog"><i id="rpb"></i></div>
+ </div>
+ <div class="rbody" id="rbody" tabindex="-1">
+  <div class="rwrap">
+   <nav class="toc" id="toc" aria-label="الفهرس"></nav>
+   <article id="rtext"><p>بنحمّل الكتاب...</p></article>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const mins=n=>n===1?'دقيقة':n===2?'دقيقتين':n<=10?n+' دقايق':n+' دقيقة';
+
+/* ---------- the three envelopes ---------- */
+const PRE={'50':[50,30,20],'60':[60,20,20],'70':[70,20,10]};
+const HINT={'50':'لو أساسياتك خفيفة: ساكن مع أهلك أو مفيش عليك إيجار.','60':'الأنسب لأغلب الناس.','70':'لو الأساسيات واكلة مرتبك، كبداية لحد ما تظبط.'};
+const ENV=[['ظرف البيت','إيجار، وأكل، ومواصلات، وأقساط'],['ظرف المزاج','خروجات، ودليفري، واشتراكات'],['ظرف بكرة','تحويش، وطوارئ، وسداد ديون']];
+const calc=load('ry-calc',{s:12000,p:'60'});
+const sal=$('#sal'),rng=$('#rng');
+$('#envs').innerHTML=ENV.map(e=>`<div class="env"><div class="back"></div><div class="cash"><i></i><i></i><i></i></div><div class="front"><b>${e[0]}</b><strong>0 ج</strong><small></small></div></div>`).join('');
+$('#descs').innerHTML=ENV.map(e=>`<span>${e[1]}</span>`).join('');
+function drawCalc(){
+ const s=Math.max(0,Math.min(1e7,+calc.s||0)),p=PRE[calc.p]||PRE['60'];
+ document.querySelectorAll('.env').forEach((el,i)=>{
+  el.style.setProperty('--h',s?p[i]/70:0);
+  el.querySelector('strong').textContent=fmt(s*p[i]/100)+' ج';
+  el.querySelector('small').textContent=p[i]+'%';
+ });
+ const t=s*p[2]/100;
+ $('#sum').innerHTML=s?`ظرف بكرة لوحده = <b>${fmt(t*12)} ج</b> في السنة.<small>ولو كمّلت تلات سنين: ${fmt(t*36)} ج، من غير ما تحسب أي عائد.</small>`:'اكتب مرتبك الصافي عشان نقسّمه.';
+ $('#hint').textContent=HINT[calc.p]||'';
+ save('ry-calc',calc);
+}
+sal.value=calc.s;rng.value=Math.min(60000,Math.max(2000,calc.s));
+const pr=document.querySelector(`input[name=pre][value="${calc.p}"]`);if(pr)pr.checked=true;
+sal.addEventListener('input',()=>{calc.s=+sal.value||0;rng.value=Math.min(60000,Math.max(2000,calc.s));drawCalc()});
+rng.addEventListener('input',()=>{calc.s=+rng.value;sal.value=calc.s;drawCalc()});
+document.querySelectorAll('input[name=pre]').forEach(r=>r.addEventListener('change',()=>{calc.p=r.value;drawCalc()}));
+drawCalc();
+
+/* ---------- route of chapters ---------- */
+const ROUTE=[
+ ['اعرف','الفصل الأول','فلوسك بتروح فين','تحدي السبع أيام بيكشفلك التسريب اللي مش شايفه.',['تحدي السبع أيام','الثابت والمتغير والمهدر','خريطة مصروفاتك']],
+ ['قسّم','الفصل التاني','ميزانية مبتخنقكش','نظام التلات ظروف بنسبة تناسب واقعك.',['قاعدة 50/30/20 بالمصري','ميزانيتك في 20 دقيقة','أخطاء شائعة']],
+ ['حوّش','الفصل التالت','التحويش الأوتوماتيك','ادفع لنفسك الأول، وابني صندوق الطوارئ.',['ادفع لنفسك الأول','صندوق الطوارئ','الجمعية وتحديات التحويش']],
+ ['سدّد','الفصل الرابع','اخلص من الديون','خطة واضحة للكارت والأقساط والسلف.',['كرة التلج ولا الانهيار الجليدي؟','التفاوض على الأقساط','فخ التقسيط']],
+ ['استثمر','الفصل الخامس','أول خطوة بأمان','الشهادات، والدهب، والصناديق، وعلامات النصب.',['إمتى تبقى جاهز؟','اختيارات للمبتدئين','خطة الـ30 يوم']]];
+$('#route').innerHTML=ROUTE.map(r=>`<li class="st"><span class="pill">${r[0]}</span><span class="n">${r[1]}</span><h3>${r[2]}</h3><p>${r[3]}</p><ul>${r[4].map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('');
+
+/* ---------- 30 day challenge ---------- */
+const TASKS=['افتح كشكول أو ملف وسمّيه «فلوسي».','اكتب صافي مرتبك اللي بينزل فعلاً.','ابدأ تسجّل كل جنيه بتصرفه.','راجع كشف حساب البنك والمحفظة لآخر تلات شهور.','اكتب كل الاشتراكات اللي بتتخصم منك.','قسّم مصروفاتك: ثابت، ومتغير، ومهدر.','حدّد أكبر تلات تسريبات.',
+'اختار نسبة الظروف المناسبة ليك.','اكتب ميزانية الشهر الجاي بالأرقام.','اعمل ظرف المواسم: مصاريف السنة على 12.','افصل الظروف فعلياً: حسابات أو محافظ أو ظروف ورق.','الغي اشتراك واحد مش بتستخدمه.','حدّد يوم الميزانية وحطه منبّه.','راجع أسبوعك: صرفت كام من كل ظرف؟',
+'اعمل تحويل أوتوماتيك لظرف بكرة يوم القبض.','افتح مكان منفصل لصندوق الطوارئ.','حدّد هدف المرحلة الأولى للطوارئ بالرقم.','ابدأ تحدي الـ52 أسبوع أو تحدي الفكة.','عيش يوم كامل من غير ما تصرف ولا جنيه.','اكتب كل ديونك في جدول واحد.','اختار طريقتك: كرة التلج ولا الانهيار الجليدي.',
+'ادفع مبلغ زيادة على الدين المستهدف.','كلم البنك أو جهة التقسيط واسأل عن اختياراتك.','طبّق قاعدة الـ48 ساعة على أي شراية فوق 500 ج.','اقرا كويس عن أداة استثمار واحدة بس.','اعمل اختبار «إمتى تبقى جاهز؟» على نفسك.','اكتب هدف مالي لسنة: رقم وتاريخ.','احسب وفّرت كام الشهر ده مقارنة باللي قبله.','كافئ نفسك بحاجة صغيرة من ظرف المزاج.','خطّط للشهر الجاي وابدأ الدورة من جديد.'];
+const WEEK=['الأسبوع الأول: اعرف','الأسبوع التاني: قسّم','الأسبوع التالت: حوّش','الأسبوع الرابع: سدّد وابدأ تستثمر'];
+const wk=i=>Math.min(3,Math.floor(i/7));
+const ch=load('ry-30',null)||{d:TASKS.map((_,i)=>i<3),s:3,ex:true};
+$('#grid30').innerHTML=TASKS.map((_,i)=>`<button type="button" class="day" data-i="${i}" data-w="${wk(i)%2}">${i+1}</button>`).join('');
+function drawCh(){
+ const n=ch.d.filter(Boolean).length;
+ document.querySelectorAll('.day').forEach((b,i)=>{b.classList.toggle('done',!!ch.d[i]);b.classList.toggle('sel',i===ch.s);b.setAttribute('aria-pressed',ch.d[i]?'true':'false');b.setAttribute('aria-label',`اليوم ${i+1}${ch.d[i]?'، خلصان':''}`)});
+ $('#bar').style.width=(n/30*100)+'%';
+ $('#prog').textContent=n===30?'خلّصت التحدي كله. شهر جديد، ونفس النظام.':`خلّصت ${n} من 30 يوم.`;
+ $('#dwk').textContent=`اليوم ${ch.s+1} · ${WEEK[wk(ch.s)]}`;
+ $('#dtask').textContent=TASKS[ch.s];
+ $('#dtog').textContent=ch.d[ch.s]?'رجّعها مش متعملة':'خلّصتها';
+ $('#dprev').disabled=ch.s===0;$('#dnext').disabled=ch.s===29;
+ $('#exnote').hidden=!ch.ex;
+ save('ry-30',ch);
+}
+$('#grid30').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;const i=+b.dataset.i;if(ch.s===i){ch.d[i]=!ch.d[i];ch.ex=false}ch.s=i;drawCh()});
+$('#dtog').addEventListener('click',()=>{ch.d[ch.s]=!ch.d[ch.s];ch.ex=false;if(ch.d[ch.s]&&ch.s<29)ch.s++;drawCh()});
+$('#dprev').addEventListener('click',()=>{if(ch.s>0){ch.s--;drawCh()}});
+$('#dnext').addEventListener('click',()=>{if(ch.s<29){ch.s++;drawCh()}});
+$('#reset').addEventListener('click',()=>{ch.d=TASKS.map(()=>false);ch.s=0;ch.ex=false;drawCh()});
+drawCh();
+
+/* ---------- prices ---------- */
+const PLANS=[
+ {k:'free',n:'مجاني',p:0,f:['المقدمة والفصل الأول كاملين','حاسبة التلات ظروف','متتبع تحدي الـ30 يوم'],c:'اقرا دلوقتي'},
+ {k:'basic',n:'الأساسية',p:149,u:5,f:['الكتاب كامل: 5 فصول والخاتمة','نسخة للتحميل ونسخة للقراية على الموقع','3 قوالب للطباعة']},
+ {k:'full',n:'الكاملة',p:299,u:10,hot:1,f:['كل اللي في الأساسية','قوالب إكسل للميزانية والديون','تحدي الـ30 يوم على الإيميل: رسالة كل يوم']},
+ {k:'vip',n:'VIP',p:799,u:25,f:['كل اللي في الكاملة','ورشة أونلاين لايف مع المؤلف','جروب خاص للمتابعة والأسئلة']}];
+const launch=p=>Math.round(p*.6);
+$('#cards').innerHTML=PLANS.map(x=>`<div class="card${x.hot?' hot':''}">${x.hot?'<span class="tag">ننصح بيها</span>':''}<h3>${x.n}</h3>
+ <div class="price">${x.p?`<strong>${launch(x.p)} ج</strong><s>${x.p} ج</s>`:'<strong>ببلاش</strong>'}</div>
+ <p class="sub">${x.p?`سعر الإطلاق لأول 72 ساعة · برّه مصر ${x.u}$`:'من غير تسجيل'}</p>
+ <ul>${x.f.map(f=>`<li><svg class="ic"><use href="#i-ck"/></svg>${f}</li>`).join('')}</ul>
+ ${x.p?`<button class="btn ${x.hot?'acc':'line'}" type="button" data-plan="${x.k}">احجز بسعر الإطلاق</button>`:`<a class="btn line" href="#read">${x.c}</a>`}</div>`).join('');
+const PL=[['basic','الأساسية'],['full','الكاملة'],['vip','VIP'],['undecided','لسه مقررتش']];
+$('#plans').innerHTML=PL.map((p,i)=>`<input type="radio" name="plan" id="pl-${p[0]}" value="${p[0]}"${i===1?' checked':''}><label for="pl-${p[0]}">${p[1]}</label>`).join('');
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;const r=$('#pl-'+b.dataset.plan);if(r)r.checked=true;location.hash='join';setTimeout(()=>$('#je').focus({preventScroll:true}),450)});
+
+/* ---------- waitlist (artifact db) ---------- */
+let DB=null,USER=null,UID=null;
+const say=(t,c)=>{const m=$('#jst');m.textContent=t;m.className='st-msg'+(c?' '+c:'')};
+$('#jf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('#jn').value.trim(),email=$('#je').value.trim(),plan=(document.querySelector('input[name=plan]:checked')||{}).value||'undecided';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('اكتب إيميل صحيح، زي name@gmail.com','err');$('#je').focus();return}
+ if(!DB||!UID){say('التسجيل مش شغال في المعاينة دي. هيشتغل أول ما الموقع يتربط بقائمة الانتظار.','err');return}
+ const btn=$('#jbtn');btn.disabled=true;say('بنسجّلك...');
+ const doc=DB.doc('waitlist/'+UID),body={name,email,plan,at:Date.now()};
+ try{
+  try{await doc.set(body)}catch(err){if(err&&err.code==='unavailable'){await new Promise(r=>setTimeout(r,600+Math.random()*900));await doc.set(body)}else throw err}
+  say(`تمام، اتسجلت. هنبعتلك على ${email} يوم الإطلاق.`,'ok');btn.textContent='حدّث بياناتي';
+ }catch(err){
+  say(err&&err.code==='quota_exceeded'?'القائمة اتملت دلوقتي. جرّب تاني بعدين.':'مقدرناش نسجّلك من الحساب ده. جرّب تاني بعدين.','err');
+ }finally{btn.disabled=false}
+});
+
+function startOwner(){
+ $('#owner').hidden=false;
+ let rows=[];
+ const names=Object.fromEntries(PL);
+ const draw=()=>{
+  $('#ocount').textContent=rows.length?`${rows.length} مشترك`:'لسه محدش اشترك';
+  const c={};rows.forEach(r=>{const k=names[r.plan]||'لسه مقررتش';c[k]=(c[k]||0)+1});
+  $('#oplans').textContent=Object.entries(c).map(([k,v])=>`${k}: ${v}`).join(' · ');
+  $('#orows').innerHTML=rows.map(r=>`<tr><td>${esc(r.name||'—')}</td><td dir="ltr" style="text-align:start">${esc(r.email||'')}</td><td>${esc(names[r.plan]||'لسه مقررتش')}</td><td style="white-space:nowrap">${r.at?new Date(+r.at).toLocaleDateString('ar-EG'):''}</td></tr>`).join('');
+ };
+ const tm=setTimeout(()=>{$('#omsg').textContent='القائمة لسه بتتحمّل...'},10000);
+ DB.collection('waitlist').orderBy('at','desc').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(tm);$('#omsg').textContent=''}rows=s.docs.map(d=>d.data()||{});draw()},()=>{clearTimeout(tm);$('#omsg').textContent='مقدرناش نحمّل القائمة.'});
+ $('#ocsv').addEventListener('click',async()=>{
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=['name,email,plan,date',...rows.map(r=>[r.name,r.email,r.plan,r.at?new Date(+r.at).toLocaleDateString('en-CA'):''].map(q).join(','))].join('\n');
+  try{await navigator.clipboard.writeText(csv);$('#omsg').textContent='اتنسخت.'}catch(e){$('#omsg').textContent='المتصفح رفض النسخ.'}
+ });
+}
+
+/* ---------- reader ---------- */
+let BOOK=null,openTo=null;
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+function md(src){
+ const L=src.split('\n');let o='',i=0,m;
+ const blk=/^(#{2,4} |>|\||- |\d+\. )/;
+ while(i<L.length){
+  const l=L[i];
+  if(!l.trim()){i++;continue}
+  if(m=l.match(/^(#{2,4}) (.+)/)){o+=`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`;i++;continue}
+  if(l.startsWith('>')){const b=[];while(i<L.length&&L[i].startsWith('>'))b.push(L[i++].replace(/^>\s?/,''));o+=`<blockquote>${b.map(inl).join('<br>')}</blockquote>`;continue}
+  if(l.startsWith('|')){const r=[];while(i<L.length&&L[i].startsWith('|'))r.push(L[i++]);const c=x=>x.trim().replace(/^\||\|$/g,'').split('|').map(t=>t.trim());
+   o+=`<div class="scroll"><table><thead><tr>${c(r[0]).map(t=>`<th>${inl(t)}</th>`).join('')}</tr></thead><tbody>${r.slice(2).map(x=>`<tr>${c(x).map(t=>`<td>${inl(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;continue}
+  if(l.startsWith('- ')){const it=[];while(i<L.length&&L[i].startsWith('- '))it.push(L[i++].slice(2));o+='<ul>'+it.map(t=>{const k=t.match(/^\[[ x]\] (.*)/);return k?`<li class="ck">${inl(k[1])}</li>`:`<li>${inl(t)}</li>`}).join('')+'</ul>';continue}
+  if(m=l.match(/^(\d+)\. /)){const st=m[1],it=[];while(i<L.length&&/^\d+\. /.test(L[i]))it.push(L[i++].replace(/^\d+\. /,''));o+=`<ol start="${st}">${it.map(t=>`<li>${inl(t)}</li>`).join('')}</ol>`;continue}
+  const p=[];while(i<L.length&&L[i].trim()&&!blk.test(L[i]))p.push(L[i++]);o+=`<p>${inl(p.join(' '))}</p>`;
+ }
+ return o;
+}
+const lockSvg='<svg class="ic"><use href="#i-lock"/></svg>';
+function secHtml(s){
+ if(s.free)return `<section class="rs" id="r-${s.id}"><h2>${esc(s.title)}</h2><p class="rmeta">${mins(s.minutes)} قراية · ببلاش</p>${md(s.md)}</section>`;
+ return `<section class="rs lock" id="r-${s.id}"><h2>${esc(s.title)}</h2><p class="rmeta">في النسخة الكاملة · ${mins(s.minutes)} قراية</p>${s.teaser?`<p class="tease">${esc(s.teaser)}</p>`:''}<ul class="subs">${s.subs.map(x=>`<li>${lockSvg}${esc(x)}</li>`).join('')}</ul><div class="row"><a class="btn acc" href="#join">احجز بسعر الإطلاق</a><a class="btn line" href="#prices">شوف الباقات</a></div></section>`;
+}
+function renderBook(){
+ if(!BOOK)return;
+ $('#rtext').innerHTML=`<h1>${esc(BOOK.title)}</h1><p class="bsub">${esc(BOOK.subtitle)}</p><p class="disc">${esc(BOOK.note)}</p>`+BOOK.sections.map(secHtml).join('');
+ $('#toc').innerHTML=BOOK.sections.map(s=>`<button type="button" data-id="${s.id}"><span>${esc(s.title.split(':')[0])}</span>${s.free?'':lockSvg}</button>`).join('');
+ const total=BOOK.sections.reduce((a,s)=>a+s.minutes,0);
+ $('#mins').textContent=`حوالي ${total} دقيقة قراية`;
+}
+const rb=$('#rbody');
+const fs=load('ry-fs',19);document.documentElement.style.setProperty('--rfs',fs+'px');
+function setFs(d){const v=Math.max(16,Math.min(26,(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--rfs'))||19)+d));document.documentElement.style.setProperty('--rfs',v+'px');save('ry-fs',v)}
+$('#fsm').addEventListener('click',()=>setFs(-1));
+$('#fsp').addEventListener('click',()=>setFs(1));
+$('#toc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=$('#r-'+b.dataset.id);if(t)rb.scrollTo({top:t.offsetTop-(innerWidth<=860?70:16),behavior:'smooth'})});
+let ticking=false,saveT=0;
+rb.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+ ticking=false;const max=rb.scrollHeight-rb.clientHeight;$('#rpb').style.width=(max>0?rb.scrollTop/max*100:0)+'%';
+ let cur=null;document.querySelectorAll('.rs').forEach(s=>{if(s.offsetTop<=rb.scrollTop+140)cur=s});
+ document.querySelectorAll('.toc button').forEach(b=>{const on=cur&&('r-'+b.dataset.id)===cur.id;b.classList.toggle('on',on);if(on&&innerWidth<=860)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+ if(cur)$('#rtitle').textContent=cur.querySelector('h2').textContent;
+ clearTimeout(saveT);saveT=setTimeout(()=>save('ry-pos',rb.scrollTop),400);
+})});
+function openReader(target){
+ const r=$('#reader');const was=!r.hidden;r.hidden=false;document.body.classList.add('noscroll');
+ const go=()=>{const t=target&&$('#r-'+target);rb.scrollTop=t?t.offsetTop-16:(was?rb.scrollTop:load('ry-pos',0));rb.dispatchEvent(new Event('scroll'))};
+ if(BOOK)requestAnimationFrame(go);else openTo=go;
+ rb.focus({preventScroll:true});
+}
+function closeReader(){$('#reader').hidden=true;document.body.classList.remove('noscroll')}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==='read'||h.startsWith('read-'))openReader(h.slice(5));else closeReader()}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#reader').hidden)location.hash='free'});
+fetch('book.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{BOOK=d;renderBook();if(openTo){requestAnimationFrame(openTo);openTo=null}}).catch(()=>{$('#rtext').innerHTML='<p>مقدرناش نحمّل الكتاب دلوقتي. جرّب تفتح الصفحة تاني.</p>'});
+route();
+
+function freeHtml(){
+ const body=BOOK.sections.filter(s=>s.free).map(s=>`<h2>${esc(s.title)}</h2>${md(s.md)}`).join('');
+ return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>راتبك يكفي: الجزء المجاني</title><style>body{font:19px/1.9 "Noto Naskh Arabic",Tahoma,serif;max-width:40em;margin:40px auto;padding:0 20px;color:#10241c}h1,h2,h3,h4{line-height:1.3;font-family:Tahoma,sans-serif}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #ccd;padding:6px 8px;text-align:start}blockquote{background:#f6ecdc;margin:1em 0;padding:12px 18px;border-radius:10px}</style></head><body><h1>${esc(BOOK.title)}</h1><p><b>${esc(BOOK.subtitle)}</b></p><p>${esc(BOOK.note)}</p>${body}<hr><p>الكتاب كامل في <b>راتبك يكفي</b>: 5 فصول، وخطة 30 يوم، و3 قوالب جاهزة.</p></body></html>`;
+}
+
+/* ---------- capabilities: db, user, downloads ---------- */
+(async()=>{
+ const use=window.claude&&window.claude.use;
+ if(!use)return;
+ const [db,user,dl]=await Promise.all([use('db'),use('user'),use('downloads')].map(p=>Promise.resolve(p).catch(()=>null)));
+ DB=db;USER=user;
+ if(dl){
+  $('#dlbtn').hidden=false;
+  $('#dlbtn').addEventListener('click',async()=>{
+   if(!BOOK){$('#dlmsg').textContent='الكتاب لسه بيتحمّل، ثواني وجرّب.';return}
+   try{await dl.save({filename:'ratebak-yekfy-free.html',data:freeHtml()});$('#dlmsg').textContent='الملف اتنزل. افتحه من أي متصفح.'}catch(e){$('#dlmsg').textContent='التحميل اتلغى.'}
+  });
+ }
+ if(USER){try{UID=await USER.id()}catch(e){UID=null}}
+ if(DB&&UID){
+  try{const s=await DB.doc('waitlist/'+UID).get();if(s.exists){const d=s.data()||{};$('#jn').value=d.name||'';$('#je').value=d.email||'';const r=$('#pl-'+d.plan);if(r)r.checked=true;say('انت في القائمة بالفعل. تقدر تعدّل بياناتك.','ok');$('#jbtn').textContent='حدّث بياناتي'}}catch(e){}
+ }
+ if(DB&&USER){let ed=false;try{ed=await USER.canEdit()}catch(e){}if(ed)startOwner()}
+})();
+}
+</script>
+</body>
+</html>
