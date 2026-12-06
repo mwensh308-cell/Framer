@@ -5,6 +5,7 @@
     python scripts/commons.py "Suez Canal map" --allow tif,svg      # also accept these formats
     python scripts/commons.py "King Farouk" --thumb                 # download the 1600 px rendition, not the original
     python scripts/commons.py "Cairo 1900" --dry-run                # report only, download nothing
+    python scripts/commons.py "Cairo 1900" --only 123,456           # keep only these page ids (from a dry run)
 
 For each query: one search (gsrlimit 50) with imageinfo url|size|extmetadata (+sha1 to catch re-uploads).
 Accepted licences: Public domain, CC0, CC BY (any version), CC BY-SA (any version). Everything else is rejected
@@ -160,7 +161,9 @@ def main():
     ap.add_argument('--thumb', action='store_true', help='download the 1600 px rendition instead of the original')
     ap.add_argument('--min-long', type=int, default=MIN_LONG)
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--only', default='', help='comma list of Commons page ids: keep just these files')
     a = ap.parse_args()
+    only = {x.strip() for x in a.only.split(',') if x.strip()}
     allow = {x.strip().lower().lstrip('.') for x in a.allow.split(',') if x.strip()}
     if 'tif' in allow:
         allow.add('tiff')
@@ -200,6 +203,8 @@ def main():
             def reject(why):
                 rejected.append((q, title, why))
 
+            if only and str(p.get('pageid')) not in only:
+                continue
             if ext in skip_ext:
                 reject(f"format .{ext} (use --allow {'tif' if ext == 'tiff' else ext})"); continue
             if ii.get('mediatype') not in ('BITMAP', 'DRAWING') and ext not in allow:

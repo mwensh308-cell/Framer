@@ -52,6 +52,7 @@ def main():
     ap.add_argument('--model', default='eleven_multilingual_v2')
     ap.add_argument('--stability', type=float, default=0.45)
     ap.add_argument('--style', type=float, default=0.25)
+    ap.add_argument('--speed', type=float, default=1.0, help='0.7..1.2')
     a = ap.parse_args()
     text = ' '.join(Path(a.script).read_text(encoding='utf-8').split())
     out = Path(a.out_dir)
@@ -59,7 +60,7 @@ def main():
 
     body = json.dumps({'text': text, 'model_id': a.model,
                        'voice_settings': {'stability': a.stability, 'similarity_boost': 0.8, 'style': a.style,
-                                          'use_speaker_boost': True}}).encode()
+                                          'use_speaker_boost': True, 'speed': a.speed}}).encode()
     req = urllib.request.Request(
         f'https://api.elevenlabs.io/v1/text-to-speech/{a.voice}/with-timestamps?output_format=mp3_44100_128',
         data=body, headers={'Content-Type': 'application/json', 'xi-api-key': 'dummy'})
@@ -68,7 +69,7 @@ def main():
     (out / 'voice.mp3').write_bytes(base64.b64decode(d['audio_base64']))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / 'voice.mp3'), '-ar', '48000', '-ac', '1',
                     str(out / 'voice.wav')], check=True)
-    words = words_from_alignment(d.get('normalized_alignment') or d['alignment'])
+    words = words_from_alignment(d.get('alignment') or d['normalized_alignment'])   # original text keeps «» and spelling
     (out / 'captions.json').write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f'{len(words)} words, {words[-1]["end"]:.2f}s -> {out}')
 
