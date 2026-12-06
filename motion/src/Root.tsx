@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {Story, StoryProps, calculateStoryMetadata} from './Story';
 import {theme} from './theme';
 import {Wide, WideProps, calculateWideMetadata} from './Wide';
+import {Thumb, ThumbProps} from './Thumb';
 import './fonts';
 
 const defaults: StoryProps = {
@@ -25,6 +26,11 @@ export const Root: React.FC = () => (
     width={1920} height={1080} fps={30} durationInFrames={300}
     defaultProps={wideDefaults as unknown as Record<string, unknown>}
     calculateMetadata={calculateWideMetadata as never}
+  />
+  <Composition
+    id="Thumb" component={Thumb as unknown as React.FC<Record<string, unknown>>}
+    width={1280} height={720} fps={30} durationInFrames={1}
+    defaultProps={{image: 'thumb/mach.jpg', tag: 'ميكافيلي', line1: 'علّم الحكام', line2: 'الشر؟'} as ThumbProps as unknown as Record<string, unknown>}
   />
   </>
 );
