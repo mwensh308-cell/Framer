@@ -1,0 +1,32 @@
+QA 2026-12-08T12:46:15.068Z  —  30/30 pass
+
+PASS  video / 1080x1920                                                           1080x1920
+PASS  video / 30/1 fps                                                            30/1
+PASS  video / h264 / yuv420p                                                      h264 yuv420p High
+PASS  video / aac 48 kHz stereo                                                   aac 48000 2ch
+PASS  video / duration = timeline (<50 ms)                                        24400 ms vs 24400 ms
+PASS  video / video frames = duration x 30                                        732 / 732
+PASS  audio / mix.wav 48 kHz, 2 ch                                                48000 2ch
+PASS  audio / audio length = video length (<50 ms)                                24400 ms
+PASS  audio / loudness -14 LUFS (+-1)                                             -14.18 LUFS
+PASS  audio / true peak < -1 dBTP                                                 -1.50 dBTP
+PASS  audio / not silent, no clipping                                             mean -15.8 dB, max -1.5 dB
+PASS  audio / no fully silent part > 2 s                                          none
+PASS  audio / narration clips present                                             0/9 steps voiced (rest = silence, see CHANGELOG warnings)
+PASS  frames / count = duration x 30                                              732 / 732
+PASS  frames / all frames 1080x1920                                               0 wrong
+PASS  frames / frames 1-6 are the dark cover                                      41,41,41,41,41,41,231
+PASS  frames / no blank / all-white frame after the cover                         726 checked
+PASS  motion / no two identical consecutive frames (frames 7-206)                 200 frames hashed
+PASS  record / rerun gives identical first + last frame (md5)                     4855be5b / 63fff030
+PASS  motion / __seek(0), (200), (4000) are 3 different states                    
+PASS  motion / mid-transition: old + new step both present                        8 transitions
+PASS  counter / counter = collected, colored avatars match                        all card/intro steps
+PASS  safe area / nothing above y=200 or below y=1600 (cover excluded)            26 moments checked
+PASS  caption / no letter-spacing / text-transform / gradient text; caption rtl   ok
+PASS  caption / longest word fits 940 px                                          "UI UX Pro Max" 358 px
+PASS  caption / every caption page is one line <= 940 px                          13 pages, widest 764 px
+PASS  caption / captions/step-XX.json words = caption words, >= 120 ms each       all steps
+PASS  caption / 3 random moments: lit word = spoken word (<150 ms)                19.61s "اللي" lit="اللي" frame offset 10ms | 7.20s "Graphify" lit="Graphify" frame offset 3ms | 8.46s "الكود" lit="الكود" frame offset 30ms
+PASS  assets / no external request (fonts, images, data all local)                none
+PASS  compare / out/compare/*.png; vertical anchors within 8 px of the reference  intro: logo top 170->200 (+30) [known: moved to y=200 for the TikTok safe area], title line 1 348->348 (+0), title line 2 483->483 (+0), caption 1117->1117 (+0), counter 1304->1304 (+0), grid row 1 1359->1359 (+0), grid row 2 1438->1438 (+0), grid row 3 1517->1517 (+0) || card: title 319->319 (+0), avatar 551->552 (+1), pill box 792->794 (+2), stars 907->910 (+3), counter 1304->1304 (+0), grid row 1 1359->1359 (+0) || tip: title (shadda) 314->313 (-1), title 332->333 (+1), subtitle 562->562 (+0) || cta: title 390->390 (+0), button box 639->641 (+2), caption 1111->1117 (+6)

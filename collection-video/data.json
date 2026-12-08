@@ -1,0 +1,96 @@
+{
+  "series": {
+    "logo": "assets/logo.svg",
+    "titleParts": [
+      { "t": "أقوى ", "c": "ink" },
+      { "t": "30", "c": "blue" },
+      { "t": " إضافة", "c": "ink" },
+      { "t": "لـ", "c": "ink", "br": true },
+      { "t": "Claude", "c": "blue" }
+    ],
+    "total": 30,
+    "cover": {
+      "pill": "Claude Plugins",
+      "badge": "30",
+      "line1": "أقوى 30",
+      "line2": "إضافة لـClaude"
+    }
+  },
+  "SFX": { "enabled": false, "tick": "counter" },
+  "voice": { "provider": "elevenlabs", "voiceId": "JBFqnCBsd6RMkjVDRZzb", "model": "eleven_multilingual_v2", "speed": 1.05 },
+  "steps": [
+    {
+      "kind": "intro",
+      "caption": [
+        { "t": "هذي ", "c": "ink" },
+        { "t": "أقوى ثلاثين", "c": "blue" },
+        { "t": " إضافة لـClaude على GitHub مرتبة حسب الشغل", "c": "pending" }
+      ],
+      "hold": 4200
+    },
+    {
+      "kind": "card",
+      "title": [{ "t": "تبرمج مثل ", "c": "ink" }, { "t": "المحترفين", "c": "blue" }],
+      "card": { "avatar": "assets/avatars/01.jpg", "name": "Superpowers", "stars": "309.8K" },
+      "collected": 6,
+      "caption": [{ "t": "نبدأ بـ", "c": "ink" }, { "t": "Superpowers", "c": "blue" }, { "t": " وخمس معها", "c": "ink" }],
+      "hold": 2600
+    },
+    {
+      "kind": "card",
+      "title": [{ "t": "البحث ", "c": "ink" }, { "t": "والفهم", "c": "blue" }],
+      "card": { "avatar": "assets/avatars/07.jpg", "name": "Graphify", "stars": "139.9K" },
+      "collected": 9,
+      "caption": [{ "t": "Graphify", "c": "blue" }, { "t": " يرسم لك الكود", "c": "ink" }],
+      "hold": 2400
+    },
+    {
+      "kind": "card",
+      "title": [{ "t": "البحث ", "c": "ink" }, { "t": "والفهم", "c": "blue" }],
+      "card": { "avatar": "assets/avatars/10.jpg", "name": "Career Ops", "stars": "79.0K" },
+      "collected": 12,
+      "caption": [{ "t": "و", "c": "ink" }, { "t": "Career Ops", "c": "blue" }, { "t": " يرتب بحثك عن شغل", "c": "ink" }],
+      "hold": 2600
+    },
+    {
+      "kind": "card",
+      "title": [{ "t": "مشاريع كبيرة، ", "c": "ink" }, { "t": "توكنز أقل", "c": "blue" }],
+      "card": { "avatar": "assets/avatars/15.jpg", "name": "Claude-Mem", "stars": "107.2K" },
+      "collected": 15,
+      "caption": [{ "t": "Claude-Mem", "c": "blue" }, { "t": " يحفظ ذاكرة المشروع", "c": "ink" }],
+      "hold": 2600
+    },
+    {
+      "kind": "card",
+      "title": [{ "t": "التصميم ", "c": "ink" }, { "t": "والواجهات", "c": "blue" }],
+      "card": { "avatar": "assets/avatars/18.jpg", "name": "UI UX Pro Max", "stars": "143.3K" },
+      "collected": 24,
+      "caption": [{ "t": "UI UX Pro Max", "c": "blue" }, { "t": " لواجهات أنظف", "c": "ink" }],
+      "hold": 2600
+    },
+    {
+      "kind": "card",
+      "title": [{ "t": "الكتابة ", "c": "ink" }, { "t": "والفيديو", "c": "blue" }],
+      "card": { "avatar": "assets/avatars/25.jpg", "name": "HyperFrames", "stars": "76.4K" },
+      "collected": 27,
+      "caption": [{ "t": "HyperFrames", "c": "blue" }, { "t": " يحول الكود لفيديو", "c": "ink" }],
+      "hold": 2400
+    },
+    {
+      "kind": "tip",
+      "title": [{ "t": "لا تركّبها ", "c": "ink" }, { "t": "كلها", "c": "blue" }],
+      "subtitle": [{ "t": "اختار ", "c": "ink" }, { "t": "صف واحد", "c": "blue" }],
+      "collected": 30,
+      "caption": [{ "t": "اللي يناسب ", "c": "ink" }, { "t": "أسبوعك", "c": "blue" }],
+      "hold": 2400
+    },
+    {
+      "kind": "cta",
+      "title": [{ "t": "أدوات ", "c": "ink" }, { "t": "Claude", "c": "blue" }, { "t": " كل يوم", "c": "ink" }],
+      "button": { "label": "تابعني", "doneLabel": "✓ متابَع", "tapAt": 800 },
+      "collected": 30,
+      "caption": [{ "t": "وتابعني", "c": "blue" }, { "t": " عشان ما تفوتك أدوات زي كذا", "c": "ink" }],
+      "hold": 2600
+    }
+  ]
+}
