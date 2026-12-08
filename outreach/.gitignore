@@ -1,0 +1,6 @@
+.env
+state/
+outbox/
+suppression.csv
+assets/
+__pycache__/
