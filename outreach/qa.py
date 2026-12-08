@@ -21,11 +21,11 @@ import tempfile
 import outreach as o
 
 # sha256 of the approved copy. If you change the copy in outreach.py on purpose, update this.
-COPY_SHA256 = "cc70cbf6fdc55efb0fdb83e7e58cb429e5fd4652a889acc12cc8289a5b005a60"
+COPY_SHA256 = "573b60c848a737197a6668c16d66b44423d39397f3c84a749623dcf9c00e6724"
 
 
 def copy_hash() -> str:
-    parts = [o.SUBJECT, o.REPLACED_SENTENCE, o.REST_OF_FIRST_PARAGRAPH, *o.FIXED_PARAGRAPHS]
+    parts = [o.SUBJECT, o.REPLACED_SENTENCE, o.REST_OF_FIRST_PARAGRAPH, *o.FIXED_PARAGRAPHS, o.OPT_OUT_LINE]
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
 
 
@@ -73,6 +73,7 @@ def selftest() -> list:
         if not o.is_opt_out(subject, body):
             fails.append(f"opt-out not detected in {body!r}")
     for body in ["Sounds interesting, tell me more.",
+                 "Interested.\n\nMostafa Nasser\n\n" + o.OPT_OUT_LINE,
                  "Thanks!\n\nOn Mon, Dec 8, 2026 at 10:00 Mostafa wrote:\n> reply to stop"]:
         if o.is_opt_out("Re: The tool your team keeps postponing", body):
             fails.append(f"false opt-out in {body!r}")
@@ -168,6 +169,8 @@ def run_qa(csv_path: str | None = None, home: str | None = None):
             problems.append("generic first sentence was not replaced")
         if any(part not in body for part in (o.REST_OF_FIRST_PARAGRAPH, *o.FIXED_PARAGRAPHS)):
             problems.append("approved copy altered")
+        if not body.rstrip().endswith(o.OPT_OUT_LINE):
+            problems.append("opt-out line missing at the end")
         if re.search(r"[{}]|<\s*/?\s*[a-zA-Z][^>]*>", body):
             problems.append("placeholder or HTML in body")
         if not body.startswith(f"Hi {row['name'].split()[0]},\n\n"):

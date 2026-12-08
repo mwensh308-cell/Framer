@@ -65,7 +65,7 @@ class DryRun(Base):
         self.assertIn("Subject: The tool your team keeps postponing", text)
         self.assertIn("Hi Sara,\n\nNile Pay launched InstaPay checkout for merchants in October. The video attached", text)
         self.assertNotIn("Two minutes, no deck.", text)
-        self.assertTrue(text.rstrip().endswith("Mostafa Nasser"))
+        self.assertTrue(text.rstrip().endswith("Mostafa Nasser\n\n" + o.OPT_OUT_LINE))
         self.assertNotIn("<", text.split("\n\n", 1)[1])
 
     def test_row_without_personal_line_is_skipped_with_reason_in_log(self):

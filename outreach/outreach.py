@@ -59,6 +59,8 @@ FIXED_PARAGRAPHS = (
     "If something on your plate fits that shape, reply with one line about it and I will send "
     "a one-page plan: scope, what I would test, what it costs. No call needed.",
 )
+# Last line of every email, after the signature.
+OPT_OUT_LINE = "Reply \"stop\" and I won't email again."
 
 EXPECTED_HEADER = ["name", "company", "role", "email", "personal_line"]
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$")
@@ -221,6 +223,7 @@ def render(row: dict, sender_name: str):
         f"{normalise_line(row['personal_line'])} {REST_OF_FIRST_PARAGRAPH}",
         *FIXED_PARAGRAPHS,
         sender_name.strip(),
+        OPT_OUT_LINE,
     ]
     return SUBJECT, "\n\n".join(paragraphs) + "\n"
 
@@ -520,6 +523,8 @@ def strip_quoted(text: str) -> str:
 
 
 def is_opt_out(subject: str, body: str) -> str | None:
+    # Our own opt-out line can come back quoted without ">"; it is not an opt-out.
+    body = (body or "").replace(OPT_OUT_LINE, " ")
     text = (re.sub(r"^\s*(re|aw|fwd?)\s*:\s*", "", subject or "", flags=re.I) + "\n" + strip_quoted(body))
     m = OPT_OUT_EN_RE.search(text)
     if m:

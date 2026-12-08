@@ -120,6 +120,7 @@ Between runs, `python3 outreach.py --scan` pulls opt-outs and bounces into `supp
 - **Unknown outcome** (for example a network drop mid-send): the send counts toward the cap and the
   address stays blocked. Check Gmail → Sent. If it did not go out:
   `python3 outreach.py --release someone@example.com`.
+- Every email ends with `Reply "stop" and I won't email again.` A reply with that word is handled as an opt-out (your own quoted line is ignored).
 - Plain text only. `Code.gs` refuses HTML bodies. The email copy is fixed in `outreach.py`, and
   `qa.py` fails if it changes (`COPY_SHA256`).
 
