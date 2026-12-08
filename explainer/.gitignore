@@ -1,0 +1,6 @@
+# Rebuilt by make_video.py on every run
+build/
+out/*
+!out/.gitkeep
+# Generated from content.json (it carries your email), so it is not committed
+assets/name-card.png

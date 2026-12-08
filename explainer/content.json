@@ -1,0 +1,52 @@
+{
+  "title": "Mostafa Nasser — what I build",
+  "name": "Mostafa Nasser",
+  "email": "{{YOUR_EMAIL}}",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "pronounce": {},
+  "scenes": [
+    {
+      "id": "scene-01",
+      "onscreen": "Mostafa Nasser",
+      "narration": "Hi, I'm Mostafa. I build small, working systems with Claude Code. This is two minutes of what I have built, and how I tested it."
+    },
+    {
+      "id": "scene-02",
+      "onscreen": "The same three needs",
+      "narration": "Most small businesses need the same three things. A page that sells. A way to collect emails. And something that sends the file without anyone touching it. I build those end to end."
+    },
+    {
+      "id": "scene-03",
+      "onscreen": "Book site, Arabic, Paymob",
+      "narration": "First, my book site. One page, in Arabic, right to left. It has a checkout with Paymob, and a manual InstaPay option for people who prefer a bank transfer. There is a reader with locked chapters, and a form that collects emails. It is live on Vercel."
+    },
+    {
+      "id": "scene-04",
+      "onscreen": "Email delivery, Apps Script",
+      "narration": "Second, the email system. When someone fills that form, a Google Apps Script web app checks a secret, checks the address is new, and sends the PDF from my own Gmail. Google has sending limits, so the system respects them. It is live, and I tested it from start to finish."
+    },
+    {
+      "id": "scene-05",
+      "onscreen": "YouTube, Arabic and English",
+      "narration": "Third, video. I run documentary YouTube channels in Arabic and English. I research, write the script, record the voice, edit, and burn in the subtitles. The whole pipeline runs on ffmpeg, so I can repeat it every week."
+    },
+    {
+      "id": "scene-06",
+      "onscreen": "WenshPro and El Alameya Store",
+      "narration": "I also run two small businesses. WenshPro, a marketing services platform, and El Alameya Store, a PlayStation shop with repairs. That is where I learned what a customer actually asks for."
+    },
+    {
+      "id": "scene-07",
+      "onscreen": "Mechatronics, computer vision",
+      "narration": "Before software, I studied mechatronics engineering. My graduation project was an inspection line with computer vision, a PLC, pneumatics and conveyors. It taught me to test with real parts, not just code."
+    },
+    {
+      "id": "scene-08",
+      "onscreen": "Send me the task",
+      "narration": "If you need a small system built and actually running, I can do that. Send me the task, and I will tell you how I would build it and what I would test. Thank you."
+    }
+  ]
+}
