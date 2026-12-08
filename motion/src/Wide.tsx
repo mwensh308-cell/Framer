@@ -1,5 +1,5 @@
 // 16:9 episode (1920x1080/30): background video (photos + diagrams, built by ffmpeg) + voice-over +
-// karaoke captions + cards (chapter, title, quote, statement, stat, compare, tag) + camera shake,
+// karaoke captions + cards (chapter, title, quote, statement, stat, compare, tag, cast, portrait, tally) + camera shake,
 // white flashes and sound effects at given times. Times in the props are SECONDS.
 import React from 'react';
 import {
@@ -18,12 +18,14 @@ const C = theme.colors;
 const src = (p: string) => (/^https?:\/\//.test(p) ? p : staticFile(p));
 const stroke = (px: number) => ({WebkitTextStroke: `${px}px ${C.outline}`, paintOrder: 'stroke fill' as const});
 
-type Card = {type: 'chapter' | 'title' | 'quote' | 'statement' | 'stat' | 'compare' | 'tag'; from: number; to: number; props: Record<string, any>};
+type Card = {type: 'chapter' | 'title' | 'quote' | 'statement' | 'stat' | 'compare' | 'tag' | 'cast' | 'portrait' | 'tally';
+  from: number; to: number; props: Record<string, any>};
 type Sfx = {src: string; at: number; volume?: number};
 export type WideProps = {
   bgVideo: string; voiceover: string; captions: string; music?: string; musicVolume?: number;
   cards: Card[]; sfx: Sfx[]; shakes: number[]; flashes: number[]; endCardSec?: number;
   endCard?: {text?: string; buttonText?: string};
+  film?: boolean;              // grain + vignette over everything (archive look)
   _words?: CaptionWord[];
 };
 
@@ -167,6 +169,103 @@ const Tag: React.FC<{text: string; sub?: string}> = ({text, sub}) => {
   );
 };
 
+
+// cast: the story's people as a row of circles that fills up ("N / total"); not-yet = grey, faded.
+// The newest one (index `at`) pops in colour and its name shows under it. Images: public paths.
+type Person = {img: string; name: string};
+const Cast: React.FC<{people: Person[]; at: number; title?: string; role?: string}> = ({people, at, title = 'شخصيات الحكاية', role}) => {
+  const f = useCurrentFrame(); const p = useIn(); const o = useOut();
+  const pop = spring({frame: f - 8, fps: FPS, config: {damping: 10, stiffness: 180}});
+  const D = people.length > 12 ? 78 : 96;
+  return (
+    <AbsoluteFill style={{alignItems: 'center', paddingTop: 56, opacity: o}}>
+      <Rtl style={{background: 'rgba(10,10,11,.78)', borderRadius: 28, padding: '20px 34px 26px', transform: `translateY(${(1 - p) * -60}px)`,
+        boxShadow: '0 24px 60px rgba(0,0,0,.55)', textAlign: 'center'}}>
+        <div style={{fontFamily, fontWeight: 900, fontSize: 34, color: C.muted, marginBottom: 12}}>
+          {title} · <span style={{color: C.highlight}}>{at + 1}</span> / {people.length}
+        </div>
+        <div style={{display: 'flex', gap: 14, justifyContent: 'center'}}>
+          {people.map((q, i) => {
+            const done = i < at, now = i === at;
+            const s = now ? 0.6 + 0.4 * pop + 0.18 * Math.sin(Math.min(1, pop) * Math.PI) : 1;
+            return (
+              <div key={i} style={{width: D, height: D, borderRadius: '50%', overflow: 'hidden', flex: 'none',
+                border: `4px solid ${now ? C.highlight : done ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.15)'}`,
+                transform: `scale(${s})`, boxShadow: now ? `0 0 30px ${C.highlight}` : 'none'}}>
+                <img src={src(q.img)} style={{width: '100%', height: '100%', objectFit: 'cover',
+                  filter: done || now ? 'none' : 'grayscale(1) brightness(.55)', opacity: done || now ? 1 : 0.45}} />
+              </div>
+            );
+          })}
+        </div>
+        <div style={{marginTop: 16, height: 56, opacity: pop}}>
+          <span style={{fontFamily, fontWeight: 900, fontSize: 44, color: C.text}}>{people[at]?.name}</span>
+          {role && <span style={{fontFamily, fontWeight: 700, fontSize: 34, color: C.highlight, marginRight: 18}}>{role}</span>}
+        </div>
+      </Rtl>
+    </AbsoluteFill>
+  );
+};
+
+// portrait: a light card at the side with a round photo, a name pill and one line under it
+const Portrait: React.FC<{img: string; name: string; sub?: string; side?: string}> = ({img, name, sub, side = 'left'}) => {
+  const f = useCurrentFrame(); const p = useIn(); const o = useOut();
+  const blur = interpolate(f, [0, 10], [14, 0], {extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: side === 'left' ? 'flex-start' : 'flex-end', padding: '0 120px 120px'}}>
+      <Rtl style={{width: 460, background: '#F7F7F5', borderRadius: 30, padding: '34px 30px 30px', textAlign: 'center', opacity: o * Math.min(1, p * 1.3),
+        transform: `translateY(${(1 - p) * 60}px) scale(${0.92 + 0.08 * p})`, filter: `blur(${blur}px)`, boxShadow: '0 30px 80px rgba(0,0,0,.55)'}}>
+        <div style={{width: 250, height: 250, borderRadius: '50%', overflow: 'hidden', margin: '0 auto', border: '6px solid #fff', boxShadow: '0 10px 30px rgba(0,0,0,.25)'}}>
+          <img src={src(img)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.08 - 0.08 * p})`}} />
+        </div>
+        <div style={{display: 'inline-block', marginTop: 22, border: '2px solid #CFD3D9', background: '#fff', borderRadius: 12,
+          padding: '2px 22px 8px', fontFamily, fontWeight: 900, fontSize: 46, color: '#111'}}>{name}</div>
+        {sub && <div style={{fontFamily, fontWeight: 700, fontSize: 34, color: C.accent, marginTop: 12}}>{sub}</div>}
+      </Rtl>
+    </AbsoluteFill>
+  );
+};
+
+// tally: a titled list of attempts / items; `upto` rows are shown, the last one lands with a mark (✗ red, ✓ yellow)
+const Tally: React.FC<{title: string; items: {text: string; mark?: string}[]; upto: number}> = ({title, items, upto}) => {
+  const f = useCurrentFrame(); const p = useIn(); const o = useOut();
+  return (
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'flex-end', paddingRight: 120}}>
+      <Rtl style={{width: 720, background: C.panel, borderRadius: 26, padding: '30px 40px 34px', opacity: o,
+        transform: `translateX(${(1 - p) * 120}px)`, boxShadow: '0 30px 80px rgba(0,0,0,.6)'}}>
+        <div style={{fontFamily, fontWeight: 900, fontSize: 48, color: C.highlight, marginBottom: 12}}>{title}</div>
+        {items.slice(0, upto).map((it, i) => {
+          const last = i === upto - 1;
+          const s = last ? spring({frame: f - 10, fps: FPS, config: {damping: 9, stiffness: 220}}) : 1;
+          const bad = (it.mark ?? '✗') === '✗';
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, fontFamily, fontWeight: 900, fontSize: 50, color: C.text, lineHeight: 1.6,
+              opacity: last ? Math.min(1, p * 1.5) : 0.75}}>
+              <span style={{color: C.muted, fontSize: 40, width: 40}}>{i + 1}</span>
+              <span style={{flex: 1}}>{it.text}</span>
+              <span style={{color: bad ? C.accent : C.highlight, fontSize: 64, transform: `scale(${last ? 2 - s : 1})`, opacity: last ? Math.min(1, s * 1.4) : 1}}>{it.mark ?? '✗'}</span>
+            </div>
+          );
+        })}
+      </Rtl>
+    </AbsoluteFill>
+  );
+};
+
+// grain + vignette (archive look), cheap: SVG noise with a new seed each frame
+const Film: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <svg width="1920" height="1080" style={{position: 'absolute', opacity: 0.10, mixBlendMode: 'overlay'}}>
+        <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 97} /></filter>
+        <rect width="100%" height="100%" filter="url(#g)" />
+      </svg>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
+
 const CardView: React.FC<{c: Card}> = ({c}) => {
   const P = c.props as any;
   switch (c.type) {
@@ -177,6 +276,9 @@ const CardView: React.FC<{c: Card}> = ({c}) => {
     case 'stat': return <Stat {...P} />;
     case 'compare': return <Compare {...P} />;
     case 'tag': return <Tag {...P} />;
+    case 'cast': return <Cast {...P} />;
+    case 'portrait': return <Portrait {...P} />;
+    case 'tally': return <Tally {...P} />;
   }
   return null;
 };
@@ -202,6 +304,7 @@ export const Wide: React.FC<WideProps> = (p) => {
     <AbsoluteFill style={{background: C.bg}}>
       <AbsoluteFill style={{transform: shakeAt(f, p.shakes)}}>
         <OffthreadVideo src={src(p.bgVideo)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        {p.film && <Film />}
         {p.cards.map((c, i) => (
           <Sequence key={i} from={Math.round(c.from * FPS)} durationInFrames={Math.max(1, Math.round((c.to - c.from) * FPS))}>
             <CardView c={c} />
