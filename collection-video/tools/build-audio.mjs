@@ -14,7 +14,7 @@ const { tl, frames, seconds } = totals(data);
 const MANIFEST = p('captions/.manifest.json');
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : {};
 const warnings = fs.existsSync(p('build/tts-warnings.json')) ? JSON.parse(fs.readFileSync(p('build/tts-warnings.json'), 'utf8')) : [];
-fs.mkdirSync(p('build'), { recursive: true });
+for (const d of ['build', 'audio', 'captions', 'out']) fs.mkdirSync(p(d), { recursive: true });
 const MIN_WORD = 120;
 
 function spread(units, dur) {

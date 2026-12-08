@@ -3,3 +3,4 @@ frames/
 build/
 audio/mix.wav
 out/compare/*-ours.png
+!lib/

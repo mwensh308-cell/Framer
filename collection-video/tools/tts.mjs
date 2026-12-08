@@ -10,7 +10,7 @@ const v = data.voice || {};
 const MANIFEST = p('captions/.manifest.json');
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : {};
 const warnings = [];
-fs.mkdirSync(p('build'), { recursive: true });
+for (const d of ['build', 'audio', 'captions', 'out']) fs.mkdirSync(p(d), { recursive: true });
 
 if (v.provider !== 'elevenlabs' || process.env.NO_TTS) {
   console.log('tts: skipped (voice.provider is not elevenlabs or NO_TTS is set)');
