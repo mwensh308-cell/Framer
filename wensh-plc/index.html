@@ -7,87 +7,100 @@
 <meta name="description" content="Digital twin of a homemade S7-1200 PLC training board: CPU 1214C, 14 DI, 10 DO, 2 AI, 1 AO, nine teaching circuits, simulated at 20 Hz.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090f'/%3E%3Crect x='10.5' y='10.5' width='11' height='11' fill='%2322d3ee' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 <div class="crt" aria-hidden="true"></div>
 
 <div class="app" id="app">
 
-  <header class="hdr" style="--i:0">
+  <header class="hdr">
     <div class="brand">
       <span class="mark" aria-hidden="true"></span>
-      <span>WENSH</span><span class="slash">/</span><span data-t="appTitle">PLC TRAINER</span>
-      <span class="ver num">v1.0</span>
+      <span>WENSH</span><span class="slash" aria-hidden="true">/</span><span data-t="appTitle">PLC TRAINER</span>
+      <span class="ver num">v1.1</span>
     </div>
     <nav class="tabs" aria-label="View">
       <button type="button" class="tab" data-view="board" aria-pressed="true" data-t="board">BOARD</button>
       <button type="button" class="tab" data-view="project" aria-pressed="false" data-t="project">PROJECT</button>
     </nav>
-    <div class="cpu-line num ell" id="cpuLine"></div>
-    <button type="button" class="lang" id="langBtn" aria-label="Language: English / العربية">
-      <span class="en on">EN</span><span class="sep">|</span><span class="ar">ع</span>
+    <div class="cpu-line num ell" id="cpuLine" dir="ltr" title="CPU 1214C DC/DC/DC · 14 DI · 10 DO · 2 AI · 1 AO">CPU 1214C DC/DC/DC · 14 DI · 10 DO · 2 AI · 1 AO</div>
+    <button type="button" class="lang" id="langBtn" dir="ltr" aria-label="Language: English / العربية">
+      <span class="en on">EN</span><span class="sep" aria-hidden="true">|</span><span class="ar" lang="ar">ع</span>
     </button>
   </header>
 
-  <section class="panel board-panel line-panel" style="--i:1" aria-labelledby="boardTitle">
+  <section class="panel board-panel line-panel" aria-label="Board">
     <div class="ph">
-      <span class="live"><i></i><span data-t="live" id="boardTitle">live</span></span>
-      <span class="pill stop" id="pill"><i></i><span id="pillTx">STOP</span></span>
+      <span class="status" id="status"><span data-t="simulation">SIMULATION</span><span class="dot" aria-hidden="true">·</span><span class="num" id="statusHz" dir="ltr">20 Hz</span><span class="dot" aria-hidden="true">·</span><span data-t="plcOff">PLC disconnected</span></span>
       <span class="grow"></span>
-      <span class="num">60 × 45 cm</span>
-      <span class="ctag ell" id="ctag"></span>
+      <span class="size num" dir="ltr">60 × 45 cm</span>
+      <div class="zoom" id="zoom" role="group" aria-label="Board zoom" dir="ltr">
+        <button type="button" data-z="1" aria-pressed="true"><span class="num">100%</span></button>
+        <button type="button" data-z="1.5" aria-pressed="false"><span class="num">150%</span></button>
+        <button type="button" data-z="2" aria-pressed="false"><span class="num">200%</span></button>
+      </div>
     </div>
     <div class="board-wrap" id="boardWrap">
-      <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S7-1200 training board"></svg>
-      <div class="hits" id="hits"></div>
-      <div class="tip" id="tip"></div>
+      <div class="board-canvas" id="boardCanvas">
+        <svg id="boardSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" role="img" aria-label="S7-1200 training board">
+          <rect class="frame" x="6" y="6" width="1168" height="748" rx="8"/>
+          <rect class="face" x="14" y="14" width="1152" height="732" rx="4"/>
+        </svg>
+        <div class="hits" id="hits"></div>
+        <div class="tip" id="tip" role="status"></div>
+      </div>
     </div>
   </section>
 
   <aside class="side">
-    <section class="panel card" id="card" style="--i:2" aria-label="Circuit">
-      <div class="csel" id="csel" role="group" aria-label="Circuits"></div>
-      <div class="panel-head">
-        <span class="eyebrow"><span data-t="circuit">CIRCUIT</span> <span class="num" id="cnum">1 / 9</span></span>
-        <span class="lvl beginner" id="clvl"></span>
+    <section class="panel card" id="card" aria-label="Circuit">
+      <div class="chips" id="chips">
+        <div class="csel" id="csel" role="group" aria-label="Circuits"></div>
       </div>
-      <div class="cname ell" id="cname"></div>
+      <div class="panel-head">
+        <span class="eyebrow"><span data-t="circuit">CIRCUIT</span> <span class="num" id="cnum" dir="ltr">1 / 9</span></span>
+        <span class="lvl" id="clvl"></span>
+      </div>
+      <h2 class="cname" id="cname"></h2>
       <div class="cother ell" id="cother"></div>
-      <div class="cdesc ell" id="cdesc"></div>
-      <div class="cnote" id="cnote"></div>
+      <p class="cdesc" id="cdesc"></p>
+      <p class="cnote" id="cnote"></p>
       <div class="cbar">
         <div class="soft" id="soft"></div>
-        <div class="cstate"><span data-t="state">state</span>:<span class="sword" id="sword">IDLE</span></div>
-        <span class="ctimer num" id="ctimer"></span>
+        <span class="ctimer num" id="ctimer" dir="ltr"></span>
+        <span class="schip" id="sword" role="status">IDLE</span>
       </div>
     </section>
 
-    <section class="panel ro" style="--i:3" aria-label="Live readouts">
+    <section class="panel ro" aria-label="Live readouts">
       <div class="cells" id="cells"></div>
     </section>
 
-    <section class="panel iostrip" style="--i:4" aria-label="I/O">
-      <div class="panel-head"><span class="eyebrow" data-t="jacks">I/O JACKS</span></div>
+    <section class="panel iostrip" aria-label="I/O">
+      <div class="panel-head"><span class="eyebrow" data-t="jacks">I/O JACKS</span><span class="iocount num" id="iocount" dir="ltr"></span></div>
       <div class="iolist" id="iolist"></div>
-      <div class="iocount num" id="iocount"></div>
     </section>
 
-    <section class="panel log" style="--i:5" aria-label="Event log">
+    <section class="panel log" id="logPanel" aria-label="Event log">
       <div class="panel-head"><span class="eyebrow" data-t="logTitle">EVENT LOG</span></div>
       <ol id="log" aria-live="polite"></ol>
     </section>
   </aside>
 
-  <section class="panel project-panel" id="projectPanel" style="--i:1" aria-label="Project">
-    <div class="pblock">
+  <section class="panel project-panel" id="projectPanel" aria-label="Project">
+    <div class="pblock pcost">
       <h2 data-t="cost">COST</h2>
       <div class="tot">
-        <div class="n num" id="totBasic"></div>
+        <div class="n" id="totBasic"></div>
         <div class="l" data-t="basicBuild">basic build, no HMI</div>
       </div>
       <div class="tot">
-        <div class="n num" id="totFull"></div>
+        <div class="n" id="totFull"></div>
         <div class="l" data-t="fullBuild">full build with HMI</div>
       </div>
       <div class="pnote">
@@ -95,36 +108,30 @@
         <div data-t="pricesAt">prices: December 2026</div>
       </div>
     </div>
-    <div class="pblock">
+    <div class="pblock pcomp">
       <h2 data-t="components">COMPONENTS</h2>
-      <div class="ctab" id="ctab"></div>
+      <table class="ctab" id="ctab"></table>
       <div class="pnote"><span class="crow-fo">*</span> <span data-t="fullOnly">full build only</span></div>
     </div>
-    <div class="pblock">
+    <div class="pblock pcmp">
       <h2 data-t="comparison">COMPARISON</h2>
       <table class="ptab" id="cmp"></table>
-      <div class="pnote" data-t="importedRange">the project introduction quotes 1,300–4,300 USD for imported boards</div>
-      <h2 style="margin-top:14px" data-t="spec">SPECIFICATION</h2>
-      <div class="spec" id="spec"></div>
+      <div class="pnote" id="importedRange"></div>
+      <h2 class="spec-h" data-t="spec">SPECIFICATION</h2>
+      <dl class="spec" id="spec"></dl>
     </div>
   </section>
 
-  <footer class="ftr" style="--i:6">
-    <div class="simtag">
-      <span><span data-t="sim">SIM</span> · <span data-t="noPlc">no PLC connected</span></span>
-      <span class="scan"><span data-t="scan">SCAN</span> <span class="num">20 Hz</span></span>
-    </div>
-    <div class="fhint ell" id="fhint"></div>
+  <footer class="ftr">
+    <p class="fhint" id="fhint"></p>
     <div class="ctl">
       <button type="button" class="btn sm" id="bRun" aria-pressed="false"><span id="bRunTx" data-t="pause">pause</span><span class="k">Space</span></button>
-      <button type="button" class="btn sm" id="bStep"><span data-t="step">step</span><span class="k">→</span></button>
-      <button type="button" class="btn sm" id="bSpeed"><span data-t="speed">speed</span> <span class="spd num" id="spd">1×</span><span class="k">S</span></button>
+      <button type="button" class="btn sm" id="bStep"><span data-t="step">step</span><span class="k" data-t="stepKey">→</span></button>
+      <button type="button" class="btn sm" id="bSpeed"><span data-t="speed">speed</span> <span class="spd num" id="spd" dir="ltr">1×</span><span class="k">S</span></button>
       <button type="button" class="btn sm" id="bReset" data-t="reset">reset</button>
       <button type="button" class="btn sm halt" id="bStopAll" data-t="stopAll">stop all</button>
     </div>
   </footer>
 </div>
-
-<script src="script.js"></script>
 </body>
 </html>

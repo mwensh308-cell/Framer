@@ -23,9 +23,9 @@ const CONFIG = {
   motorTau: 0.3,                    // s — rotor acceleration lag when the drive is enabled
   gaugeTau: 0.18,                   // s — needle first-order filter (§6.7)
   potStart: { pot1: 0.35, pot2: 0 },
-  logKeep: 40, logShow: 6,
+  logKeep: 50, logShow: 50,
   bootMs: 1350,
-  minBoardW: 660,                   // px — below this the board panel scrolls sideways (phones)
+  minBoardW: 660,                   // px — the board's 100 % width never drops below this; the panel scrolls instead
 };
 
 /* ================================================================== 2. BOARD */
@@ -74,57 +74,58 @@ const BOARD = {
     { addr: 'AQ0', device: 'motor', label: L('SB 1232 → motor drive', 'SB 1232 إلى الموتور') },
   ],
 
-  /* Zones as fractions of the board rectangle: [x, y, w, h]. `i` = boot order. */
+  /* Layout on the fixed 1180 × 760 board grid (SVG user units). Zones: [x, y, w, h]; `i` = boot order.
+     Four module blocks across the top with 24-unit gutters, the jack field (36-unit row pitch), the field devices below. */
   zones: {
-    supply:     { r: [0.02, 0.03, 0.15, 0.17], t: 'supply',     i: 0 },
-    cpu:        { r: [0.19, 0.03, 0.27, 0.19], cap: 'CPU',      i: 1 },
-    sb:         { r: [0.47, 0.05, 0.07, 0.15], cap: 'SB 1232',  i: 2 },
-    hmi:        { r: [0.56, 0.03, 0.24, 0.26], t: 'hmi',        i: 3 },
-    eth:        { r: [0.82, 0.03, 0.16, 0.10], cap: 'PROFINET', i: 3 },
-    jacks:      { r: [0.02, 0.24, 0.96, 0.20], t: 'jacks',      i: 4 },
-    inputs:     { r: [0.02, 0.47, 0.30, 0.34], t: 'inputs',     i: 5 },
-    outputs:    { r: [0.36, 0.47, 0.30, 0.34], t: 'outputs',    i: 6, os: true },
-    contactors: { r: [0.70, 0.47, 0.14, 0.20], t: 'contactors', i: 7, os: true },
-    relay:      { r: [0.70, 0.70, 0.14, 0.11], t: 'relay',      i: 8, os: true },
-    motor:      { r: [0.86, 0.47, 0.12, 0.34], t: 'motor',      i: 9, os: true },
-    rail:       { r: [0.02, 0.85, 0.96, 0.11], t: 'rail',       i: 10 },
+    supply:     { r: [26, 24, 172, 176],   t: 'supply',     i: 0 },
+    cpu:        { r: [222, 24, 300, 176],  cap: 'CPU',      i: 1 },
+    sb:         { r: [546, 24, 80, 176],   cap: 'SB 1232',  i: 2 },
+    hmi:        { r: [650, 24, 300, 210],  t: 'hmi',        i: 3 },
+    eth:        { r: [974, 24, 180, 176],  cap: 'PROFINET', i: 3 },
+    jacks:      { r: [26, 252, 1128, 142], t: 'jacks',      i: 4 },
+    inputs:     { r: [26, 412, 380, 250],  t: 'inputs',     i: 5 },
+    outputs:    { r: [430, 412, 340, 250], t: 'outputs',    i: 6, os: true },
+    contactors: { r: [794, 412, 180, 136], t: 'contactors', i: 7, os: true },
+    relay:      { r: [794, 566, 180, 96],  t: 'relay',      i: 8, os: true },
+    motor:      { r: [998, 412, 156, 250], t: 'motor',      i: 9, os: true },
+    rail:       { r: [26, 680, 1128, 56],  t: 'rail',       i: 10 },
   },
 
-  /* Physical devices. `at` = centre as fractions of the zone content box. */
+  /* Physical devices. `at` = centre in board units. Rows of field devices: y 467 / 521 / 575 / 629. */
   devices: [
-    { id: 'sb1', kind: 'pb', zone: 'inputs', at: [0.125, 0.125], cap: 'g', name: 'SB1' },
-    { id: 'sb2', kind: 'pb', zone: 'inputs', at: [0.125, 0.375], cap: 'r', name: 'SB2' },
-    { id: 'sb3', kind: 'pb', zone: 'inputs', at: [0.125, 0.625], cap: 'k', name: 'SB3' },
-    { id: 'sb4', kind: 'pb', zone: 'inputs', at: [0.125, 0.875], cap: 'k', name: 'SB4' },
-    { id: 'sb5', kind: 'pb', zone: 'inputs', at: [0.375, 0.125], cap: 'k', name: 'SB5' },
-    { id: 'sb6', kind: 'pb', zone: 'inputs', at: [0.375, 0.375], cap: 'k', name: 'SB6' },
-    { id: 'sb7', kind: 'pb', zone: 'inputs', at: [0.375, 0.625], cap: 'k', name: 'SB7' },
-    { id: 'sb8', kind: 'pb', zone: 'inputs', at: [0.375, 0.875], cap: 'k', name: 'SB8' },
-    { id: 's1', kind: 'sel', zone: 'inputs', at: [0.625, 0.125], name: 'S1' },
-    { id: 's2', kind: 'sel', zone: 'inputs', at: [0.625, 0.375], name: 'S2' },
-    { id: 's3', kind: 'sel', zone: 'inputs', at: [0.625, 0.625], name: 'S3' },
-    { id: 's4', kind: 'sel', zone: 'inputs', at: [0.625, 0.875], name: 'S4' },
-    { id: 'estop', kind: 'es', zone: 'inputs', at: [0.875, 0.2], name: 'E-STOP' },
-    { id: 'px1', kind: 'px', zone: 'inputs', at: [0.8, 0.6], name: 'PX1' },
-    { id: 'px2', kind: 'px', zone: 'inputs', at: [0.95, 0.6], name: 'PX2' },
-    { id: 'ls1', kind: 'ls', zone: 'inputs', at: [0.8, 0.875], name: 'LS1' },
-    { id: 'ls2', kind: 'ls', zone: 'inputs', at: [0.95, 0.875], name: 'LS2' },
-    { id: 'l1', kind: 'lamp', zone: 'outputs', at: [0.12, 0.125], col: 'pass',   name: 'L1' },
-    { id: 'l2', kind: 'lamp', zone: 'outputs', at: [0.12, 0.375], col: 'fail',   name: 'L2' },
-    { id: 'l3', kind: 'lamp', zone: 'outputs', at: [0.12, 0.625], col: 'warn',   name: 'L3' },
-    { id: 'l4', kind: 'lamp', zone: 'outputs', at: [0.12, 0.875], col: 'pass',   name: 'L4' },
-    { id: 'l5', kind: 'lamp', zone: 'outputs', at: [0.34, 0.125], col: 'fail',   name: 'L5' },
-    { id: 'l6', kind: 'lamp', zone: 'outputs', at: [0.34, 0.375], col: 'warn',   name: 'L6' },
-    { id: 'l7', kind: 'lamp', zone: 'outputs', at: [0.34, 0.625], col: 'accent', name: 'L7' },
-    { id: 'l8', kind: 'lamp', zone: 'outputs', at: [0.34, 0.875], col: 'accent', name: 'L8' },
-    { id: 'buzzer', kind: 'bz', zone: 'outputs', at: [0.62, 0.17], name: 'BUZZER' },
-    { id: 'tank', kind: 'tank', zone: 'outputs', at: [0.87, 0.5], name: 'TANK' },
-    { id: 'k1', kind: 'ctr', zone: 'contactors', at: [0.5, 0.26], name: 'K1' },
-    { id: 'k2', kind: 'ctr', zone: 'contactors', at: [0.5, 0.76], name: 'K2' },
-    { id: 'relay', kind: 'relay', zone: 'relay', at: [0.5, 0.5], name: 'RELAY 8CH' },
-    { id: 'motor', kind: 'motor', zone: 'motor', at: [0.5, 0.45], name: 'M1' },
-    { id: 'pot1', kind: 'pot', zone: 'jacks', name: 'POT1' },
-    { id: 'pot2', kind: 'pot', zone: 'jacks', name: 'POT2' },
+    { id: 'sb1', kind: 'pb', zone: 'inputs', at: [82, 467], cap: 'g', name: 'SB1' },
+    { id: 'sb2', kind: 'pb', zone: 'inputs', at: [82, 521], cap: 'r', name: 'SB2' },
+    { id: 'sb3', kind: 'pb', zone: 'inputs', at: [82, 575], cap: 'k', name: 'SB3' },
+    { id: 'sb4', kind: 'pb', zone: 'inputs', at: [82, 629], cap: 'k', name: 'SB4' },
+    { id: 'sb5', kind: 'pb', zone: 'inputs', at: [170, 467], cap: 'k', name: 'SB5' },
+    { id: 'sb6', kind: 'pb', zone: 'inputs', at: [170, 521], cap: 'k', name: 'SB6' },
+    { id: 'sb7', kind: 'pb', zone: 'inputs', at: [170, 575], cap: 'k', name: 'SB7' },
+    { id: 'sb8', kind: 'pb', zone: 'inputs', at: [170, 629], cap: 'k', name: 'SB8' },
+    { id: 's1', kind: 'sel', zone: 'inputs', at: [258, 467], name: 'S1' },
+    { id: 's2', kind: 'sel', zone: 'inputs', at: [258, 521], name: 'S2' },
+    { id: 's3', kind: 'sel', zone: 'inputs', at: [258, 575], name: 'S3' },
+    { id: 's4', kind: 'sel', zone: 'inputs', at: [258, 629], name: 'S4' },
+    { id: 'estop', kind: 'es', zone: 'inputs', at: [348, 494], name: 'E-STOP' },
+    { id: 'px1', kind: 'px', zone: 'inputs', at: [328, 575], name: 'PX1' },
+    { id: 'px2', kind: 'px', zone: 'inputs', at: [372, 575], name: 'PX2' },
+    { id: 'ls1', kind: 'ls', zone: 'inputs', at: [328, 629], name: 'LS1' },
+    { id: 'ls2', kind: 'ls', zone: 'inputs', at: [372, 629], name: 'LS2' },
+    { id: 'l1', kind: 'lamp', zone: 'outputs', at: [476, 467], col: 'pass',   name: 'L1' },
+    { id: 'l2', kind: 'lamp', zone: 'outputs', at: [476, 521], col: 'fail',   name: 'L2' },
+    { id: 'l3', kind: 'lamp', zone: 'outputs', at: [476, 575], col: 'warn',   name: 'L3' },
+    { id: 'l4', kind: 'lamp', zone: 'outputs', at: [476, 629], col: 'pass',   name: 'L4' },
+    { id: 'l5', kind: 'lamp', zone: 'outputs', at: [546, 467], col: 'fail',   name: 'L5' },
+    { id: 'l6', kind: 'lamp', zone: 'outputs', at: [546, 521], col: 'warn',   name: 'L6' },
+    { id: 'l7', kind: 'lamp', zone: 'outputs', at: [546, 575], col: 'accent', name: 'L7' },
+    { id: 'l8', kind: 'lamp', zone: 'outputs', at: [546, 629], col: 'accent', name: 'L8' },
+    { id: 'buzzer', kind: 'bz', zone: 'outputs', at: [630, 480], name: 'BUZZER' },
+    { id: 'tank', kind: 'tank', zone: 'outputs', at: [714, 547], name: 'TANK' },
+    { id: 'k1', kind: 'ctr', zone: 'contactors', at: [890, 464], name: 'K1' },
+    { id: 'k2', kind: 'ctr', zone: 'contactors', at: [890, 516], name: 'K2' },
+    { id: 'relay', kind: 'relay', zone: 'relay', at: [884, 624], name: 'RELAY 8CH' },
+    { id: 'motor', kind: 'motor', zone: 'motor', at: [1076, 481], name: 'M1' },
+    { id: 'pot1', kind: 'pot', zone: 'jacks', at: [345, 368], name: 'POT1' },
+    { id: 'pot2', kind: 'pot', zone: 'jacks', at: [717, 368], name: 'POT2' },
   ],
 
   /* Bill of materials — the project view totals are computed from this list. */
@@ -574,7 +575,7 @@ const UI_TEXT = {
   levelMid: ['intermediate', 'متوسط'],
   levelAdv: ['advanced', 'متقدم'],
   stateIdle: ['IDLE', 'جاهز'],
-  stateRun: ['RUNNING', 'يعمل'],
+  stateRun: ['RUNNING', 'قيد التشغيل'],
   stateTiming: ['TIMING', 'توقيت'],
   stateStop: ['STOPPED', 'متوقف'],
   stateEstop: ['E-STOP', 'إيقاف طوارئ'],
@@ -677,6 +678,26 @@ const UI_TEXT = {
   dead: ['DEAD', 'فاصل'],
   delta: ['DELTA', 'دلتا'],
   boardAria: ['S7-1200 training board', 'لوحة تدريب S7-1200'],
+  /* layout pass: short circuit names for the chips and the HMI title, status line, C7 keys, board notes */
+  chip1: ['Seal-in', 'تثبيت ذاتي'],
+  chip2: ['Fwd/Rev', 'أمام/خلف'],
+  chip3: ['Traffic light', 'إشارة مرور'],
+  chip4: ['Star-delta', 'ستار/دلتا'],
+  chip5: ['Counter', 'عدّاد'],
+  chip6: ['Tank level', 'منسوب خزان'],
+  chip7: ['Analogue', 'تناظري'],
+  chip8: ['Motor speed', 'سرعة موتور'],
+  chip9: ['HMI', 'شاشة HMI'],
+  simulation: ['SIMULATION', 'محاكاة'],
+  plcOff: ['PLC disconnected', 'المتحكم PLC غير متصل'],
+  paused: ['paused', 'متوقفة مؤقتًا'],
+  stepKey: ['→', '←'],
+  hmiOn: ['ON', 'تشغيل'],
+  hmiBan: ['E-STOP · I1.4', 'إيقاف الطوارئ · I1.4'],
+  lower: ['LOWER', 'خفض'],
+  raise: ['RAISE', 'رفع'],
+  noteC7: ['Field buttons not used in C7 — turn the AI0 knob', 'الأزرار الميدانية غير مستخدمة في C7 — أدر مقبض AI0'],
+  noteC9: ['Field buttons disabled in C9 — drive it from the HMI', 'الأزرار الميدانية معطلة في C9 — التحكم من شاشة HMI'],
 };
 
 /* ================================================================== 5. STATE — one source of truth */
@@ -961,33 +982,64 @@ const sim = {
     return g ? g.get(ccs(), ccs().q, derived()) : 0;
   }
 
-  /* ================================================================== 7. BUILD — the board SVG, drawn from BOARD
+  /* ================================================================== 7. BUILD — the board SVG on a fixed 1180 × 760 grid
      The board is a physical panel: it is NOT mirrored in Arabic. Only the surrounding UI mirrors
-     (header order, panel sides, text alignment and the patch-lead flow direction). Do not "fix" this. */
-  const svg = $('board'), wrap = $('boardWrap'), hits = $('hits'), tip = $('tip');
-  let G = null;                 // geometry, recomputed on resize only
+     (header order, panel sides, text alignment and the patch-lead flow direction). Arabic labels on the
+     board are set right-to-left at the same positions; Latin codes inside them are isolated. */
+  const svg = $('boardSvg'), wrap = $('boardWrap'), canvas = $('boardCanvas'), hits = $('hits'), tip = $('tip');
+  const VB = { w: 1180, h: 760 };
   let R = {};                   // element references into the current board
   const JP = {};                // jack positions by address
-  let ANCH = {};                // patch-lead landing points by device id
+  let ANCH = {};                // patch-lead routes by device id
   const DEV = {};
   BOARD.devices.forEach((d) => { DEV[d.id] = d; });
   const f = (n) => Math.round(n * 10) / 10;
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const T = (cls, x, y, text, extra) => `<text class="${cls}" x="${f(x)}" y="${f(y)}"${extra || ''}>${esc(text)}</text>`;
+
+  /* bidi: in Arabic every Latin run (codes, units, numbers) is isolated left-to-right */
+  const AR_RE = /[؀-ۿ]/;
+  const LAT_RE = /[A-Za-z0-9(][A-Za-z0-9 .,:/×"'()+=\-–_·%Ωµ*]*[A-Za-z0-9"%Ω)×]|[A-Za-z0-9]/g;
+  const isAr = (s) => AR_RE.test(s);
+  function wrapRuns(s, open, close, e) {
+    e = e || esc;
+    let out = '', i = 0;
+    s.replace(LAT_RE, (m, off) => { out += e(s.slice(i, off)) + open + e(m) + close; i = off + m.length; return m; });
+    return out + e(s.slice(i));
+  }
+  /* order codes (6ES7214-1AG40-0XB0, S7-1200 …) never break across lines */
+  const escCode = (t) => esc(t).replace(/\b[A-Z0-9]{2,}(?:-[A-Z0-9]{2,})+\b/g, '<span class="nw">$&</span>');
+  function rich(s) {
+    s = s == null ? '' : String(s);
+    return sim.lang === 'ar' ? wrapRuns(s, '<bdi dir="ltr">', '</bdi>', escCode) : escCode(s);
+  }
+  const svgRich = (s) => wrapRuns(s, '<tspan class="ltr">', '</tspan>');
+  /* pos: l / m / r = where the text sits physically; Arabic text runs right-to-left from that point */
+  const anc = (pos, ar) => (pos === 'm' ? 'middle' : (pos === 'l') !== ar ? 'start' : 'end');
+  function T(cls, x, y, s, pos, extra) {
+    s = s == null ? '' : String(s);
+    pos = pos || 'l';
+    const ar = sim.lang === 'ar' && isAr(s);
+    return `<text class="${cls}" x="${f(x)}" y="${f(y)}" text-anchor="${anc(pos, ar)}" data-pos="${pos}"` +
+      `${ar ? ' direction="rtl"' : ''}${extra || ''}>${ar ? svgRich(s) : esc(s)}</text>`;
+  }
+  function setSvgText(el, s) {
+    if (!el) return;
+    s = s == null ? '' : String(s);
+    if (el._t === s) return;
+    el._t = s;
+    const ar = sim.lang === 'ar' && isAr(s);
+    if (ar) { el.innerHTML = svgRich(s); el.setAttribute('direction', 'rtl'); }
+    else { el.textContent = s; el.removeAttribute('direction'); }
+    el.setAttribute('text-anchor', anc(el.dataset.pos || 'l', ar));
+  }
   const RC = (cls, x, y, w, h, rx, extra) => `<rect class="${cls}" x="${f(x)}" y="${f(y)}" width="${f(Math.max(0, w))}" height="${f(Math.max(0, h))}"${rx ? ` rx="${rx}"` : ''}${extra || ''}/>`;
   const CI = (cls, x, y, r, extra) => `<circle class="${cls}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"${extra || ''}/>`;
 
-  function zrect(name) {
-    const z = BOARD.zones[name].r, r = { x: G.bx + z[0] * G.bw, y: G.by + z[1] * G.bh, w: z[2] * G.bw, h: z[3] * G.bh };
-    /* the HMI zone (.03 + .26) reaches into the jack field (.24): the jack field wins, the panel stops short of it */
-    if (name === 'hmi') r.h = Math.min(r.h, (BOARD.zones.jacks.r[1] - z[1] - 0.012) * G.bh);
-    return r;
-  }
-  function zcontent(name) { const r = zrect(name); return { x: r.x + 4, y: r.y + 13, w: r.w - 8, h: r.h - 16 }; }
-  function dpos(d) { const c = zcontent(d.zone); return [c.x + d.at[0] * c.w, c.y + d.at[1] * c.h]; }
+  function zrect(name) { const z = BOARD.zones[name].r; return { x: z[0], y: z[1], w: z[2], h: z[3] }; }
+  function zcontent(name) { const r = zrect(name); return { x: r.x + 12, y: r.y + 28, w: r.w - 24, h: r.h - 36 }; }
   function zopen(name) {
     const z = BOARD.zones[name], r = zrect(name);
-    const cap = z.t ? T('silk', r.x + 5, r.y + 9, tr(z.t), ` data-t="${z.t}"`) : T('silk', r.x + 5, r.y + 9, z.cap);
+    const cap = T('silk', r.x + 12, r.y + 16, z.t ? tr(z.t) : z.cap, 'l', z.t ? ` data-t="${z.t}"` : '');
     return `<g class="zone${z.os ? ' os' : ''}" data-zone="${name}" style="--i:${z.i}">` + RC('zbox', r.x, r.y, r.w, r.h, 4) + cap;
   }
 
@@ -999,150 +1051,144 @@ const sim = {
       '<radialGradient id="gBezel" cx="40%" cy="35%" r="70%"><stop offset="0" style="stop-color:var(--line-strong)"/><stop offset="1" style="stop-color:var(--node-fill)"/></radialGradient>' +
       '<linearGradient id="gMotor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--node-fill)"/><stop offset="0.45" style="stop-color:var(--line-strong)"/><stop offset="1" style="stop-color:var(--node-fill)"/></linearGradient>' +
       '<pattern id="pHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--node-fill)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--line-strong)" stroke-width="2"/></pattern>' +
-      '<pattern id="pTerm" width="9" height="14" patternUnits="userSpaceOnUse"><rect x="0.5" y="0.5" width="8" height="13" rx="1" style="fill:var(--line-strong);stroke:var(--dim)" stroke-width="0.5"/><circle cx="4.5" cy="4" r="1.6" style="fill:var(--node-fill)"/><circle cx="4.5" cy="10" r="1.6" style="fill:var(--node-fill)"/></pattern>' +
+      '<pattern id="pTerm" width="10" height="14" patternUnits="userSpaceOnUse"><rect x="0.5" y="0.5" width="9" height="13" rx="1" style="fill:var(--line-strong);stroke:var(--dim)" stroke-width="0.5"/><circle cx="5" cy="4" r="1.8" style="fill:var(--node-fill)"/><circle cx="5" cy="10" r="1.8" style="fill:var(--node-fill)"/></pattern>' +
       '</defs>';
   }
 
   function drawSupply() {
-    const c = zcontent('supply'), mw = c.w * 0.36, mh = c.h * 0.6, o = [];
-    o.push(RC('blk', c.x, c.y, mw, mh, 2), RC('mcb-lev', c.x + mw * 0.2, c.y + mh * 0.14, mw * 0.6, mh * 0.24, 1));
-    o.push(T('lbl b mid', c.x + mw / 2, c.y + mh * 0.64, 'MCB'), T('lbl s mid', c.x + mw / 2, c.y + mh * 0.88, '2P 6A'));
-    const fy = c.y + mh + 3, fw = mw / 2 - 1.5;
-    ['F1', 'F2'].forEach((n, i) => {
-      const x = c.x + i * (fw + 3);
-      o.push(RC('blk', x, fy, fw, c.h - mh - 3, 2), T('lbl s mid', x + fw / 2, fy + (c.h - mh) / 2 + 2, n));
-    });
-    const px = c.x + mw + 5, pw = c.w - mw - 5;
-    o.push(RC('blk', px, c.y, pw, c.h, 2), T('lbl b', px + 4, c.y + 11, '24 V DC'), T('lbl s', px + 4, c.y + 19, '5 A · 120 W'));
-    o.push(CI('led g', px + pw - 6, c.y + 6, 2.2));
-    o.push(CI('term-p', px + pw * 0.3, c.y + c.h - 13, 3.6), CI('term-n', px + pw * 0.7, c.y + c.h - 13, 3.6));
-    o.push(T('lbl s mid', px + pw * 0.3, c.y + c.h - 2, '24V'), T('lbl s mid', px + pw * 0.7, c.y + c.h - 2, '0V'));
+    const o = [];
+    o.push(RC('blk', 38, 52, 52, 86, 3), RC('mcb-lev', 50, 62, 28, 18, 2));
+    o.push(T('lbl b', 64, 104, 'MCB', 'm'), T('lbl', 64, 122, '2P 6A', 'm'));
+    ['F1', 'F2'].forEach((n, i) => { o.push(RC('blk', 38 + i * 28, 146, 24, 46, 2), T('lbl', 50 + i * 28, 169, n, 'm')); });
+    o.push(RC('blk', 98, 52, 88, 140, 3), T('lbl b', 106, 70, '24 V DC'), T('lbl', 106, 88, '5 A · 120 W'));
+    o.push(CI('led g', 176, 64, 3.5));
+    o.push(CI('term-p', 120, 152, 7), CI('term-n', 164, 152, 7));
+    o.push(T('lbl', 120, 176, '24V', 'm'), T('lbl', 164, 176, '0V', 'm'));
     return o.join('');
   }
 
   function drawCpu() {
-    const c = zcontent('cpu'), o = [];
-    o.push(RC('blk', c.x, c.y, c.w, c.h, 3));
-    o.push(T('lbl s', c.x + 6, c.y + 10, 'SIMATIC S7-1200'), T('lbl b', c.x + 6, c.y + 21, 'CPU 1214C'), T('lbl s', c.x + 6, c.y + 29, 'DC/DC/DC'));
-    const lx = c.x + c.w - 60;
-    [['ledRun', 'RUN'], ['ledStop', 'STOP'], ['ledErr', 'ERROR']].forEach(([id, n], i) => {
-      o.push(CI('led' + (i === 0 ? ' run' : ''), lx + i * 21, c.y + 8, 2.4, ` id="${id}"`), T('lbl s mid', lx + i * 21, c.y + 18, n));
+    const o = [];
+    o.push(RC('blk', 234, 52, 276, 140, 4));
+    o.push(T('lbl', 246, 68, 'SIMATIC S7-1200'), T('lbl b', 246, 86, 'CPU 1214C'), T('lbl', 246, 103, 'DC/DC/DC'));
+    [['ledRun', 'RUN', 406], ['ledStop', 'STOP', 446], ['ledErr', 'ERROR', 487]].forEach(([id, n, x], i) => {
+      o.push(CI('led' + (i === 0 ? ' run' : ''), x, 66, 3.5, ` id="${id}"`), T('lbl', x, 82, n, 'm'));
     });
-    const x0 = c.x + 22, pitch = (c.w - 28) / 14, y1 = c.y + c.h * 0.5, y2 = y1 + 10;
-    o.push(T('lbl s', c.x + 6, y1 + 4, 'DI'), T('lbl s', c.x + 6, y2 + 4, 'DO'));
-    for (let i = 0; i < 14; i++) o.push(RC('led', x0 + i * pitch, y1, pitch - 2.2, 3.6, 0, ` id="cpuDi${i}"`));
-    for (let i = 0; i < 10; i++) o.push(RC('led', x0 + i * pitch, y2, pitch - 2.2, 3.6, 0, ` id="cpuDo${i}"`));
-    o.push(RC('port', c.x + c.w - 24, c.y + c.h - 15, 17, 11, 1), CI('led g', c.x + c.w - 27.5, c.y + c.h - 12, 1.6));
-    o.push(T('lbl s', c.x + 6, c.y + c.h - 6, 'X1 PROFINET · AI0 AI1'));
+    const x0 = 272, pitch = (500 - x0) / 14;
+    o.push(T('lbl', 246, 126, 'DI'), T('lbl', 246, 144, 'DO'));
+    for (let i = 0; i < 14; i++) o.push(RC('led', x0 + i * pitch, 123, pitch - 3, 6, 1, ` id="cpuDi${i}"`));
+    for (let i = 0; i < 10; i++) o.push(RC('led', x0 + i * pitch, 141, pitch - 3, 6, 1, ` id="cpuDo${i}"`));
+    o.push(RC('port', 474, 167, 24, 17, 2), CI('led g', 464, 172, 2.5));
+    o.push(T('lbl', 246, 176, 'X1 PROFINET · AI0 AI1'));
     return o.join('');
   }
 
   function drawSb() {
-    const c = zcontent('sb'), cx = c.x + c.w / 2, o = [];
-    o.push(RC('blk', c.x, c.y, c.w, c.h, 2), T('lbl b mid', cx, c.y + 10, 'SB'), T('lbl s mid', cx, c.y + 18, '1232'), T('lbl s mid', cx, c.y + 26, 'AQ ×1'));
-    const y = c.y + c.h - 18;
-    o.push(`<g class="jack a" id="sbJack" data-tip="AQ0">${CI('ring', cx, y, 5)}${CI('hole', cx, y, 2.5)}${T('addr', cx, y + 15, 'AQ0')}</g>`);
+    const o = [], cx = 586;
+    o.push(RC('blk', 558, 52, 56, 140, 3), T('lbl b', cx, 68, 'SB', 'm'), T('lbl', cx, 85, '1232', 'm'), T('lbl', cx, 101, 'AQ ×1', 'm'));
+    o.push(`<g class="jack a" id="sbJack" data-tip="AQ0">${CI('jhit', cx, 146, 12)}${CI('ring', cx, 146, 6)}${CI('hole', cx, 146, 3)}${T('addr', cx, 170, 'AQ0', 'm')}</g>`);
     return o.join('');
   }
 
   function drawHmi() {
-    const c = zcontent('hmi'), o = [];
-    o.push(`<g class="hmi">`, RC('bezel', c.x, c.y, c.w, c.h, 4));
-    const sw = Math.min(c.w - 12, (c.h - 16) * 5 / 3), sh = sw * 3 / 5, sx = c.x + (c.w - sw) / 2, sy = c.y + 3;   // 800 × 480 panel
+    const o = [], ar = sim.lang === 'ar';
+    const sx = 680, sy = 56, sw = 240, sh = 144;            // 800 × 480 panel, 5:3
     R.hmiBox = { sx, sy, sw, sh };
-    o.push(RC('scr', sx, sy, sw, sh, 2), T('lbl s mid', c.x + c.w / 2, sy + sh + 9, 'KTP700 Basic PN · 7"'));
-    o.push(T('ttl', sx + 5, sy + 10, '', ' id="hmiTtl"'), CI('run', sx + sw - 7, sy + 7, 2.6, ' id="hmiRun"'));
-    o.push(T('big mid', sx + sw / 2, sy + sh * 0.46, '', ' id="hmiBig"'), T('sub mid', sx + sw / 2, sy + sh * 0.46 + 12, '', ' id="hmiSub"'));
-    o.push(RC('chipbg', sx + sw - 27, sy + sh * 0.17, 21, 10, 2, ' id="hmiChip"'), T('chiptx mid', sx + sw - 16.5, sy + sh * 0.17 + 7.5, '', ' id="hmiChipTx"'));
-    o.push(RC('trk', sx + 8, sy + sh * 0.64, sw - 16, 4, 2, ' id="hmiTrk"'), RC('fil', sx + 8, sy + sh * 0.64, 0, 4, 2, ' id="hmiFil"'));
-    const by = sy + sh * 0.46 + 4, bh = 11;              // replaces the sub line while it shows, clear of the soft keys
-    o.push(RC('ban', sx + 4, by, sw - 8, bh, 2, ' id="hmiBan"'), T('bantx mid', sx + sw / 2, by + bh / 2 + 3, 'E-STOP · إيقاف الطوارئ', ' id="hmiBanTx"'));
-    for (let i = 0; i < 3; i++) o.push(`<g class="sk" id="hmiK${i}">${RC('', 0, 0, 10, 13, 3)}${T('mid', 0, 0, '')}</g>`);
+    o.push('<g class="hmi">', RC('bezel', 662, 52, 276, 174, 6), RC('scr', sx, sy, sw, sh, 3));
+    o.push(T('lbl', 800, 214, 'KTP700 Basic PN · 7"', 'm'));
+    o.push(T('ttl', ar ? sx + sw - 10 : sx + 10, sy + 14, '', ar ? 'r' : 'l', ' id="hmiTtl"'), CI('run', ar ? sx + 11 : sx + sw - 11, sy + 13, 3.5, ' id="hmiRun"'));
+    o.push(RC('chipbg', sx + sw - 46, sy + 26, 36, 17, 3, ' id="hmiChip"'), T('chiptx', sx + sw - 28, sy + 35, '', 'm', ' id="hmiChipTx"'));
+    o.push(T('big', sx + sw / 2, sy + 60, '', 'm', ' id="hmiBig"'), T('sub', sx + sw / 2, sy + 84, '', 'm', ' id="hmiSub"'));
+    o.push(RC('trk', sx + 12, sy + 99, sw - 24, 5, 2.5, ' id="hmiTrk"'), RC('fil', sx + 12, sy + 99, 0, 5, 2.5, ' id="hmiFil"'));
+    o.push(RC('ban', sx + 10, sy + 74, sw - 20, 20, 3, ' id="hmiBan"'), T('bantx', sx + sw / 2, sy + 84, tr('hmiBan'), 'm', ' id="hmiBanTx"'));
+    for (let i = 0; i < 3; i++) o.push(`<g class="sk" id="hmiK${i}">${RC('', 0, 0, 10, 26, 4)}${T('', 0, 0, '', 'm')}</g>`);
     o.push('</g>');
     return o.join('');
   }
 
   function drawEth() {
-    const c = zcontent('eth'), o = [];
-    o.push(RC('blk', c.x, c.y, c.w, c.h, 2), T('lbl s', c.x + 4, c.y + 9, 'ETH SWITCH · 5 PORT'));
-    const pw = 11, gap = (c.w - 8 - 5 * pw) / 4;
+    const o = [];
+    o.push(RC('blk', 986, 52, 156, 140, 3), T('lbl', 994, 70, 'ETH SWITCH · 5 PORT'), T('lbl', 994, 88, 'Cat6 · RJ45'));
     for (let i = 0; i < 5; i++) {
-      const x = c.x + 4 + i * (pw + gap), y = c.y + c.h - 13;
-      o.push(RC('port', x, y, pw, 9, 1), CI(i < 2 ? 'led g' : 'led', x + pw / 2, y - 4, 1.5));
+      const x = 994 + i * 28.5;
+      o.push(RC('port', x, 148, 22, 18, 2), CI(i < 2 ? 'led g' : 'led', x + 11, 138, 3), T('lbl', x + 11, 178, 'P' + (i + 1), 'm'));
     }
     return o.join('');
   }
 
+  /* jack field: three rows on a 36-unit pitch, 14 cells; the lane at the left of each cell carries the leads down */
+  const JROWS = [{ ids: DI, cls: 'i', lab: 'DI', y: 296 }, { ids: DO, cls: 'o', lab: 'DO', y: 332 }, { ids: ['AI0', 'AI1', 'AQ0'], cls: 'a', lab: 'AI · AQ', y: 368 }];
+  const CELL0 = 100, CELLW = 74.4;
   function drawJacks(hit) {
-    const r = zrect('jacks'), c = { x: r.x + 4, y: r.y + 12, w: r.w - 8, h: r.h - 13 };
-    const left = c.x + 30, pitch = (c.w - 34) / 14, rowH = c.h / 3, o = [];
-    const rows = [{ ids: DI, cls: 'i', lab: 'DI' }, { ids: DO, cls: 'o', lab: 'DO' }, { ids: ['AI0', 'AI1', 'AQ0'], cls: 'a', lab: 'AI·AQ' }];
+    const o = [];
     let j = 0;
-    rows.forEach((row, ri) => {
-      const y = c.y + ri * rowH + 7;
-      o.push(T('lbl s', c.x + 1, y + 3, row.lab));
+    JROWS.forEach((row) => {
+      o.push(T('lbl', 38, row.y, row.lab));
       row.ids.forEach((addr, i) => {
-        const x = left + pitch * (i + 0.5);
+        const x = CELL0 + i * CELLW + 22, y = row.y;
         JP[addr] = [x, y];
-        o.push(`<g class="jack ${row.cls} dim" data-addr="${addr}" data-tip="${addr}" style="--j:${j++}">` +
-          CI('ring', x, y, 5, ' pathLength="100"') + CI('hole', x, y, 2.5) + T('addr', x, y + 15, addr) + T('chip', x, y + 24, '') + '</g>');
+        o.push(`<g class="jack ${row.cls} dim" data-addr="${addr}" data-tip="${addr}" tabindex="${j === 0 ? 0 : -1}" role="img" aria-label="${addr}" style="--j:${j++}">` +
+          CI('jhit', x, y, 12) + CI('jfr', x, y, 10) + CI('ring', x, y, 6) + CI('hole', x, y, 3) + T('addr', x + 11, y, addr) + '</g>');
       });
     });
-    const ry = c.y + 2 * rowH + 8, kr = Math.min(rowH * 0.42, 11);
     ['pot1', 'pot2'].forEach((id, i) => {
-      const x = left + pitch * (i ? 8.4 : 4.8), y = ry;
-      ANCH[id] = [x - kr - 3, y];
-      const a0 = -135 * Math.PI / 180, a1 = 135 * Math.PI / 180, rr = kr + 3;
-      const arc = `M${f(x + rr * Math.sin(a0))} ${f(y - rr * Math.cos(a0))}A${f(rr)} ${f(rr)} 0 1 1 ${f(x + rr * Math.sin(a1))} ${f(y - rr * Math.cos(a1))}`;
+      const [x, y] = DEV[id].at, kr = 12, rr = 15;
+      ANCH[id] = { pot: x, y: y + rr + 1 };
+      const a0 = -135 * Math.PI / 180, a1 = 135 * Math.PI / 180;
+      const arc = `M${f(x + rr * Math.sin(a0))} ${f(y - rr * Math.cos(a0))}A${rr} ${rr} 0 1 1 ${f(x + rr * Math.sin(a1))} ${f(y - rr * Math.cos(a1))}`;
       o.push(`<g class="pot dev" id="d-${id}"><path class="pot-ring" d="${arc}"/>${CI('potk', x, y, kr)}` +
-        `<g transform="translate(${f(x)},${f(y)})"><g id="pp-${id}"><line class="potp" x1="0" y1="-2" x2="0" y2="${f(-(kr - 2))}"/></g></g>` +
-        T('lbl b', x + rr + 5, y - 1, NAME[id] + ' · AI' + i) + T('lbl', x + rr + 5, y + 8, '0.0 V', ` id="pv-${id}"`) + '</g>');
-      hit.push({ id, kind: 'pot', x: x - rr, y: y - rr, w: rr * 2, h: rr * 2, aria: NAME[id] + ' · AI' + i });
+        `<g transform="translate(${f(x)},${f(y)})"><g id="pp-${id}"><line class="potp" x1="0" y1="-2" x2="0" y2="${-(kr - 2)}"/></g></g>` +
+        T('lbl n', x + 22, y - 7, NAME[id] + ' · AI' + i) + T('lbl mono', x + 22, y + 8, '0.0 V', 'l', ` id="pv-${id}"`) + '</g>');
+      hit.push({ id, kind: 'pot', x: x - 22, y: y - 22, w: 44, h: 44, aria: NAME[id] + ' · AI' + i });
     });
     return o.join('');
   }
 
-  function drawPb(d, x, y, k, hit) {
-    const r = 11 * k;
-    ANCH[d.id] = [x, y - r - 1];
-    hit.push({ id: d.id, kind: 'pb', x: x - r - 2, y: y - r - 2, w: 2 * r + 4, h: 2 * r + 4, aria: d.name });
-    return `<g transform="translate(${f(x)},${f(y)})"><g class="pb dev" id="d-${d.id}">${CI('bez', 0, 0, r)}` +
-      `<g class="cap">${CI('cap' + d.cap, 0, 0, 8 * k)}${CI('hl', 0, -2 * k, 5 * k)}</g>${T('lbl mid', 0, r + 8, d.name)}</g></g>`;
+  /* field devices: patch leads come down a lane on the device's left and turn in at its row */
+  const FROWS = [467, 521, 575, 629];
+  const COL_LANE = { 82: 29.5, 170: 120, 258: 208, 476: 434, 546: 512 };
+  const laneFor = (x, y) => COL_LANE[x] + FROWS.indexOf(y) * (x === 476 ? 2 : 2.5);
+  function drawPb(d, x, y, hit) {
+    const r = 14;
+    ANCH[d.id] = { lane: laneFor(x, y), y, x: x - r - 2 };
+    hit.push({ id: d.id, kind: 'pb', x: x - 26.5, y: y - 26.5, w: 53, h: 53, aria: d.name });
+    return `<g transform="translate(${x},${y})"><g class="pb dev" id="d-${d.id}">${CI('bez', 0, 0, r)}` +
+      `<g class="cap">${CI('cap' + d.cap, 0, 0, 10)}${CI('hl', 0, -2.5, 6)}</g>${T('lbl n', 0, r + 11, d.name, 'm')}</g></g>`;
   }
-  function drawSel(d, x, y, k, hit) {
-    const r = 11 * k;
-    ANCH[d.id] = [x, y - r - 1];
-    hit.push({ id: d.id, kind: 'sel', x: x - r - 2, y: y - r - 2, w: 2 * r + 4, h: 2 * r + 4, aria: d.name, toggle: true });
-    return `<g transform="translate(${f(x)},${f(y)})"><g class="sel dev" id="d-${d.id}">${CI('bez', 0, 0, r)}` +
-      `<g class="lever"><rect class="lev" x="-1.6" y="-6" width="3.2" height="12" rx="1.6"/>${CI('lev', 0, -4.5, 1.2)}</g>` +
-      T('lbl s mid', -r - 2, -r + 3, '0') + T('lbl s mid', r + 2, -r + 3, '1') + T('lbl mid', 0, r + 8, d.name) + '</g></g>';
+  function drawSel(d, x, y, hit) {
+    const r = 14;
+    ANCH[d.id] = { lane: laneFor(x, y), y, x: x - r - 2 };
+    hit.push({ id: d.id, kind: 'sel', x: x - 26.5, y: y - 26.5, w: 53, h: 53, aria: d.name, toggle: true });
+    return `<g transform="translate(${x},${y})"><g class="sel dev" id="d-${d.id}">${CI('bez', 0, 0, r)}` +
+      `<g class="lever"><rect class="lev" x="-2" y="-8" width="4" height="16" rx="2"/>${CI('lev', 0, -5.5, 1.4)}</g>` +
+      T('lbl', -r - 5, -r + 2, '0', 'm') + T('lbl', r + 5, -r + 2, '1', 'm') + T('lbl n', 0, r + 11, d.name, 'm') + '</g></g>';
   }
-  function drawEs(d, x, y, k, hit) {
-    const r = 17 * k;
-    ANCH.estop = [x, y - r - 1];
-    hit.push({ id: 'estop', kind: 'es', x: x - r - 2, y: y - r - 2, w: 2 * r + 4, h: 2 * r + 4, aria: 'E-STOP', toggle: true });
-    return `<g transform="translate(${f(x)},${f(y)})"><g class="es dev" id="d-estop">${CI('es-ring', 0, 0, r)}` +
-      `<g class="mush">${CI('es-cap', 0, 0, 12 * k)}${CI('hl', 0, -3 * k, 8 * k)}</g>` + T('lbl b mid', 0, r + 9, tr('estop'), ' data-t="estop"') + '</g></g>';
+  function drawEs(d, x, y, hit) {
+    const r = 18;                                       // 36-unit head, 2-unit ring
+    ANCH.estop = { lane: 416, y, x: x + r + 2 };          // from the right gutter, clear of the note band
+    hit.push({ id: 'estop', kind: 'es', x: x - 26, y: y - 26, w: 52, h: 52, aria: 'E-STOP', toggle: true });
+    return `<g transform="translate(${x},${y})"><g class="es dev" id="d-estop">${CI('es-ring', 0, 0, r)}` +
+      `<g class="mush">${CI('es-cap', 0, 0, 13)}${CI('hl', 0, -3.5, 8)}</g>` + T('lbl b', 0, r + 14, tr('estop'), 'm', ' data-t="estop"') + '</g></g>';
   }
   function drawPx(d, x, y) {
-    ANCH[d.id] = [x, y - 13];
-    return `<g transform="translate(${f(x)},${f(y)})"><g class="sens dev" id="d-${d.id}">${RC('body', -5, -9, 10, 15, 1)}` +
-      '<path class="thr" d="M-5 -6h10M-5 -3h10M-5 0h10M-5 3h10"/>' + RC('face', -4, 6, 8, 2.5, 0) + CI('led', 0, -11.5, 1.8, ` id="led-${d.id}"`) +
-      T('lbl s mid', 0, 17, d.name) + '</g></g>';
+    ANCH[d.id] = d.id === 'px1' ? { lane: 302.5, y, x: x - 7 } : { lane: 418, y, x: x + 7 };
+    return `<g transform="translate(${x},${y})"><g class="sens dev" id="d-${d.id}">${RC('body', -6, -9, 12, 16, 1.5)}` +
+      '<path class="thr" d="M-6 -5.5h12M-6 -2h12M-6 1.5h12"/>' + RC('face', -5, 7, 10, 3, 0) + CI('led', 0, -12.5, 2.2, ` id="led-${d.id}"`) +
+      T('lbl', 0, 22, d.name, 'm') + '</g></g>';
   }
   function drawLs(d, x, y) {
-    ANCH[d.id] = [x, y - 9];
-    return `<g transform="translate(${f(x)},${f(y)})"><g class="sens dev" id="d-${d.id}">${RC('body', -6, -3, 12, 9, 1)}` +
-      `<g transform="translate(-4,-3)"><line class="lev" x1="0" y1="0" x2="9" y2="-6"/></g>${CI('led', 3.5, 1.5, 1.5, ` id="led-${d.id}"`)}` +
-      T('lbl s mid', 0, 15, d.name) + '</g></g>';
+    ANCH[d.id] = d.id === 'ls1' ? { lane: 305, y, x: x - 8 } : { lane: 420.5, y, x: x + 8 };
+    return `<g transform="translate(${x},${y})"><g class="sens dev" id="d-${d.id}">${RC('body', -7, -4, 14, 10, 1.5)}` +
+      `<g transform="translate(-5,-4)"><line class="lev" x1="0" y1="0" x2="10" y2="-7"/></g>${CI('led', 4, 1, 1.8, ` id="led-${d.id}"`)}` +
+      T('lbl', 0, 18, d.name, 'm') + '</g></g>';
   }
 
   function drawInputs(hit) {
-    const k = G.k, o = [];
+    const o = [];
     BOARD.devices.filter((d) => d.zone === 'inputs' && d.kind !== 'es').forEach((d) => {
-      const [x, y] = dpos(d);
-      if (d.kind === 'pb') o.push(drawPb(d, x, y, k, hit));
-      else if (d.kind === 'sel') o.push(drawSel(d, x, y, k, hit));
+      const [x, y] = d.at;
+      if (d.kind === 'pb') o.push(drawPb(d, x, y, hit));
+      else if (d.kind === 'sel') o.push(drawSel(d, x, y, hit));
       else if (d.kind === 'px') o.push(drawPx(d, x, y));
       else if (d.kind === 'ls') o.push(drawLs(d, x, y));
     });
@@ -1150,105 +1196,102 @@ const sim = {
   }
 
   function drawOutputs() {
-    const k = G.k, o = [];
+    const o = [];
     BOARD.devices.filter((d) => d.zone === 'outputs').forEach((d) => {
-      const [x, y] = dpos(d);
+      const [x, y] = d.at;
       if (d.kind === 'lamp') {
-        const r = 11 * k;
-        ANCH[d.id] = [x, y - r - 1];
-        o.push(`<g transform="translate(${f(x)},${f(y)})"><g class="lamp dev" id="d-${d.id}" style="--lc:var(--${d.col})">` +
-          CI('lbz', 0, 0, r) + CI('tint', 0, 0, 9.6 * k) + CI('lens', 0, 0, 9 * k) + CI('gloss', 0, 0, 9 * k) +
-          CI('spec', -3 * k, -3.4 * k, 1) + T('lbl mid', 0, r + 8, d.name) + '</g></g>');
+        const r = 14;
+        ANCH[d.id] = { lane: laneFor(x, y), y, x: x - r - 2 };
+        o.push(`<g transform="translate(${x},${y})"><g class="lamp dev" id="d-${d.id}" style="--lc:${LAMP_COL[d.col]}">` +
+          CI('lbz', 0, 0, r) + CI('tint', 0, 0, 12.2) + CI('lens', 0, 0, 11.5) + CI('gloss', 0, 0, 11.5) +
+          CI('spec', -4, -4.4, 1.3) + T('lbl n', 0, r + 11, d.name, 'm') + '</g></g>');
       } else if (d.kind === 'bz') {
-        ANCH.buzzer = [x, y - 11 * k];
-        o.push(`<g transform="translate(${f(x)},${f(y)})"><g class="bz dev" id="d-buzzer">${CI('grille', 0, 0, 10 * k)}` +
-          CI('slt', 0, 0, 7 * k) + CI('slt', 0, 0, 4 * k) + CI('slt', 0, 0, 1.4 * k) + T('lbl mid', 0, 10 * k + 9, d.name) + '</g></g>');
+        ANCH.buzzer = { down: x, y: y - 15 };
+        o.push(`<g transform="translate(${x},${y})"><g class="bz dev" id="d-buzzer">${CI('grille', 0, 0, 14)}` +
+          CI('slt', 0, 0, 10) + CI('slt', 0, 0, 6) + CI('slt', 0, 0, 2) + T('lbl n', 0, 26, d.name, 'm') + '</g></g>');
       } else if (d.kind === 'tank') {
-        const hh = 45 * k, hw = 12 * k;
+        const hh = 80, hw = 14;
         R.tankGeom = { x, y, hh, hw };
-        o.push(`<g class="tank dev" id="d-tank">` + RC('vessel', x - hw, y - hh, 2 * hw, 2 * hh, 3) +
-          RC('water', x - hw + 1.5, y + hh - 1.5, 2 * hw - 3, 0, 0, ' id="tankWater"') +
-          CI('flt', x - hw - 4, y + hh - 2 * hh * CONFIG.tank.low / 100, 2.8, ' id="flt-ls1"') +
-          CI('flt', x - hw - 4, y + hh - 2 * hh * CONFIG.tank.highOn / 100, 2.8, ' id="flt-ls2"') +
-          T('lbl s', x + hw + 3, y + hh - 2 * hh * CONFIG.tank.low / 100 + 2, 'LS1') +
-          T('lbl s', x + hw + 3, y + hh - 2 * hh * CONFIG.tank.highOn / 100 + 2, 'LS2') +
-          T('lbl mid', x, y + hh + 10, d.name) + '</g>');
+        ANCH.tank = { down: x, y: y - hh - 1 };
+        const yl = y + hh - 2 * hh * CONFIG.tank.low / 100, yh = y + hh - 2 * hh * CONFIG.tank.highOn / 100;
+        o.push(`<g class="tank dev" id="d-tank">` + RC('vessel', x - hw, y - hh, 2 * hw, 2 * hh, 4) +
+          RC('water', x - hw + 2, y + hh - 2, 2 * hw - 4, 0, 0, ' id="tankWater"') +
+          CI('flt', x - hw - 6, yl, 3.5, ' id="flt-ls1"') + CI('flt', x - hw - 6, yh, 3.5, ' id="flt-ls2"') +
+          T('lbl', x + hw + 5, yl, 'LS1') + T('lbl', x + hw + 5, yh, 'LS2') +
+          T('lbl n', x, y + hh + 18, d.name, 'm') + '</g>');
       }
     });
-    const c = zcontent('outputs');
-    o.push(T('phase mid', c.x + c.w * 0.62, c.y + c.h * 0.56, '', ' id="phaseTx"'));
+    o.push(T('phase', 630, 560, '', 'm', ' id="phaseTx"'));
     return o.join('');
   }
 
   function drawContactors() {
-    const k = G.k, o = [];
-    ['k1', 'k2'].forEach((id) => {
-      const [x, y] = dpos(DEV[id]), w = 54 * k, h = 34 * k;
-      ANCH[id] = [x - w * 0.2, y - h / 2 - 1];
-      const poles = [-0.08, 0.17, 0.42].map((p) => x + p * w - x);
-      const fix = poles.map((px) => `M${f(px)} ${f(-h * 0.06)}v${f(h * 0.14)}M${f(px)} ${f(h * 0.3)}v${f(h * 0.14)}`).join('');
-      o.push(`<g transform="translate(${f(x)},${f(y)})"><g class="ctr dev" id="d-${id}">` + RC('body', -w / 2, -h / 2, w, h, 3) +
-        T('lbl b', -w / 2 + 4, -h / 2 + 11, DEV[id].name) + T('lbl s', -w / 2 + 4, h / 2 - 4, 'LC1D09') +
-        RC('coil', w / 2 - 15 * k, -h / 2 + 3, 12 * k, 7 * k, 1) +
-        `<path class="fixp" d="${fix}"/><g class="poles">` +
-        poles.map((px) => RC('bar', px - 3.5 * k, h * 0.08, 7 * k, h * 0.22 - h * 0.08 + 1.5, 0)).join('') + '</g></g></g>');
+    const o = [], w = 120, h = 44;
+    ['k1', 'k2'].forEach((id, n) => {
+      const [x, y] = DEV[id].at;
+      ANCH[id] = { lane: 780 + n * 4, y, x: x - w / 2 - 1 };
+      const poles = [4, 24, 44];
+      const fix = poles.map((px) => `M${px} ${f(-h * 0.06)}v${f(h * 0.14)}M${px} ${f(h * 0.3)}v${f(h * 0.14)}`).join('');
+      o.push(`<g transform="translate(${x},${y})"><g class="ctr dev" id="d-${id}">` + RC('body', -w / 2, -h / 2, w, h, 4) +
+        T('lbl b', -w / 2 + 8, -8, DEV[id].name) + T('lbl', -w / 2 + 8, 10, 'LC1D09') +
+        RC('coil', w / 2 - 24, -h / 2 + 4, 16, 9, 1.5) + `<path class="fixp" d="${fix}"/><g class="poles">` +
+        poles.map((px) => RC('bar', px - 4, h * 0.08, 8, h * 0.14 + 1.5, 0)).join('') + '</g></g></g>');
     });
     return o.join('');
   }
 
   function drawRelay(hit) {
-    const r = zrect('relay'), c = zcontent('relay'), o = [];
-    o.push(RC('blk', c.x, c.y, c.w, c.h, 2));
-    const cw = (c.w - 6) / 4, ch = (c.h - 4) / 2;
+    const o = [];
+    o.push(RC('blk', 802, 594, 164, 60, 3));
     for (let i = 0; i < 8; i++) {
-      const x = c.x + 3 + (i % 4) * cw, y = c.y + 2 + Math.floor(i / 4) * ch;
-      ANCH['r' + (i + 1)] = [x + cw / 2 - 1, y + 1];
-      o.push(RC('rcube', x + 1, y + 1, cw - 3, ch - 3, 1), CI('rled', x + cw - 6, y + 5, 2.5, ` id="rled${i}"`), T('lbl s', x + 3, y + ch - 4, 'R' + (i + 1)));
+      const x = 806 + (i % 4) * 39, y = 598 + Math.floor(i / 4) * 28;
+      o.push(RC('rcube', x, y, 35, 24, 2), CI('rled', x + 28, y + 8, 3, ` id="rled${i}"`), T('lbl', x + 5, y + 15, 'R' + (i + 1)));
       if (i === 0) {
-        o.push(RC('tripbox', x, y, cw - 1, ch - 1, 1, ' id="tripBox"'));
-        hit.push({ id: 'r1', kind: 'trip', x, y, w: cw - 1, h: ch - 1, sq: true, aria: 'R1 · overload', toggle: true });
+        o.push(RC('tripbox', x - 1, y - 1, 37, 26, 3, ' id="tripBox"'));
+        hit.push({ id: 'r1', kind: 'trip', x: x + 17.5 - 27, y: y + 12 - 23, w: 54, h: 46, sq: true, aria: 'R1 · overload', toggle: true });
       }
     }
-    o.push(T('trip', r.x + r.w - 5, r.y + 9, tr('tripped'), ' id="tripTx" text-anchor="end"'));
+    ANCH.r1 = { lane: 788, y: 610, x: 805 };
+    ANCH.r2 = { lane: 776, via: 593, x: 862, y: 597 };
+    o.push(T('trip', 962, 582, tr('tripped'), 'r', ' id="tripTx" data-t="tripped"'));
     return o.join('');
   }
 
   function drawMotor() {
-    const c = zcontent('motor'), k = G.k, cx = c.x + c.w / 2, o = [];
-    const bw = 34 * k, bh = Math.min(66 * k, c.h * 0.4), by = c.y + 4;
+    const o = [], cx = 1076, bw = 40, by = 446, bh = 70, k = 1.3;
     let ribs = '';
-    for (let yy = by + 6; yy < by + bh - 3; yy += 6) ribs += `M${f(cx - bw / 2 + 2)} ${f(yy)}h${f(bw - 4)}`;
-    const gy = by + bh, gh = 14 * k, sy = gy + gh, sh = 10 * k, wr = 13 * k, wy = sy + sh + wr;
-    ANCH.motor = [cx, by - 1];
+    for (let yy = by + 8; yy < by + bh - 4; yy += 7) ribs += `M${cx - bw / 2 + 3} ${yy}h${bw - 6}`;
+    const wr = 16, wy = 558;
+    ANCH.motor = { down: cx, y: by - 2 };
     const blade = [0, 120, 240].map((a) => {
       const p = (px, py) => { const t = a * Math.PI / 180; return f(px * Math.cos(t) - py * Math.sin(t)) + ' ' + f(px * Math.sin(t) + py * Math.cos(t)); };
       return `M${p(-1.6 * k, -2 * k)}L${p(-3.4 * k, -11 * k)}L${p(3.4 * k, -11 * k)}L${p(1.6 * k, -2 * k)}Z`;
     }).join('');
-    o.push(`<g class="mot dev" id="d-motor">` + RC('body', cx - bw / 2, by, bw, bh, 5) + `<path class="rib" d="${ribs}"/>` +
-      RC('blk', cx - bw * 0.42, gy, bw * 0.84, gh, 2) + RC('shaft', cx - 2 * k, sy, 4 * k, sh, 0) + CI('win', cx, wy, wr) +
-      `<g transform="translate(${f(cx)},${f(wy)})"><g id="rotor"><path class="blade" d="${blade}"/>${CI('blk', 0, 0, 2.4 * k)}</g>` +
-      CI('blur', 0, 0, 8.5 * k, ' id="rotBlur" pathLength="100" stroke-dasharray="30 70" opacity="0"') + '</g>' +
-      T('lbl b mid', cx, wy + wr + 11, 'M1 · JGY370') + T('lbl s mid', cx, wy + wr + 20, '24 V DC · 0–300 rpm') +
-      T('lbl mid', cx, wy + wr + 31, '0 rpm', ' id="motRpm"') + '</g>');
+    o.push(`<g class="mot dev" id="d-motor">` + RC('body', cx - bw / 2, by, bw, bh, 6) + `<path class="rib" d="${ribs}"/>` +
+      RC('blk', cx - 17, by + bh, 34, 14, 2) + RC('shaft', cx - 2.5, by + bh + 14, 5, 10, 0) + CI('win', cx, wy, wr) +
+      `<g transform="translate(${cx},${wy})"><g id="rotor"><path class="blade" d="${blade}"/>${CI('blk', 0, 0, 3)}</g>` +
+      CI('blur', 0, 0, 11, ' id="rotBlur" pathLength="100" stroke-dasharray="30 70" opacity="0"') + '</g>' +
+      T('lbl b', cx, 590, 'M1 · JGY370', 'm') + T('lbl', cx, 606, '24 V DC · 0–300 rpm', 'm') +
+      T('lbl n mono', cx, 624, '0 rpm', 'm', ' id="motRpm"') + '</g>');
     return o.join('');
   }
 
   function drawRail() {
-    const c = zcontent('rail');
-    return RC('rail-duct', c.x, c.y, c.w, c.h * 0.4, 2) + RC('rail-din', c.x, c.y + c.h * 0.62, c.w, 5, 0) +
-      RC('rail-term', c.x + 4, c.y + c.h * 0.48, c.w - 8, 14, 0);
+    return RC('rail-duct', 140, 690, 1002, 10, 2) + RC('rail-din', 38, 719, 1104, 6, 0) + RC('rail-term', 42, 712, 1096, 14, 0);
+  }
+
+  /* the note a circuit shows when it does not use the field buttons */
+  function drawNote() {
+    return '<g class="bnote" id="bnote" style="display:none">' + RC('', 112, 415, 288, 36, 5) +
+      T('', 256, 426.5, '', 'm', ' id="bnote1"') + T('k2', 256, 441.5, '', 'm', ' id="bnote2"') + '</g>';
   }
 
   function buildBoard() {
     R = { hmiBox: null };
     ANCH = {};
     const hit = [], s = [defs()];
-    const { bx, by, bw, bh } = G;
-    s.push(RC('frame', bx, by, bw, bh, 6), RC('face', bx + 8, by + 8, bw - 16, bh - 16, 3));
-    [[bx + 5, by + 5], [bx + bw - 5, by + 5], [bx + 5, by + bh - 5], [bx + bw - 5, by + bh - 5]].forEach(([x, y], i) => {
-      s.push(CI('screw', x, y, 2));
-      if (i === 0) s.push(`<line class="slot" x1="${f(x - 1.4)}" y1="${f(y + 1.4)}" x2="${f(x + 1.4)}" y2="${f(y - 1.4)}"/>`);
-    });
+    s.push(RC('frame', 6, 6, 1168, 748, 8), RC('face', 14, 14, 1152, 732, 4));
+    [[12, 12], [1168, 12], [12, 748], [1168, 748]].forEach(([x, y]) => s.push(CI('screw', x, y, 3)));
     s.push(zopen('supply'), drawSupply(), '</g>');
     s.push(zopen('cpu'), drawCpu(), '</g>');
     s.push(zopen('sb'), drawSb(), '</g>');
@@ -1256,18 +1299,19 @@ const sim = {
     s.push(zopen('eth'), drawEth(), '</g>');
     s.push(zopen('jacks'), drawJacks(hit), '</g>');
     s.push(zopen('inputs'), drawInputs(hit), '</g>');
-    const es = DEV.estop, [ex, ey] = dpos(es);
-    s.push(`<g class="zone" data-zone="estop" style="--i:5">`, drawEs(es, ex, ey, G.k, hit), '</g>');
+    const es = DEV.estop;
+    s.push('<g class="zone" data-zone="estop" style="--i:5">', drawEs(es, es.at[0], es.at[1], hit), '</g>');
     s.push(zopen('outputs'), drawOutputs(), '</g>');
     s.push(zopen('contactors'), drawContactors(), '</g>');
     s.push(zopen('relay'), drawRelay(hit), '</g>');
     s.push(zopen('motor'), drawMotor(), '</g>');
     s.push(zopen('rail'), drawRail(), '</g>');
     s.push('<g id="patchA" class="patches"></g><g id="patchB" class="patches out"></g>');
+    s.push(drawNote());
     svg.innerHTML = s.join('');
     svg.setAttribute('aria-label', tr('boardAria'));
 
-    /* overlay: one real <button> per board control (keyboard + screen readers) */
+    /* overlay: one real <button> per board control (keyboard + screen readers), in board units */
     for (let i = 0; i < 3; i++) hit.push({ id: 'hmi' + i, kind: 'hmi', x: 0, y: 0, w: 0, h: 0, sq: true, aria: 'HMI' });
     hits.innerHTML = hit.map((h) => {
       const pot = h.kind === 'pot';
@@ -1278,7 +1322,7 @@ const sim = {
 
     /* references */
     R.jack = {};
-    svg.querySelectorAll('.jack[data-addr]').forEach((g) => { R.jack[g.dataset.addr] = { g, chip: g.querySelector('.chip') }; });
+    svg.querySelectorAll('.jack[data-addr]').forEach((g) => { R.jack[g.dataset.addr] = { g }; });
     R.jIn = DI.map((a) => R.jack[a].g);
     R.jOut = DO.map((a) => R.jack[a].g);
     R.sbJack = $('sbJack');
@@ -1298,6 +1342,7 @@ const sim = {
     R.phaseTx = $('phaseTx');
     R.potP = { pot1: $('pp-pot1'), pot2: $('pp-pot2') };
     R.potV = { pot1: $('pv-pot1'), pot2: $('pv-pot2') };
+    R.note = $('bnote'); R.note1 = $('bnote1'); R.note2 = $('bnote2');
     ['hmiTtl', 'hmiRun', 'hmiBig', 'hmiSub', 'hmiChip', 'hmiChipTx', 'hmiTrk', 'hmiFil', 'hmiBan', 'hmiBanTx'].forEach((id) => { R[id] = $(id); });
     R.hmiK = [0, 1, 2].map((i) => { const g = $('hmiK' + i); return { g, rect: g.querySelector('rect'), text: g.querySelector('text') }; });
     R.patch = [$('patchA'), $('patchB')];
@@ -1308,37 +1353,58 @@ const sim = {
     potsChanged = true;
   }
 
-  /* ================================================================== 8. LAYOUT — geometry from the panel size, 4:3 fit, label fit */
-  let lastW = 0, lastH = 0, potsChanged = true, booted = false;
-  function layout(force) {
-    const W0 = Math.round(wrap.clientWidth), H = Math.round(wrap.clientHeight);
-    if (W0 < 40 || H < 40 || (!force && W0 === lastW && H === lastH)) return;
-    lastW = W0; lastH = H;
-    /* phones: the board keeps a readable size and the panel scrolls sideways instead of shrinking it */
-    const W = Math.max(W0, W0 < CONFIG.minBoardW ? CONFIG.minBoardW : 0);
-    svg.style.width = hits.style.width = W > W0 ? W + 'px' : '';
-    const pad = 14, aw = W - 2 * pad, ah = H - 2 * pad;
-    const bw = Math.min(aw, ah * 4 / 3), bh = bw * 3 / 4;
-    G = { W, H, bw, bh, bx: (W - bw) / 2, by: (H - bh) / 2, k: clamp(bw / 820, 0.62, 1.15) };
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    /* jack chips: 11 characters must fit one jack pitch, so the chip type shrinks a little on small panels */
-    const pitch = (bw * 0.96 - 42) / 14;
-    svg.style.setProperty('--chipfs', clamp(pitch / 6.6, 6.5, 8).toFixed(2) + 'px');
-    buildBoard();
-    applyBoard();
+  /* ================================================================== 8. LAYOUT — zoom. 100 % = the board fills the panel width
+     (never under CONFIG.minBoardW px); the panel scrolls for the rest. The board is drawn once; zoom only scales it. */
+  let lastCW = 0, potsChanged = true, booted = false, zoomUser = 0, zoomNow = 1, scale = 1;
+  const LABEL_PX = 11, MIN_PX = 9;
+  function autoZoom(base) {
+    if (window.innerWidth < 700) return 1.5;
+    for (const z of [1, 1.5, 2]) if (base * z / VB.w * LABEL_PX >= MIN_PX) return z;
+    return 2;
   }
-  const chipText = (s) => (s.length > 11 ? s.slice(0, 10) + '…' : s);
+  function layout(force) {
+    const cw = wrap.clientWidth;
+    if (cw < 40 || (!force && cw === lastCW)) return;
+    lastCW = cw;
+    applyZoom(false);
+    fitLog();
+  }
+  function applyZoom(keep) {
+    const cw = wrap.clientWidth, base = Math.max(cw, CONFIG.minBoardW), z = zoomUser || autoZoom(base);
+    let fx = 0, fy = 0;
+    if (keep && canvas.offsetWidth) {
+      fx = (wrap.scrollLeft + wrap.clientWidth / 2) / canvas.offsetWidth;
+      fy = (wrap.scrollTop + wrap.clientHeight / 2) / canvas.offsetHeight;
+    }
+    zoomNow = z;
+    let w = Math.round(base * z);
+    /* a board a few px taller than the panel shrinks to fit rather than show a scrollbar, if labels stay ≥ 9 px */
+    const hFit = Math.floor(wrap.clientHeight * VB.w / VB.h);
+    if (z === 1 && w > hFit && w - hFit < 28 && hFit / VB.w * LABEL_PX >= MIN_PX) w = hFit;
+    canvas.style.width = w + 'px';
+    scale = w / VB.w;
+    hits.style.transform = 'scale(' + scale.toFixed(5) + ')';
+    document.querySelectorAll('#zoom button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.z) === z)));
+    if (keep) {
+      wrap.scrollLeft = fx * canvas.offsetWidth - wrap.clientWidth / 2;
+      wrap.scrollTop = fy * canvas.offsetHeight - wrap.clientHeight / 2;
+    }
+  }
 
-  /* Rewire the board for the selected circuit: chips, halos, patch leads, zone and device dimming. */
+  const LAMP_COL = { pass: 'var(--on)', fail: 'var(--fail)', warn: 'var(--warn)', accent: 'var(--jack-out)' };
+  const NOTE = { 7: 'noteC7', 9: 'noteC9' };
+
+  /* Rewire the board for the selected circuit: halos, patch leads, zone and device dimming, the field-button note. */
   function applyBoard() {
-    if (!G || !R.jack) return;
+    if (!R.jack) return;
     const c = cur(), Wi = WIRE[sim.circuit];
     let n = 0;
     DI.concat(DO, ['AI0', 'AI1', 'AQ0']).forEach((addr) => {
       const j = R.jack[addr], e = Wi.byAddr[addr];
-      if (e) { j.g.style.setProperty('--d', (n++ * 18) + 'ms'); setText(j.chip, chipText(lbl(e.label))); }
+      if (e) j.g.style.setProperty('--d', (n++ * 18) + 'ms');
       toggle(j.g, 'used', !!e);
       toggle(j.g, 'dim', !e);
+      j.g.setAttribute('aria-label', e ? addr + ' · ' + lbl(e.label) : addr);
     });
     toggle(R.sbJack, 'used', !!Wi.byAddr.AQ0);
     toggle(R.sbJack, 'dim', !Wi.byAddr.AQ0);
@@ -1347,13 +1413,34 @@ const sim = {
     Object.keys(R.dev).forEach((id) => toggle(R.dev[id], 'unw', !Wi.devOn.has(id)));
     BOARD.devices.filter((d) => d.kind === 'lamp').forEach((d) => {
       const e = Wi.dout.find((x) => x.device === d.id);
-      setStyle(R.dev[d.id], '--lc', 'var(--' + ((e && e.col) || d.col) + ')');
+      setStyle(R.dev[d.id], '--lc', LAMP_COL[(e && e.col) || d.col] || LAMP_COL.pass);
     });
     Object.keys(R.hit).forEach((id) => { if (!/^hmi\d$/.test(id)) toggle(R.hit[id], 'off', id !== 'estop' && !canUse(id)); });
+    const nk = NOTE[c.n];
+    R.note.style.display = nk ? '' : 'none';
+    if (nk) {
+      const parts = tr(nk).split(' — ');
+      setSvgText(R.note1, parts[0]);
+      setSvgText(R.note2, parts[1] || '');
+    }
     placeHmi();
     svg.setAttribute('aria-label', tr('boardAria') + ' · C' + c.n);
   }
 
+  /* patch leads: polylines with rounded corners. Jack → its lane → the gutter under the jack field
+     (one track per lead) → the device's lane → its row → the device. Buzzer, tank and motor take the lead from above. */
+  function poly(pts, rad) {
+    pts = pts.filter((p, i) => i === 0 || Math.abs(p[0] - pts[i - 1][0]) > 0.05 || Math.abs(p[1] - pts[i - 1][1]) > 0.05);
+    let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+      const l1 = Math.hypot(x1 - x0, y1 - y0), l2 = Math.hypot(x2 - x1, y2 - y1), r = Math.min(rad, l1 / 2, l2 / 2);
+      const ax = x1 - (x1 - x0) / l1 * r, ay = y1 - (y1 - y0) / l1 * r, bx = x1 + (x2 - x1) / l2 * r, by = y1 + (y2 - y1) / l2 * r;
+      d += `L${f(ax)} ${f(ay)}Q${f(x1)} ${f(y1)} ${f(bx)} ${f(by)}`;
+    }
+    const e = pts[pts.length - 1];
+    return d + `L${f(e[0])} ${f(e[1])}`;
+  }
   function drawPatches() {
     const Wi = WIRE[sim.circuit], nx = R.patch[R.patchFlip ^ 1], old = R.patch[R.patchFlip];
     R.patchFlip ^= 1;
@@ -1362,38 +1449,35 @@ const sim = {
       const p = JP[e.addr], a = ANCH[e.device];
       if (!p || !a) return '';
       const cls = e.addr[0] === 'I' ? 'i' : e.addr[0] === 'Q' ? 'o' : 'a';
-      const [jx, jy] = p, [ax, ay] = a;
-      let d;
-      if (Math.abs(ay - jy) < 18) {
-        const mx = (jx + 6 + ax) / 2;
-        d = `M${f(jx + 6)} ${f(jy)}C${f(mx)} ${f(jy - 16)} ${f(mx)} ${f(ay - 16)} ${f(ax)} ${f(ay)}`;
-      } else {
-        const sy = jy + 27, my = (sy + ay) / 2;
-        d = `M${f(jx)} ${f(sy)}C${f(jx)} ${f(my)} ${f(ax)} ${f(my)} ${f(ax)} ${f(ay)}`;
-      }
-      return `<path class="patch flow ${cls}" style="--d:${n++ * 18}ms" d="${d}"/>`;
+      const [jx, jy] = p, row = JROWS.findIndex((r) => r.y === jy), lane = jx - 21 + row * 3, gy = 397 + n * 2.4;
+      const pts = [[jx - 6, jy], [lane, jy]];
+      if (a.pot != null) pts.push([lane, 388], [a.pot, 388], [a.pot, a.y]);
+      else if (a.down != null) pts.push([lane, gy], [a.down, gy], [a.down, a.y]);
+      else if (a.via != null) pts.push([lane, gy], [a.lane, gy], [a.lane, a.via], [a.x, a.via], [a.x, a.y]);
+      else pts.push([lane, gy], [a.lane, gy], [a.lane, a.y], [a.x, a.y]);
+      return `<path class="patch flow ${cls}" style="--d:${n++ * 18}ms" d="${poly(pts, 6)}"/>`;
     }).join('');
     nx.classList.remove('out');
     old.classList.add('out');
     setTimeout(() => { if (old.classList.contains('out')) old.innerHTML = ''; }, 200);
   }
 
-  /* HMI soft keys: the circuit's controls, drawn on the KTP700 and backed by real buttons */
+  /* HMI soft keys: the circuit's controls, drawn on the KTP700 and backed by real buttons (hit area 46 units tall) */
   function placeHmi() {
     if (!R.hmiBox) return;
     const { sx, sy, sw, sh } = R.hmiBox, ks = cur().controls.filter((k) => k.dev), n = ks.length;
-    const gap = 4, w = n ? (sw - 8 - (n - 1) * gap) / n : 0, y = sy + sh - 17, h = 13;
+    const gap = 8, w = n ? (sw - 16 - (n - 1) * gap) / n : 0, y = sy + sh - 34, h = 26;
     for (let i = 0; i < 3; i++) {
       const K = R.hmiK[i], b = R.hitHmi[i], k = ks[i];
       K.dev = k ? k.dev : null;
       K.g.style.display = k ? '' : 'none';
       b.style.display = k ? '' : 'none';
       if (!k) continue;
-      const x = sx + 4 + i * (w + gap);
+      const x = sx + 8 + i * (w + gap);
       setAttr(K.rect, 'x', f(x)); setAttr(K.rect, 'y', f(y)); setAttr(K.rect, 'width', f(w)); setAttr(K.rect, 'height', h);
-      setAttr(K.text, 'x', f(x + w / 2)); setAttr(K.text, 'y', f(y + 9.5));
-      setText(K.text, tr(k.t));
-      Object.assign(b.style, { left: f(x) + 'px', top: f(y) + 'px', width: f(w) + 'px', height: h + 'px' });
+      setAttr(K.text, 'x', f(x + w / 2)); setAttr(K.text, 'y', f(y + h / 2));
+      setSvgText(K.text, tr(k.t));
+      Object.assign(b.style, { left: f(x) + 'px', top: f(y - 10) + 'px', width: f(w) + 'px', height: (h + 20) + 'px' });
       b.dataset.dev = k.dev;
       b.dataset.kind = 'pb';
       b.setAttribute('aria-label', 'HMI · ' + tr(k.t));
@@ -1402,29 +1486,43 @@ const sim = {
 
   /* ---------------------------------------------------------------- side column builders */
   const LEVELS = { beginner: 'levelBeginner', mid: 'levelMid', adv: 'levelAdv' };
-  const STATE_CLS = { stateIdle: '', stateRun: 'run', stateTiming: 'timing', stateEstop: 'estop', stateAlarm: 'alarm', stateStop: 'stopped' };
+  const STATE_CLS = { stateIdle: 'off', stateRun: 'on', stateTiming: 'on', stateEstop: 'fault', stateAlarm: 'fault', stateStop: 'warn' };
   let CELLS = [], IO = [], SOFT = [];
 
   function buildSelector() {
     $('csel').innerHTML = CIRCUITS.map((c, i) =>
-      `<button type="button" data-c="${i}" aria-pressed="${i === sim.circuit}" title="C${c.n} · ${esc(lbl(c.name))}"><b class="num">${c.n}</b><span>${esc(lbl(c.name))}</span></button>`).join('');
+      `<button type="button" data-c="${i}" aria-pressed="${i === sim.circuit}" title="C${c.n} · ${esc(lbl(c.name))}"><b class="num">${c.n}</b><span>${esc(tr('chip' + c.n))}</span></button>`).join('');
+    chipFade();
+  }
+  function chipFade() {
+    const s = $('csel'), sl = Math.abs(s.scrollLeft);
+    toggle($('chips'), 'fs', sl > 2);
+    toggle($('chips'), 'fe', sl + s.clientWidth < s.scrollWidth - 2);
+  }
+  function chipIntoView(smooth) {
+    const s = $('csel'), b = s.querySelector('button[aria-pressed="true"]');
+    if (!b) return;
+    const cr = s.getBoundingClientRect(), br = b.getBoundingClientRect();
+    const d = (br.left + br.width / 2) - (cr.left + cr.width / 2);
+    if (Math.abs(d) > 1) s.scrollBy({ left: d, behavior: smooth ? 'smooth' : 'auto' });
   }
 
   function buildCard() {
     const c = cur(), other = sim.lang === 'ar' ? 'en' : 'ar';
     setText($('cnum'), c.n + ' / ' + CIRCUITS.length);
     const lv = $('clvl'); lv.className = 'lvl ' + c.level; lv.textContent = tr(LEVELS[c.level]);
-    $('cname').textContent = lbl(c.name);
-    const co = $('cother'); co.textContent = c.name[other]; co.lang = other; co.dir = other === 'ar' ? 'rtl' : 'ltr';
-    $('cdesc').textContent = lbl(c.core);
-    const nt = $('cnote'); nt.textContent = lbl(c.note); nt.title = lbl(c.note);
+    $('cname').innerHTML = rich(lbl(c.name));
+    const co = $('cother'); co.textContent = c.name[other]; co.lang = other; co.dir = other === 'ar' ? 'rtl' : 'ltr'; co.title = c.name[other];
+    $('cdesc').innerHTML = rich(lbl(c.core));
+    $('cnote').innerHTML = rich(lbl(c.note));
+    /* every circuit gets the same control shape; C7's two keys step the AI0 knob and repeat while held */
     $('soft').innerHTML = c.controls.map((k) => (k.dev
       ? `<button type="button" class="btn${k.t === 'stop' ? ' halt' : k.t === 'start' || k.t === 'forward' || k.t === 'reverse' ? ' go' : ''}" data-dev="${k.dev}">${esc(tr(k.t))}</button>`
-      : `<button type="button" class="btn" data-pot="${k.pot}" data-step="${k.step}"><span class="num">${esc(k.lbl)}</span></button>`)).join('');
+      : `<button type="button" class="btn${k.step < 0 ? ' halt' : ' go'}" data-pot="${k.pot}" data-step="${k.step}" aria-label="${esc(tr(k.step < 0 ? 'lower' : 'raise'))} AI0 · ${esc(k.lbl)}">${esc(tr(k.step < 0 ? 'lower' : 'raise'))}</button>`)).join('');
     SOFT = Array.from($('soft').querySelectorAll('button[data-dev]'));
     $('csel').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === sim.circuit)));
-    setText($('ctag'), 'C' + c.n + ' · ' + lbl(c.name));
-    setText($('fhint'), lbl(c.hint));
+    chipIntoView(booted);
+    $('fhint').innerHTML = rich(lbl(c.hint));
   }
 
   function gaugeSvg() {
@@ -1494,11 +1592,11 @@ const sim = {
     const Wi = WIRE[sim.circuit], list = Wi.list.slice().sort((a, b) => addrIndex(a.addr) - addrIndex(b.addr) || RANK[a.addr[0]] - RANK[b.addr[0]]);
     const box = $('iolist'), two = list.length > 4;
     box.className = 'iolist' + (two ? ' two' : '');
-    box.style.gridTemplateRows = two ? `repeat(${Math.ceil(list.length / 2)}, 20px)` : '';
+    box.style.gridTemplateRows = two ? `repeat(${Math.ceil(list.length / 2)}, auto)` : '';
     box.style.gridAutoFlow = two ? 'column' : '';
     box.innerHTML = list.map((e) => {
       const t = e.addr[0] === 'I' ? 'i' : e.addr[0] === 'Q' ? 'o' : 'a';
-      return `<div class="io-row"><span class="ach ${t} num">${e.addr}</span><span class="lamp-h off"></span><span class="il ell">${esc(lbl(e.label))}</span><span class="iv num"></span></div>`;
+      return `<div class="io-row"><span class="ach ${t} num">${e.addr}</span><span class="lamp-h off"></span><span class="il">${rich(lbl(e.label))}</span><span class="iv num"></span></div>`;
     }).join('');
     const rows = box.querySelectorAll('.io-row');
     IO = list.map((e, i) => ({ e, lamp: rows[i].querySelector('.lamp-h'), iv: rows[i].querySelector('.iv'),
@@ -1537,7 +1635,7 @@ const sim = {
   }
 
   function paint(real, slow) {
-    if (!R.jack || !CELLS) return;
+    if (!R.jack || !R.ledRun || !CELLS) return;
     const c = cur(), cs = ccs(), q = cs.q || {}, Wi = WIRE[sim.circuit], v = derived(), es = !sim.eStopOk;
     const out = sim.io.out, inn = sim.io.in;
 
@@ -1598,7 +1696,7 @@ const sim = {
       toggle(R.flt1, 'wet', own ? sim.dev.ls1 : lv >= CONFIG.tank.low);
       toggle(R.flt2, 'wet', own ? sim.dev.ls2 : sim.cs[TANK_I].hi);
     }
-    setText(R.phaseTx, c.phaseLabel ? tx(c.phaseLabel(cs)) : '');
+    setSvgText(R.phaseTx, c.phaseLabel ? tx(c.phaseLabel(cs)) : '');
 
     /* potentiometers */
     if (potsChanged) {
@@ -1621,38 +1719,36 @@ const sim = {
     if (logDirty) renderLog();
   }
 
+  /* the HMI says ON where the circuit state says RUNNING: one place in the page names the state */
+  const hmiTok = (x) => (Array.isArray(x) ? x.map(hmiTok) : x && typeof x === 'object' && x.t === 'stateRun' ? { t: 'hmiOn' } : x);
   function paintHmi(c, cs, q, v, es) {
-    const h = c.hmi(cs, q, v) || {};
-    let title = 'C' + c.n + ' · ' + lbl(c.name);
-    const max = R.hmiBox ? Math.floor((R.hmiBox.sw - 18) / 4.9) : 40;
-    if (title.length > max) title = title.slice(0, max - 1) + '…';
-    setText(R.hmiTtl, title);
-    setText(R.hmiBig, es ? tr('stateEstop') : tx(h.big));
-    swCls(R.hmiBig, 'big mid', es ? 'bad' : h.cls);
-    setText(R.hmiSub, es ? 'I1.4 · ' + tr('estop') : tx(h.sub));
+    const h = c.hmi(cs, q, v) || {}, short = tr('chip' + c.n);
+    setSvgText(R.hmiTtl, sim.lang === 'ar' ? short + ' · C' + c.n : 'C' + c.n + ' · ' + short);
+    setSvgText(R.hmiBig, es ? tr('stateEstop') : tx(hmiTok(h.big)));
+    swCls(R.hmiBig, 'big', es ? 'bad' : h.cls);
+    setSvgText(R.hmiSub, es ? (sim.lang === 'ar' ? tr('estop') + ' · I1.4' : 'I1.4 · ' + tr('estop')) : tx(h.sub));
     const ban = es || !!h.ban, bar = !ban && h.bar != null;
     toggle(R.hmiBan, 'on', ban);
     setAttr(R.hmiSub, 'opacity', ban ? '0' : '1');
     setAttr(R.hmiBanTx, 'opacity', ban ? '1' : '0');
     setAttr(R.hmiTrk, 'opacity', bar ? '1' : '0');
     setAttr(R.hmiFil, 'opacity', bar ? '1' : '0');
-    if (bar && R.hmiBox) setAttr(R.hmiFil, 'width', f((R.hmiBox.sw - 16) * clamp(h.bar, 0, 1)));
+    if (bar && R.hmiBox) setAttr(R.hmiFil, 'width', f((R.hmiBox.sw - 24) * clamp(h.bar, 0, 1)));
     const chip = es ? null : h.chip;
     toggle(R.hmiChip, 'on', !!chip); toggle(R.hmiChip, 'lo', chip === 'LO');
     toggle(R.hmiChipTx, 'lo', chip === 'LO');
-    setText(R.hmiChipTx, chip || '');
+    setSvgText(R.hmiChipTx, chip || '');
     toggle(R.hmiRun, 'on', !!h.run && !es);
     R.hmiK.forEach((K) => toggle(K.g, 'down', !!K.dev && devRaw(K.dev)));
   }
 
+  /* one neutral status line on the board panel; the circuit state lives only in the card's state chip */
   function paintStatus(c, cs, q, v, es) {
-    const pill = $('pill'), mode = es ? 'fault' : !booted || sim.paused ? 'stop' : '';
-    swCls(pill, 'pill', mode);
-    setText($('pillTx'), es ? 'E-STOP' : mode === 'stop' ? 'STOP' : 'RUN');
+    setText($('statusHz'), sim.paused ? tr('paused') : '20 Hz');
     const st = es ? 'stateEstop' : c.state(cs, q);
     const sw = $('sword');
     setText(sw, tr(st));
-    swCls(sw, 'sword', STATE_CLS[st]);
+    swCls(sw, 'schip', STATE_CLS[st]);
     /* the TON that is running now, counting down */
     let ct = '';
     if (!es) {
@@ -1772,14 +1868,37 @@ const sim = {
     });
   }
 
-  const LOG_COL = { accent: 'var(--accent)', pass: 'var(--pass)', fail: 'var(--fail)', warn: 'var(--warn)', muted: 'var(--muted)' };
+  const LOG_COL = { accent: 'var(--text-2)', pass: 'var(--on)', fail: 'var(--fail)', warn: 'var(--warn)', muted: 'var(--off)' };
   function renderLog() {
     logDirty = false;
     const ol = $('log'), items = sim.log.slice(0, CONFIG.logShow);
-    if (!items.length) { ol.innerHTML = `<li class="empty">${esc(tr('logEmpty'))}</li>`; return; }
-    ol.innerHTML = items.map((e) => `<li${e.id > logTop ? ' class="new"' : ''}><span class="sw" style="background:${LOG_COL[e.col] || LOG_COL.accent}"></span>` +
-      `<time class="num">${hms(e.t)}</time><span class="lt">${esc(tr(e.key))}<span class="num"> · ${esc(tx(e.detail))}</span></span></li>`).join('');
-    logTop = items[0].id;
+    if (!items.length) ol.innerHTML = `<li class="empty">${esc(tr('logEmpty'))}</li>`;
+    else {
+      ol.innerHTML = items.map((e) => `<li${e.id > logTop ? ' class="new"' : ''}><span class="sw" style="background:${LOG_COL[e.col] || LOG_COL.accent}"></span>` +
+        `<time class="num">${hms(e.t)}</time><span class="lt">${rich(tr(e.key))} · ${rich(tx(e.detail))}</span></li>`).join('');
+      logTop = items[0].id;
+    }
+    fitLog();
+  }
+  /* the log list shows whole rows only: its height is cut at the last row that fits, the rest scrolls */
+  const DESK = window.matchMedia('(min-width: 1080px)');
+  function fitLog() {
+    const ol = $('log'), panel = $('logPanel');
+    if (!ol || !ol.firstElementChild || sim.view !== 'board') return;
+    let avail = 240;
+    if (DESK.matches) {
+      const cs = getComputedStyle(panel), head = panel.querySelector('.panel-head');
+      avail = panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - head.offsetHeight - parseFloat(getComputedStyle(head).marginBottom);
+    }
+    const top = ol.firstElementChild.offsetTop;
+    let h = 0;
+    for (const li of ol.children) {
+      const b = li.offsetTop - top + li.offsetHeight;
+      if (b > avail + 0.5) break;
+      h = b;
+    }
+    if (!h) h = Math.min(avail, ol.firstElementChild.offsetHeight);
+    ol.style.height = Math.max(0, Math.floor(h)) + 'px';
   }
 
   /* ================================================================== 11. CONTROLS — board, card, footer, keyboard, language, view */
@@ -1913,7 +2032,7 @@ const sim = {
     store('wensh.lang', l);
     buildSelector();
     buildProject();
-    if (G) { buildBoard(); applyBoard(); }
+    buildBoard(); applyBoard();
     applySide();
     logDirty = true;
     logTop = sim.log.length ? sim.log[0].id : 0;       // a re-render is not a new event
@@ -1925,27 +2044,26 @@ const sim = {
     $('app').classList.toggle('project', sim.view === 'project');
     document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.view === sim.view)));
     try { if (location.hash !== '#' + sim.view) history.replaceState(null, '', '#' + sim.view); } catch (e) { /* file:// in some browsers */ }
-    if (sim.view === 'board') requestAnimationFrame(() => layout());
+    if (sim.view === 'board') requestAnimationFrame(() => { layout(true); chipIntoView(false); chipFade(); });
   }
 
   /* ---------------------------------------------------------------- project view, from BOARD.components */
   function buildProject() {
     const comps = BOARD.components, egp = tr('priceEgp');
-    const full = comps.reduce((s, x) => s + x.egp, 0), basic = comps.filter((x) => !x.full).reduce((s, x) => s + x.egp, 0);
-    $('totBasic').innerHTML = `${fmt(basic)}<span class="unit">${esc(egp)}</span>`;
-    $('totFull').innerHTML = `${fmt(full)}<span class="unit">${esc(egp)}</span>`;
-    const head = `<div class="crow chead"><span class="q">${esc(tr('qty'))}</span><span class="it">${esc(tr('item'))}</span><span class="p">${esc(egp)}</span></div>`;
-    const row = (x) => `<div class="crow"><span class="q num">${x.q}×</span><span class="it" title="${esc(lbl(x.it))}">${esc(lbl(x.it))}</span>` +
-      `${x.full ? '<span class="fo">*</span>' : ''}<span class="p num">${fmt(x.egp)}</span></div>`;
-    $('ctab').innerHTML = head + comps.map(row).join('');
+    const full = comps.reduce((t, x) => t + x.egp, 0), basic = comps.filter((x) => !x.full).reduce((t, x) => t + x.egp, 0);
+    const cur = `<bdi class="cur">${esc(egp)}</bdi>`;
+    $('totBasic').innerHTML = `<bdi class="num" dir="ltr">${fmt(basic)}</bdi>${cur}`;
+    $('totFull').innerHTML = `<bdi class="num" dir="ltr">${fmt(full)}</bdi>${cur}`;
+    $('ctab').innerHTML = `<thead><tr><th class="q">${esc(tr('qty'))}</th><th class="it">${esc(tr('item'))}</th><th class="p"><bdi>${esc(egp)}</bdi></th></tr></thead><tbody>` +
+      comps.map((x) => `<tr><td class="q"><bdi class="num" dir="ltr">${x.q}×</bdi></td><td class="it">${rich(lbl(x.it))}${x.full ? ' <span class="fo">*</span>' : ''}</td>` +
+        `<td class="p"><bdi dir="ltr">${fmt(x.egp)}</bdi></td></tr>`).join('') + '</tbody>';
     const [u0, u1] = BOARD.importedUsd;
-    $('cmp').innerHTML =
-      `<tr><td>${esc(tr('localBasic'))}</td><td class="n num">${fmt(basic)} ${esc(egp)}</td></tr>` +
-      `<tr><td>${esc(tr('localFull'))}</td><td class="n num">${fmt(full)} ${esc(egp)}</td></tr>` +
-      `<tr><td>${esc(tr('imported'))}</td><td class="n num">${fmt(u0)}–${fmt(u1)} USD</td></tr>`;
+    const row = (k, n, u) => `<tr><td class="lab">${rich(k)}</td><td class="n"><bdi dir="ltr">${n}</bdi></td><td class="u"><bdi>${esc(u)}</bdi></td></tr>`;
+    $('cmp').innerHTML = row(tr('localBasic'), fmt(basic), egp) + row(tr('localFull'), fmt(full), egp) + row(tr('imported'), `${fmt(u0)}–${fmt(u1)}`, 'USD');
+    $('importedRange').innerHTML = rich(tr('importedRange'));
     const k = BOARD.cpu;
-    $('spec').innerHTML = BOARD.spec.map((s) => `<div><span class="k">${esc(lbl(s.k))}</span>` +
-      `<span class="num">${esc(s.v ? lbl(s.v) : `${k.di} DI · ${k.do} DO · ${k.ai} AI · ${k.ao} AO`)}</span></div>`).join('');
+    $('spec').innerHTML = BOARD.spec.map((x) => `<div><dt>${rich(lbl(x.k))}</dt>` +
+      `<dd>${rich(x.v ? lbl(x.v) : `${k.di} DI · ${k.do} DO · ${k.ai} AI · ${k.ao} AO`)}</dd></div>`).join('');
   }
 
   /* ---------------------------------------------------------------- tooltips and parallax */
@@ -1955,14 +2073,17 @@ const sim = {
     const d = BOARD.di.concat(BOARD.do, BOARD.ai, BOARD.ao).find((x) => x.addr === a);
     return a + (d ? ' · ' + lbl(d.label) : '');
   }
-  svg.addEventListener('pointerover', (e) => {
-    const el = e.target.closest('[data-tip]');
-    if (!el) { tip.classList.remove('show'); return; }
-    tip.textContent = tipFor(el);
-    const r = wrap.getBoundingClientRect(), b = el.getBoundingClientRect();
+  function showTip(el) {
+    tip.innerHTML = rich(tipFor(el));
+    const r = canvas.getBoundingClientRect(), b = el.getBoundingClientRect();
     tip.style.left = Math.round(b.left + b.width / 2 - r.left) + 'px';
     tip.style.top = Math.round(b.top - r.top - 6) + 'px';
     tip.classList.add('show');
+  }
+  svg.addEventListener('pointerover', (e) => {
+    const el = e.target.closest('[data-tip]');
+    if (!el) { tip.classList.remove('show'); return; }
+    showTip(el);
   });
   svg.addEventListener('pointerleave', () => tip.classList.remove('show'));
   document.addEventListener('pointermove', (e) => {
@@ -1974,13 +2095,55 @@ const sim = {
   function bindAll() {
     bindControls(hits, 'button');
     bindControls($('soft'), 'button[data-dev]');
-    $('soft').addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-pot]');
-      if (!b) return;
+    /* C7: LOWER / RAISE step the AI0 knob by 1 % and repeat while held */
+    let potRep = 0;
+    const potStep = (b) => {
       const id = b.dataset.pot;
-      if (!canUse(id)) { refuse(id, 'refNotWired'); return; }
+      if (!canUse(id)) { refuse(id, 'refNotWired'); return false; }
       setPot(id, Math.round((sim.pot[id] + Number(b.dataset.step) / 100) * 1000) / 1000);
+      return true;
+    };
+    $('soft').addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('button[data-pot]');
+      if (!b || e.button > 0) return;
+      e.preventDefault();
+      if (!potStep(b)) return;
+      b.classList.add('down');
+      const rep = () => { potStep(b); potRep = setTimeout(rep, 70); };
+      potRep = setTimeout(rep, 420);
+      const end = () => { clearTimeout(potRep); b.classList.remove('down'); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end); };
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
     });
+    $('soft').addEventListener('keydown', (e) => {
+      const b = e.target.closest('button[data-pot]');
+      if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); potStep(b); }
+    });
+    $('csel').addEventListener('scroll', chipFade, { passive: true });
+    $('zoom').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-z]');
+      if (!b) return;
+      zoomUser = Number(b.dataset.z);
+      applyZoom(true);
+    });
+    /* keyboard route through the jack field: Tab reaches one jack, arrows move between them */
+    svg.addEventListener('keydown', (e) => {
+      const g = e.target.closest && e.target.closest('.jack[data-addr]');
+      if (!g) return;
+      const rows = JROWS.map((r) => r.ids);
+      let r = rows.findIndex((x) => x.includes(g.dataset.addr)), i = rows[r].indexOf(g.dataset.addr);
+      const k = e.key;
+      if (k === 'ArrowRight') i++; else if (k === 'ArrowLeft') i--; else if (k === 'ArrowDown') r++; else if (k === 'ArrowUp') r--;
+      else if (k === 'Home') i = 0; else if (k === 'End') i = 99; else return;
+      e.preventDefault(); e.stopPropagation();
+      r = clamp(r, 0, 2); i = clamp(i, 0, rows[r].length - 1);
+      Object.keys(R.jack).forEach((a) => R.jack[a].g.setAttribute('tabindex', '-1'));
+      const t = R.jack[rows[r][i]].g;
+      t.setAttribute('tabindex', '0');
+      t.focus();
+    });
+    svg.addEventListener('focusin', (e) => { const g = e.target.closest('[data-tip]'); if (g) showTip(g); });
+    svg.addEventListener('focusout', () => tip.classList.remove('show'));
     $('csel').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-c]');
       if (b) selectCircuit(Number(b.dataset.c));
@@ -1996,11 +2159,11 @@ const sim = {
     /* mouse clicks must not leave focus rings on the footer and card buttons */
     document.addEventListener('pointerup', (e) => {
       if (e.pointerType !== 'mouse') return;
-      const b = e.target.closest('.ftr button, .csel button, .tab, .lang');
+      const b = e.target.closest('.ftr button, .csel button, .tab, .lang, .zoom button, #soft button');
       if (b) setTimeout(() => b.blur(), 0);
     });
 
-    /* keyboard: Space run/pause, → step, S speed, 1–9 circuits, L language */
+    /* keyboard: Space run/pause, → step (← in Arabic), S speed, 1–9 circuits, L language */
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
       const t = e.target, tag = t && t.tagName;
@@ -2010,7 +2173,7 @@ const sim = {
         if (tag === 'BUTTON') return;                    // Space on a focused button presses that button
         e.preventDefault();
         if (!e.repeat) setPaused(!sim.paused);
-      } else if (k === 'ArrowRight') {
+      } else if (k === (sim.lang === 'ar' ? 'ArrowLeft' : 'ArrowRight')) {
         if (t && t.dataset && t.dataset.kind === 'pot') return;
         e.preventDefault();
         if (!sim.paused) setPaused(true);
@@ -2028,14 +2191,14 @@ const sim = {
     const ci = parseInt(recall('wensh.circuit'), 10);
     if (ci >= 0 && ci < CIRCUITS.length) sim.circuit = ci;
     const k = BOARD.cpu;
-    $('cpuLine').textContent = `CPU 1214C DC/DC/DC · ${k.di} DI · ${k.do} DO · ${k.ai} AI · ${k.ao} AO`;
+    $('cpuLine').textContent = $('cpuLine').title = `CPU 1214C DC/DC/DC · ${k.di} DI · ${k.do} DO · ${k.ai} AI · ${k.ao} AO`;
     bindAll();
     setLang(sim.lang);
     setView(location.hash === '#project' ? 'project' : 'board');
-    if (window.ResizeObserver) {
-      let pend = false;
-      new ResizeObserver(() => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; layout(); }); }).observe(wrap);
-    } else window.addEventListener('resize', () => layout());
+    let pend = false;
+    const relayout = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; layout(); fitLog(); chipFade(); }); };
+    if (window.ResizeObserver) { const ro = new ResizeObserver(relayout); ro.observe(wrap); ro.observe($('logPanel')); }
+    window.addEventListener('resize', () => { relayout(); if (!zoomUser) applyZoom(false); });
     layout(true);
     selectCircuit(sim.circuit, true);
     requestAnimationFrame(frame);
