@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="boot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WENSH · PLC Trainer — S7-1200 training board</title>
+<meta name="description" content="Digital twin of a homemade S7-1200 PLC training board: CPU 1214C, 14 DI, 10 DO, 2 AI, 1 AO, nine teaching circuits, simulated at 20 Hz.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090f'/%3E%3Crect x='10.5' y='10.5' width='11' height='11' fill='%2322d3ee' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+
+<div class="app" id="app">
+
+  <header class="hdr" style="--i:0">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span>WENSH</span><span class="slash">/</span><span data-t="appTitle">PLC TRAINER</span>
+      <span class="ver num">v1.0</span>
+    </div>
+    <nav class="tabs" aria-label="View">
+      <button type="button" class="tab" data-view="board" aria-pressed="true" data-t="board">BOARD</button>
+      <button type="button" class="tab" data-view="project" aria-pressed="false" data-t="project">PROJECT</button>
+    </nav>
+    <div class="cpu-line num ell" id="cpuLine"></div>
+    <button type="button" class="lang" id="langBtn" aria-label="Language: English / العربية">
+      <span class="en on">EN</span><span class="sep">|</span><span class="ar">ع</span>
+    </button>
+  </header>
+
+  <section class="panel board-panel line-panel" style="--i:1" aria-labelledby="boardTitle">
+    <div class="ph">
+      <span class="live"><i></i><span data-t="live" id="boardTitle">live</span></span>
+      <span class="pill stop" id="pill"><i></i><span id="pillTx">STOP</span></span>
+      <span class="grow"></span>
+      <span class="num">60 × 45 cm</span>
+      <span class="ctag ell" id="ctag"></span>
+    </div>
+    <div class="board-wrap" id="boardWrap">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S7-1200 training board"></svg>
+      <div class="hits" id="hits"></div>
+      <div class="tip" id="tip"></div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel card" id="card" style="--i:2" aria-label="Circuit">
+      <div class="csel" id="csel" role="group" aria-label="Circuits"></div>
+      <div class="panel-head">
+        <span class="eyebrow"><span data-t="circuit">CIRCUIT</span> <span class="num" id="cnum">1 / 9</span></span>
+        <span class="lvl beginner" id="clvl"></span>
+      </div>
+      <div class="cname ell" id="cname"></div>
+      <div class="cother ell" id="cother"></div>
+      <div class="cdesc ell" id="cdesc"></div>
+      <div class="cnote" id="cnote"></div>
+      <div class="cbar">
+        <div class="soft" id="soft"></div>
+        <div class="cstate"><span data-t="state">state</span>:<span class="sword" id="sword">IDLE</span></div>
+        <span class="ctimer num" id="ctimer"></span>
+      </div>
+    </section>
+
+    <section class="panel ro" style="--i:3" aria-label="Live readouts">
+      <div class="cells" id="cells"></div>
+    </section>
+
+    <section class="panel iostrip" style="--i:4" aria-label="I/O">
+      <div class="panel-head"><span class="eyebrow" data-t="jacks">I/O JACKS</span></div>
+      <div class="iolist" id="iolist"></div>
+      <div class="iocount num" id="iocount"></div>
+    </section>
+
+    <section class="panel log" style="--i:5" aria-label="Event log">
+      <div class="panel-head"><span class="eyebrow" data-t="logTitle">EVENT LOG</span></div>
+      <ol id="log" aria-live="polite"></ol>
+    </section>
+  </aside>
+
+  <section class="panel project-panel" id="projectPanel" style="--i:1" aria-label="Project">
+    <div class="pblock">
+      <h2 data-t="cost">COST</h2>
+      <div class="tot">
+        <div class="n num" id="totBasic"></div>
+        <div class="l" data-t="basicBuild">basic build, no HMI</div>
+      </div>
+      <div class="tot">
+        <div class="n num" id="totFull"></div>
+        <div class="l" data-t="fullBuild">full build with HMI</div>
+      </div>
+      <div class="pnote">
+        <div data-t="hmiShare">the HMI alone is ≈ 58% of the cost</div>
+        <div data-t="pricesAt">prices: December 2026</div>
+      </div>
+    </div>
+    <div class="pblock">
+      <h2 data-t="components">COMPONENTS</h2>
+      <div class="ctab" id="ctab"></div>
+      <div class="pnote"><span class="crow-fo">*</span> <span data-t="fullOnly">full build only</span></div>
+    </div>
+    <div class="pblock">
+      <h2 data-t="comparison">COMPARISON</h2>
+      <table class="ptab" id="cmp"></table>
+      <div class="pnote" data-t="importedRange">the project introduction quotes 1,300–4,300 USD for imported boards</div>
+      <h2 style="margin-top:14px" data-t="spec">SPECIFICATION</h2>
+      <div class="spec" id="spec"></div>
+    </div>
+  </section>
+
+  <footer class="ftr" style="--i:6">
+    <div class="simtag">
+      <span><span data-t="sim">SIM</span> · <span data-t="noPlc">no PLC connected</span></span>
+      <span class="scan"><span data-t="scan">SCAN</span> <span class="num">20 Hz</span></span>
+    </div>
+    <div class="fhint ell" id="fhint"></div>
+    <div class="ctl">
+      <button type="button" class="btn sm" id="bRun" aria-pressed="false"><span id="bRunTx" data-t="pause">pause</span><span class="k">Space</span></button>
+      <button type="button" class="btn sm" id="bStep"><span data-t="step">step</span><span class="k">→</span></button>
+      <button type="button" class="btn sm" id="bSpeed"><span data-t="speed">speed</span> <span class="spd num" id="spd">1×</span><span class="k">S</span></button>
+      <button type="button" class="btn sm" id="bReset" data-t="reset">reset</button>
+      <button type="button" class="btn sm halt" id="bStopAll" data-t="stopAll">stop all</button>
+    </div>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
