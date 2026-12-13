@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/node_modules/@fontsource/cairo/600.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/cairo/700.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/cairo/800.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/500.css">
+<style>
+  html, body { margin: 0; background: #e9edf2; font-family: 'Cairo', sans-serif; color: #17202b; }
+  .wrap { padding: 26px 34px 30px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 36px; font-weight: 800; line-height: 1.2; }
+  .sub { font-size: 16px; font-weight: 600; color: #4a5868; margin-top: 2px; }
+  .tags { display: flex; gap: 8px; direction: ltr; }
+  .tags span { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; background: #17202b; color: #fff; border-radius: 7px; padding: 5px 11px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .cell { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 28px rgba(15,25,40,0.16); background: #d9dee4; aspect-ratio: 16 / 9; }
+  .cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cap { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.95); border-radius: 12px; padding: 9px 16px 10px; box-shadow: 0 6px 18px rgba(15,25,40,0.16); max-width: 70%; }
+  .cap.bottom { top: auto; bottom: 14px; }
+  .cap .n { display: inline-block; background: #17202b; color: #fff; font-weight: 800; font-size: 13px; border-radius: 6px; padding: 0 10px 2px; margin-left: 8px; vertical-align: 3px; }
+  .cap b { font-size: 21px; font-weight: 800; }
+  .cap .en { direction: ltr; text-align: right; font-size: 13px; font-weight: 600; color: #51606f; }
+  .cap .io { direction: ltr; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3d4a5a; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>مشاريع Factory IO + TIA Portal</h1>
+      <div class="sub">أربع مشاريع أتمتة — شكل كل مشهد بالمعدات والحساسات والسيور (رندر توضيحي)</div>
+    </div>
+    <div class="tags"><span>TIA Portal V16</span><span>S7-PLCSIM</span><span>Factory IO</span><span>SCL</span></div>
+  </header>
+  <div class="grid">
+    <div class="cell"><img src="/cells/c1.png"><div class="cap"><span class="n">1</span><b>خط إنتاج بماكينة تشغيل</b><div class="en">Production Line · Machining Center</div><div class="io">%I0.0–%I1.0 · %Q0.0–%Q1.5 · Count %QW30</div></div></div>
+    <div class="cell"><img src="/cells/c2.png"><div class="cap"><span class="n">2</span><b>خط تجميع غطا على قاعدة</b><div class="en">Assembly Line · 2-Axis Pick &amp; Place</div><div class="io">%I0.0–%I1.3 · %Q0.0–%Q1.5 · Count %QW30</div></div></div>
+    <div class="cell"><img src="/cells/c3.png"><div class="cap"><span class="n">3</span><b>فرز ونقل البالتات بالـ Turntable</b><div class="en">Material Handling · Turntable Sorting</div><div class="io">%I0.0–%I1.3 · %Q0.0–%Q1.4 · Count_A/B %QW30/%QW32</div></div></div>
+    <div class="cell"><img src="/cells/c4.png"><div class="cap bottom"><span class="n">4</span><b>مخزن آلي بـ Stacker Crane</b><div class="en">Automated Storage · Stacker Crane</div><div class="io">%I0.0–%I1.1 · %Q0.0–%Q1.2 · %QW30/%QW32/%QW34</div></div></div>
+  </div>
+</div>
+<script>
+  Promise.all([...document.images].map((i) => i.decode())).then(() => document.fonts.ready).then(() => { window.__ready = true; });
+</script>
+</body>
+</html>
