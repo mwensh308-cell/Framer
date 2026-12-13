@@ -1,72 +1,84 @@
 # wensh: design system
 
-Direction: **quiet-luxury editorial**. A fashion-magazine page, not a marketplace.
-Warm paper background, near-black ink, the product's own heather grey, and one
-oxblood accent taken from the rug in the product photos. Big photography, square
-edges, hairline rules, a lot of space. Arabic first (RTL); Latin only for the
-wordmark, the product name and big numerals.
+Direction: **clean streetwear storefront**, modelled on the layout of
+atypicalstudios.co (a Shopify fashion store) as the user asked. It follows that
+store's layout and feel (centred wordmark, light grey page, Inter for interface,
+Playfair Display for product names, square size boxes, black buttons, hairline
+rules). It does not copy its logo, name, text or photos: everything on the page
+is wensh's own product, photos and copy.
 
-> Not based on reference sites: UXKIN needs a paid plan, so the colors below were
-> sampled from the product photos (fleece #9e9f9f to #b1afb0, rug burgundy #4c1e1b,
-> concrete #948e89).
+English, left to right. One product, one page.
 
 ## Color (CSS variables in `styles.css`)
 
-| Token | Value | Role |
-|---|---|---|
-| `--paper` | `#F5F2ED` | Page background |
-| `--paper-2` | `#ECE7E0` | Alternate section background, image placeholders |
-| `--ink` | `#151413` | Text, primary buttons, dark section background |
-| `--ink-2` | `#55514C` | Secondary text (7.1:1 on paper) |
-| `--ink-3` | `#65605A` | Captions, meta (5.6:1 on paper, 5.1:1 on paper-2) |
-| `--line` | `#D8D2C9` | Hairline borders and rules |
-| `--heather` | `#B1AFB0` | Product color swatch, decorative only |
-| `--oxblood` | `#6B231F` | Single accent: price, numbers, focus ring, button hover (10:1 on paper) |
-| `--on-ink` | `#F5F2ED` | Text on ink |
-| `--success` | `#2F6B3F` | Form success |
-| `--error` | `#A12A22` | Form errors |
+| Token | Value | Role | Contrast |
+|---|---|---|---|
+| `--bg` | `#F8F8F8` | Page background, header | |
+| `--surface` | `#FFFFFF` | Drawers, inputs, size boxes, contact cards | |
+| `--tile` | `#EEEEEE` | Image placeholders and icon tiles | |
+| `--ink` | `#0B090A` | Text, solid buttons, selected size | 18.7:1 on bg |
+| `--ink-2` | `#4A4848` | Body copy in accordions, table labels | 8.6:1 on bg |
+| `--muted` | `#6B6A6A` | Sub-labels, nav links, footer | 5.1:1 on bg, 4.65:1 on tile |
+| `--line` | `#D5D4D4` | Hairlines, outline buttons, input borders | |
+| `--hot` | `#C8102E` | "New" in the nav, errors | 5.5:1 on bg |
+| `--ok` / `--warn` | `#1F6B3A` / `#8A4B00` | Checkout status messages | 6.1 / 6.4:1 |
 
-Primary action = ink. No gradients, no glass, no shadows.
+The reference uses a lighter nav grey (about `#959494`, 2.8:1). It is darkened
+here to `--muted` so the links pass WCAG AA.
 
 ## Typography
 
-- **IBM Plex Sans Arabic** 300 / 400 / 500 / 600: all Arabic text, UI, body.
-- **Instrument Serif** 400 + italic: wordmark `wensh`, English product name, big numerals (690).
+Self-hosted in `fonts/` (SIL Open Font License).
 
-| Token | Size / line height | Use |
-|---|---|---|
-| `--fs-display` | clamp(56px, 11vw, 168px) / 0.9 | Latin editorial statement |
-| `--fs-h1` | clamp(34px, 4.4vw, 56px) / 1.1 | Product title |
-| `--fs-h2` | clamp(28px, 3.2vw, 40px) / 1.2 | Section titles |
-| `--fs-h3` | 20px / 1.4 | Sub-heads |
-| `--fs-body` | 17px / 1.8 | Body (Arabic needs the extra leading) |
-| `--fs-small` | 14px / 1.6 | Captions, meta |
-| `--fs-eyebrow` | 12px / 1.4, tracking .18em (Latin only) | Section labels |
+| Use | Font | Size / weight | Tracking |
+|---|---|---|---|
+| Wordmark | Inter | 26px / 700 (24px on phones) | -0.045em, lowercase |
+| Body | Inter | 14px / 400, line-height 1.6 | 0.02em |
+| Small text, nav, labels | Inter | 12–13px | 0.02em |
+| Buttons, accordion titles | Inter | 12–13px / 600, uppercase | 0.1–0.12em |
+| Section titles | Inter | 28px / 700 (24px on phones), centred | -0.01em |
+| Vendor line | Playfair Display | 12px, uppercase | 0.2em |
+| Product title | Playfair Display | 24–30px / 400 | 0 |
+| Price, feature captions, hero title | Playfair Display | 16–48px / 400 | 0 |
+| Form inputs | Inter | 16px (stops iOS zooming) | 0 |
 
-Body lines max 62ch.
+## Layout and spacing
 
-## Spacing
-
-4-based: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`--s-1` to `--s-10`).
-Sections: 96px desktop, 64px mobile. Content width 1240px, gutter 24px (16px mobile).
+- Gutter: `clamp(16px, 3vw, 40px)`. Content max width 1280px (product) and 1400px (sections).
+- Header 60px (56px on phones), sticky, centred wordmark, menu left, icons right.
+  A second 44px row holds the section links; "New" is red and bold.
+- Hero: full width, the photo centred over a blurred copy of itself, caption and
+  "Shop now" bottom left, slide dots and a pause button bottom right, a round
+  chevron button on the bottom edge. Slides change every 6 seconds; hover, focus,
+  the pause button and reduced-motion all stop it.
+- Product: gallery 1.3fr, details 1fr, details column sticky on desktop. One
+  column on phones.
+- Sections: 64px vertical padding (48px on phones), hairline between them.
+- Breakpoints: 1023px (tablet) and 720px (phone).
 
 ## Shape and depth
 
-- Radius 0 everywhere: images, buttons, size chips, inputs, panels. `999px` only for the color swatch.
-- No shadows. Depth comes from hairlines (`1px var(--line)`) and from section color changes.
+Square corners everywhere except round gallery arrows, the hero chevron and the
+bag count badge. No shadows except the hero photo and the hero chevron.
 
 ## Components
 
-- **Button primary**: ink bg, paper text, 56px tall, 0 radius. Hover: oxblood bg. Focus: 2px oxblood outline, 3px offset. Disabled: 40% opacity.
-- **Button secondary**: transparent, 1px ink border. Hover: ink bg, paper text.
-- **Quiet link**: ink text, 1px underline offset 6px; hover oxblood.
-- **Size chip**: 52px tall square-cornered box, 1px line border; selected = ink fill; focus ring as above.
-- **Inputs**: 52px, bottom border only (1px ink-3), label above; focus = 2px oxblood bottom border; error text in `--error`.
-- **Header**: wordmark start, anchors, order button end; hairline on scroll.
-- **Mobile buy bar**: fixed bottom, price + order button, appears after the hero CTA scrolls away.
-- **Footer**: ink background, wordmark, contact links.
+- **Buttons**: 44px tall. Outline (`--line` border, turns ink on hover) for
+  "Add to bag"; solid ink for "Buy it now", "Checkout" and "Place order".
+- **Size boxes**: 48 × 44px, white, `--line` border; selected gets a 2px ink border.
+  Red border on all boxes when the shopper skips the size.
+- **Quantity box**: 44px buttons either side of the number; 34px inside the bag.
+- **Accordion**: `<details>` with an uppercase title and a plus that turns into a cross.
+- **Facts table**: icon, label left, value right, hairline under each row.
+- **Cards**: 3:4 image tile, bold 13px name and muted 13px line, centred.
+- **Feature row**: four cells split by hairlines, 30px line icon, Playfair caption.
+- **Drawers**: menu from the left (360px), bag from the right (420px), dark scrim,
+  page behind is inert, Escape closes and focus returns to the button that opened it.
+- **Phone buy bar**: fixed solid "Add to bag" button. Hidden over the hero, over
+  the product's own buttons and over the footer.
 
-## Imagery and icons
+## Motion
 
-- Only the seller's own product photos, full-bleed or in tall 3:4 frames, object-fit cover, never rounded, never filtered.
-- Icons: one hand-drawn inline SVG set, 1.5px stroke, 20px, `currentColor`. No emoji.
+Hero cross-fade 0.9s, drawers 0.35s, hover states 0.2s, card image zoom 3% over
+0.8s. All of it drops to zero under `prefers-reduced-motion`, and the hero starts
+paused.
