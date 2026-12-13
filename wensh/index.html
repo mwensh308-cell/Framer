@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>wensh · Wide Leg Sweatpants, Light Grey</title>
-  <meta name="claude:search" content="Single-product online store for light grey wide-leg sweatpants, in English. Visitors browse a hero slider and a photo gallery, pick a size and quantity, add to a bag and check out by sending the order as a WhatsApp message. Clean light-grey storefront look with a centred wordmark, Inter type, serif product title, square size boxes and black buttons. Also: Shopify-style product page, clothing shop, e-commerce landing page.">
+  <meta name="claude:search" content="Single-product online store for light grey wide-leg sweatpants, in English. Opens on a looping modelling video, then a photo gallery, pick a size and quantity, add to a bag and check out by sending the order as a WhatsApp message. Clean light-grey storefront look with a centred wordmark, Inter type, serif product title, square size boxes and black buttons. Also: Shopify-style product page, clothing shop, e-commerce landing page.">
   <meta name="description" content="Nike Wide Leg Sweatpants in Light Grey. New and original. Elastic waist, side pockets, sizes M to 2X. LE 690, cash on delivery.">
   <meta name="theme-color" content="#F8F8F8">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,10 +13,13 @@
   <meta property="og:site_name" content="wensh">
   <meta property="og:title" content="Nike Wide Leg Sweatpants · Light Grey · LE 690">
   <meta property="og:description" content="New and original. Sizes M to 2X. Cash on delivery.">
-  <meta property="og:image" content="images/og.jpg">
+  <meta property="og:image" content="https://wensh-mocha.vercel.app/images/og.jpg">
+  <meta property="og:url" content="https://wensh-mocha.vercel.app/">
+  <link rel="canonical" href="https://wensh-mocha.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/hero-poster.jpg" as="image">
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js"></script>
@@ -31,7 +34,7 @@
     "brand": { "@type": "Brand", "name": "Nike" },
     "color": "Light Grey",
     "size": ["M", "L", "XL", "2X"],
-    "image": ["images/01-flatlay.jpg", "images/02-front.jpg", "images/03-swoosh.jpg"],
+    "image": ["https://wensh-mocha.vercel.app/images/01-flatlay.jpg", "https://wensh-mocha.vercel.app/images/02-front.jpg", "https://wensh-mocha.vercel.app/images/03-swoosh.jpg"],
     "offers": {
       "@type": "Offer",
       "price": "690.00",
@@ -99,21 +102,13 @@
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero" aria-roledescription="carousel" aria-label="Featured" data-hero>
-      <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
-        <img class="hero-bg" src="images/hero-1-bg.jpg" alt="">
-        <img class="hero-img" src="images/01-flatlay.jpg" width="750" height="1000" fetchpriority="high" alt="Light grey wide leg sweatpants laid flat on concrete">
-      </div>
-      <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
-        <img class="hero-bg" src="images/hero-2-bg.jpg" alt="" loading="lazy">
-        <img class="hero-img" src="images/02-front.jpg" width="900" height="1200" loading="lazy" alt="Front of the sweatpants with the elastic waist and embroidered logo">
-      </div>
-      <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
-        <img class="hero-bg" src="images/hero-3-bg.jpg" alt="" loading="lazy">
-        <img class="hero-img" src="images/05-hem.jpg" width="900" height="1200" loading="lazy" alt="The wide legs and hems of the sweatpants">
-      </div>
-
+    <section class="hero" aria-label="New in: Wide Leg Sweatpants" data-hero>
+      <video class="hero-video" data-hero-video autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
+        <source src="media/hero-mobile.mp4" type="video/mp4" media="(max-width: 720px)">
+        <source src="media/hero.mp4" type="video/mp4">
+      </video>
       <div class="hero-shade" aria-hidden="true"></div>
+
       <div class="hero-caption">
         <p class="hero-kicker">New in</p>
         <p class="hero-title">Wide Leg Sweatpants</p>
@@ -121,12 +116,7 @@
       </div>
 
       <div class="hero-controls">
-        <button class="hero-pause" type="button" data-hero-pause aria-label="Pause slideshow"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
-        <div class="hero-dots" role="group" aria-label="Choose slide">
-          <button type="button" data-hero-dot aria-label="Slide 1" aria-current="true"></button>
-          <button type="button" data-hero-dot aria-label="Slide 2"></button>
-          <button type="button" data-hero-dot aria-label="Slide 3"></button>
-        </div>
+        <button class="hero-pause" type="button" data-hero-pause aria-label="Pause video"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
       </div>
       <a class="hero-down" href="#product" aria-label="Scroll to product"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
     </section>

@@ -69,62 +69,39 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Hero slider ---------- */
+  /* ---------- Hero video ---------- */
   const hero = $("[data-hero]");
-  if (hero) {
-    const slides = $$(".hero-slide", hero);
-    const dots = $$("[data-hero-dot]", hero);
+  const heroVideo = $("[data-hero-video]");
+  if (hero && heroVideo) {
     const pauseBtn = $("[data-hero-pause]", hero);
     const pauseUse = $("use", pauseBtn);
-    let index = 0;
-    let timer = 0;
     let userPaused = reduceMotion;
-    let hovering = false;
+    let onScreen = true;
 
-    const show = (i) => {
-      index = (i + slides.length) % slides.length;
-      slides.forEach((s, k) => {
-        const on = k === index;
-        s.classList.toggle("is-active", on);
-        if (on) s.removeAttribute("aria-hidden");
-        else s.setAttribute("aria-hidden", "true");
-        $$("img[loading=lazy]", s).forEach((img) => on && img.removeAttribute("loading"));
-      });
-      dots.forEach((d, k) => d.setAttribute("aria-current", String(k === index)));
-    };
-    const stop = () => window.clearInterval(timer);
-    const start = () => {
-      stop();
-      if (userPaused || hovering || document.hidden) return;
-      timer = window.setInterval(() => show(index + 1), 6000);
-    };
-    const setPaused = (p) => {
-      userPaused = p;
-      pauseBtn.dataset.paused = String(p);
-      pauseBtn.setAttribute("aria-label", p ? "Play slideshow" : "Pause slideshow");
-      pauseUse.setAttribute("href", p ? "#i-play" : "#i-pause");
-      start();
-    };
-
-    dots.forEach((d, k) =>
-      d.addEventListener("click", () => {
-        show(k);
-        start();
-      })
-    );
-    pauseBtn.addEventListener("click", () => setPaused(!userPaused));
-    hero.addEventListener("mouseenter", () => ((hovering = true), stop()));
-    hero.addEventListener("mouseleave", () => ((hovering = false), start()));
-    hero.addEventListener("focusin", () => ((hovering = true), stop()));
-    hero.addEventListener("focusout", (e) => {
-      if (!hero.contains(e.relatedTarget)) {
-        hovering = false;
-        start();
+    const sync = () => {
+      pauseBtn.dataset.paused = String(userPaused);
+      pauseBtn.setAttribute("aria-label", userPaused ? "Play video" : "Pause video");
+      pauseUse.setAttribute("href", userPaused ? "#i-play" : "#i-pause");
+      if (userPaused || !onScreen || document.hidden) heroVideo.pause();
+      else {
+        const p = heroVideo.play();
+        if (p && p.catch) p.catch(() => {});
       }
+    };
+
+    if (reduceMotion) heroVideo.removeAttribute("autoplay");
+    pauseBtn.addEventListener("click", () => {
+      userPaused = !userPaused;
+      sync();
     });
-    document.addEventListener("visibilitychange", start);
-    show(0);
-    setPaused(userPaused);
+    document.addEventListener("visibilitychange", sync);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        sync();
+      }).observe(hero);
+    }
+    sync();
   }
 
   /* ---------- Product gallery ---------- */

@@ -47,10 +47,11 @@ Self-hosted in `fonts/` (SIL Open Font License).
 - Gutter: `clamp(16px, 3vw, 40px)`. Content max width 1280px (product) and 1400px (sections).
 - Header 60px (56px on phones), sticky, centred wordmark, menu left, icons right.
   A second 44px row holds the section links; "New" is red and bold.
-- Hero: full width, the photo centred over a blurred copy of itself, caption and
-  "Shop now" bottom left, slide dots and a pause button bottom right, a round
-  chevron button on the bottom edge. Slides change every 6 seconds; hover, focus,
-  the pause button and reduced-motion all stop it.
+- Hero: full-width looping modelling video (muted, no sound track), caption and
+  "Shop now" bottom left, a pause/play button bottom right, a round chevron
+  button on the bottom edge. Phones get a centre-cropped 3:4 version. The video
+  pauses off screen, in a hidden tab and under reduced motion (the poster frame
+  shows instead).
 - Product: gallery 1.3fr, details 1fr, details column sticky on desktop. One
   column on phones.
 - Sections: 64px vertical padding (48px on phones), hairline between them.
@@ -79,6 +80,6 @@ bag count badge. No shadows except the hero photo and the hero chevron.
 
 ## Motion
 
-Hero cross-fade 0.9s, drawers 0.35s, hover states 0.2s, card image zoom 3% over
-0.8s. All of it drops to zero under `prefers-reduced-motion`, and the hero starts
-paused.
+Hero video loop, drawers 0.35s, hover states 0.2s, card image zoom 3% over
+0.8s. All of it drops to zero under `prefers-reduced-motion`, and the hero video
+stays paused on its first frame.
