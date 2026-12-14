@@ -20,7 +20,7 @@
   maxQty     أقصى عدد قطع من كل مقاس في الطلب الواحد.
 */
 window.DENVER = {
-  whatsapp: "",
+  whatsapp: "201229091724",
   phone: "",
   instagram: "",
   email: "",

@@ -32,7 +32,10 @@
     waNumber ? `https://wa.me/${waNumber}${text ? `?text=${encodeURIComponent(text)}` : ""}` : "";
 
   const contacts = {
-    whatsapp: { href: waLink(""), value: C.phone || (waNumber ? `+${waNumber}` : "") },
+    whatsapp: {
+      href: waLink(""),
+      value: C.phone || waNumber.replace(/^20(1\d{2})(\d{3})(\d{4})$/, "+20 $1 $2 $3").replace(/^(?=\d)/, "+"),
+    },
     phone: { href: phoneDigits ? `tel:${phoneDigits}` : "", value: C.phone },
     instagram: { href: igHandle ? `https://instagram.com/${igHandle}` : "", value: igHandle ? `@${igHandle}` : "" },
     email: { href: C.email ? `mailto:${C.email}` : "", value: C.email },
