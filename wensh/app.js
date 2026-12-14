@@ -2,7 +2,7 @@
   "use strict";
 
   const C = Object.assign(
-    { whatsapp: "", phone: "", instagram: "", email: "", price: 690, currency: "LE", maxQty: 5 },
+    { whatsapp: "", phone: "", instagram: "", email: "", instapay: "", wallet: "", price: 690, currency: "LE", maxQty: 5 },
     window.DENVER || {}
   );
   const PRODUCT = "DENVER Baggy Sweatpant - Heather Grey";
@@ -50,6 +50,37 @@
     const v = $("[data-contact-value]", el);
     if (v && c.value) v.textContent = c.value;
   });
+
+  /* ---------- Payment methods (from config.js) ---------- */
+  // Cash on delivery is always on; InstaPay and the wallet show only when config.js fills them.
+  const instapay = String(C.instapay || "").trim();
+  let walletNum = toLatinDigits(C.wallet).replace(/\D/g, "");
+  if (/^20\d{10}$/.test(walletNum)) walletNum = `0${walletNum.slice(2)}`;
+  const PAY = {
+    cod: { on: true, label: "Cash on delivery", short: "Cash", long: "cash on delivery" },
+    instapay: { on: Boolean(instapay), label: "InstaPay", short: "InstaPay", long: "InstaPay", to: instapay, show: instapay },
+    wallet: {
+      on: /^01[0125]\d{8}$/.test(walletNum),
+      label: "Mobile wallet",
+      short: "wallet",
+      long: "mobile wallet",
+      to: walletNum,
+      show: walletNum.replace(/^(\d{4})(\d{3})(\d{4})$/, "$1 $2 $3"),
+    },
+  };
+  const payMethods = Object.keys(PAY).filter((k) => PAY[k].on);
+  const joinOr = (list) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} or ${list[list.length - 1]}`);
+
+  $$("[data-pay-list]").forEach((el) => {
+    const variant = el.dataset.payList;
+    el.textContent =
+      payMethods.length === 1
+        ? variant === "long" ? "cash on delivery" : "Cash on delivery"
+        : joinOr(payMethods.map((k) => PAY[k][variant]));
+  });
+  $$("[data-pay-method]").forEach((el) => (el.hidden = !PAY[el.dataset.payMethod].on));
+  $$("[data-pay-value]").forEach((el) => (el.textContent = PAY[el.dataset.payValue].show || ""));
+  if (payMethods.length === 1) $("[data-pay]").hidden = true;
 
   $$("[data-wa-size]").forEach((a) => {
     const href = waLink(`Hi DENVER, I need help choosing a size for the ${PRODUCT}.\nHeight: \nWeight: `);
@@ -408,13 +439,73 @@
     el.addEventListener("blur", () => attempted && showFieldError(key, check(el.value)));
   });
 
+  /* Payment choice in the checkout */
+  const payInputs = $$('input[name="payment"]');
+  const payChoice = () => {
+    const picked = payInputs.find((i) => i.checked);
+    return picked && PAY[picked.value].on ? picked.value : "cod";
+  };
+  const syncPay = () => {
+    const cur = payChoice();
+    $$("[data-pay-method]").forEach((el) => {
+      const on = el.dataset.payMethod === cur;
+      el.classList.toggle("is-selected", on);
+      const detail = $("[data-pay-detail]", el);
+      if (detail) detail.hidden = !on;
+    });
+    $("[data-pay-summary]").textContent = PAY[cur].label;
+  };
+  payInputs.forEach((i) => i.addEventListener("change", syncPay));
+  syncPay();
+
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {}
+      ta.remove();
+      return ok;
+    }
+  };
+
+  $$("[data-copy]").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      const m = PAY[btn.dataset.copy];
+      const ok = await copyText(m.to);
+      btn.focus({ preventScroll: true });
+      const text = $("span", btn);
+      text.textContent = ok ? "Copied" : "Select to copy";
+      btn.classList.toggle("is-done", ok);
+      announce(ok ? `Copied ${m.show}` : `Couldn’t copy. Select ${m.show} and copy it.`);
+      window.clearTimeout(btn.copyTimer);
+      btn.copyTimer = window.setTimeout(() => {
+        text.textContent = "Copy";
+        btn.classList.remove("is-done");
+      }, 2200);
+    })
+  );
+
   const buildMessage = () => {
     const notes = $("#f-notes").value.trim();
+    const payKey = payChoice();
+    const pay = PAY[payKey];
     const lines = ["New order from DENVER", "", PRODUCT];
     bag.forEach((l) => lines.push(`- Size ${l.size} x ${l.qty} = ${money(l.qty * C.price)}`));
     lines.push(
       `Subtotal: ${money(subtotal())} (shipping not included)`,
-      "Payment: Cash on delivery",
+      payKey === "cod"
+        ? "Payment: Cash on delivery"
+        : `Payment: ${pay.label} to ${pay.show}. I’ll transfer once you confirm the total with shipping.`,
       "",
       `Name: ${fields.name.el.value.trim()}`,
       `Mobile: ${toLatinDigits(fields.phone.el.value).trim()}`,
@@ -465,9 +556,14 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
+    const pay = PAY[payChoice()];
+    const next =
+      payChoice() === "cod"
+        ? ""
+        : ` We’ll reply with your total, then transfer it to ${pay.show} and send us the screenshot.`;
     setStatus(
       "ok",
-      `Almost done. Press “Send” in WhatsApp to place your order. If WhatsApp didn’t open, <a href="${href}" target="_blank" rel="noopener">tap here</a>.`
+      `Almost done. Press “Send” in WhatsApp to place your order.${next} If WhatsApp didn’t open, <a href="${href}" target="_blank" rel="noopener">tap here</a>.`
     );
   });
 

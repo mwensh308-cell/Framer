@@ -79,6 +79,13 @@ the thread dot and the bag count badge. No shadows (the thread dot has a thin sa
   hero link (sand on phones).
 - **Size boxes**: 48 × 44px, `--surface`, `--line` border; selected gets a 2px ink
   border. Red border on all boxes when the shopper skips the size.
+- **Payment cards** (checkout): full-width square cards, `--surface` with a
+  `--line` border, line icon left, bold name and muted 12px line, round radio dot
+  right. The picked card gets the same 2px ink border as a size box. InstaPay and
+  wallet cards open a panel with the address or number in a sand box, a solid
+  black "Copy" button (turns `--ok` green with "Copied") and three short steps.
+  A method left empty in `config.js` is hidden, and the payment copy across the
+  page lists only the methods that are on.
 - **Accordion**: `<details>` with an uppercase title and a plus that turns into a cross.
 - **Facts table / spec list**: label left, value right, hairline under each row.
 - **Cards**: image tile, bold 13px name and muted 13px line, centred.
