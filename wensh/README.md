@@ -1,8 +1,8 @@
-# wensh: متجر Nike Wide Leg Sweatpants (إنجليزي)
+# DENVER: متجر Baggy Sweatpant (إنجليزي)
 
 موقع صفحة واحدة بالإنجليزي (HTML و CSS و JavaScript من غير أي build). افتح `index.html` في المتصفح.
-الشكل ماشي على ستايل atypicalstudios.co (اللوجو في النص، خلفية رمادي فاتح، مربعات المقاسات، زراير سودا)،
-من غير ما ناخد اللوجو أو الكلام أو الصور بتوعهم.
+الهوية كلها من **DENVER Brand Website Kit v1.0**: اللوجو، الألوان (Washed Black و Olive و Sand و Stone)،
+وخط Inter Display Black Italic للعناوين الكبيرة.
 
 ## قبل ما تنشره
 
@@ -11,8 +11,10 @@
    لحد ما تكتبهم، الموقع بيكتب "Coming soon" ويخفي أيقوناتهم من الهيدر، ومش بيبعت طلبات لأي رقم.
 2. لو السعر اتغيّر: غيّره في `config.js` (كل الأسعار والإجمالي بتتحسب منه)، وكمان في `index.html`
    في سطر `LE 690.00` وفي الـ JSON-LD اللي فوق (عشان جوجل).
-3. لو ربطت دومين خاص بيك، غيّر `wensh-mocha.vercel.app` في `index.html` (في `og:image` و`og:url` و`canonical` والـ JSON-LD)
+3. لو ربطت دومين خاص بيك، غيّر `denver-eg.vercel.app` في `index.html` (في `og:image` و`og:url` و`canonical` والـ JSON-LD)
    للدومين الجديد عشان صورة المعاينة تظهر صح لما حد يشارك اللينك.
+4. الصور الحالية صور تصوّرية (concept). الكيت نفسه بيقول تبدّلها بصور البضاعة الحقيقية قبل الإطلاق.
+   بدّل الملفات في `images/` بنفس الأسماء والمقاسات (المعرض 3:5 بالطول، والتفاصيل 3:2).
 
 ## الطلبات
 
@@ -24,16 +26,18 @@
 
 ## النشر
 
-الموقع منشور على Vercel: https://wensh-mocha.vercel.app
-عشان تنشر تعديل جديد، من جوه فولدر `wensh` شغّل `vercel deploy --prod`.
+الموقع منشور على Vercel: https://denver-eg.vercel.app (واللينك القديم https://wensh-mocha.vercel.app لسه شغال)
+عشان تنشر تعديل جديد، من جوه الفولدر ده شغّل `vercel deploy --prod`.
 أي استضافة ملفات ثابتة تانية تنفع برضه (Netlify أو GitHub Pages).
 
 ## الملفات
 
-- `index.html`: الصفحة
+- `index.html`: الصفحة، وفيها اللوجو (الكلمة وحرف D) كـ SVG جوه الصفحة
 - `styles.css`: الشكل، والألوان والمقاسات متعرّفة فوق كمتغيرات (`DESIGN.md` بيشرحها)
-- `app.js`: فيديو الهيرو، معرض الصور، المقاسات، الشنطة، فورم الطلب، روابط التواصل
-- `config.js`: بيانات المتجر
-- `images/`: صورك بعد ضغطها ومقاس 3:4، و`og.jpg` للمشاركة
-- `media/`: فيديو الموديلنج اللي فوق (`hero.mp4` للكمبيوتر، `hero-mobile.mp4` للموبايل، و`hero-poster.jpg` أول كادر منه)
-- `fonts/`: Inter و Playfair Display (رخصة SIL Open Font License)
+- `app.js`: معرض الصور، المقاسات، الشنطة، فورم الطلب، روابط التواصل
+- `config.js`: بيانات المتجر (`window.DENVER`)
+- `images/`: صور المعرض (`01-look` لحد `06-tag`)، صور التفاصيل (`d-embroidery` و`d-label` و`d-tab` و`d-hangtag`)،
+  صور الهيرو (`hero-desktop` و`hero-mobile`)، و`og.jpg` للمشاركة
+- `brand/`: ملفات اللوجو الأصلية من الكيت (SVG): الكلمة أسود/كريمي/زيتي، حرف D، والبادج
+- `favicon.svg` و`images/icon-512.png`: أيقونة التاب والموبايل (D على أسود)
+- `fonts/`: Inter عادي و Inter Black Italic (رخصة SIL Open Font License)

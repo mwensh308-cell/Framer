@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <title>DENVER secondary utility badge</title>
+  <rect x="16" y="16" width="1168" height="528" rx="8" fill="#62664B" stroke="#B3A68F" stroke-width="14"/>
+  <rect x="38" y="38" width="1124" height="484" rx="4" fill="none" stroke="#B3A68F" stroke-width="3" opacity=".7"/>
+  <g transform="translate(240 75) scale(1.0 1.0)"><path d="M655 0C1114 0 1377 292 1452 744C1527 1197 1252 1490 792 1490H240L-7 0ZM466 344 599 1146H733C984 1146 1077 1017 1032 744C987 473 855 344 612 344Z" transform="translate(80.000,136.800) scale(0.067706,-0.067706)"/><path d="M-7 0H1147L1205 352H467L504 574H1185L1241 914H560L597 1138H1335L1393 1490H240Z" transform="translate(176.211,136.800) scale(0.067706,-0.067706)"/><path d="M-7 0H409L499 544C509 604 528 721 546 855C595 726 642 611 673 544L921 0H1345L1592 1490H1176L1085 944C1074 873 1055 751 1038 630C998 738 955 849 930 905L664 1490H240Z" transform="translate(261.115,136.800) scale(0.067706,-0.067706)"/><path d="M412 0H964L1695 1490H1231L969 912C892 738 817 565 743 391C725 565 706 738 682 912L605 1490H159Z" transform="translate(361.185,136.800) scale(0.067706,-0.067706)"/><path d="M-7 0H1147L1205 352H467L504 574H1185L1241 914H560L597 1138H1335L1393 1490H240Z" transform="translate(462.812,136.800) scale(0.067706,-0.067706)"/><path d="M-7 0H409L486 466H679L825 0H1249L1068 555C1228 641 1335 785 1366 970C1418 1289 1228 1490 873 1490H240ZM540 788 600 1152H786C911 1152 978 1079 960 970C942 861 850 788 725 788Z" transform="translate(547.716,136.800) scale(0.067706,-0.067706)"/></g>
+  <g fill="none" stroke="#E9E4D9" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M310 390 L430 265 L505 340 L610 220 L730 360 L790 300 L900 390"/>
+    <path d="M430 265 L456 294 M610 220 L640 259 M790 300 L820 330"/>
+    <path d="M275 420 H925" opacity=".75" stroke-width="6"/>
+  </g>
+  <text x="600" y="478" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="7" fill="#E9E4D9">BAGGY GOODS / DAILY MOVEMENT</text>
+</svg>

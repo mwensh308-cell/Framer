@@ -3,11 +3,11 @@
 
   const C = Object.assign(
     { whatsapp: "", phone: "", instagram: "", email: "", price: 690, currency: "LE", maxQty: 5 },
-    window.WENSH || {}
+    window.DENVER || {}
   );
-  const PRODUCT = "Nike Wide Leg Sweatpants - Light Grey";
-  const THUMB = "images/01-flatlay-thumb.jpg";
-  const STORE_KEY = "wensh-bag";
+  const PRODUCT = "DENVER Baggy Sweatpant - Heather Grey";
+  const THUMB = "images/02-front-thumb.jpg";
+  const STORE_KEY = "denver-bag";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r = document) => r.querySelector(s);
@@ -52,7 +52,7 @@
   });
 
   $$("[data-wa-size]").forEach((a) => {
-    const href = waLink(`Hi wensh, I need help choosing a size for the ${PRODUCT}.\nHeight: \nWeight: `);
+    const href = waLink(`Hi DENVER, I need help choosing a size for the ${PRODUCT}.\nHeight: \nWeight: `);
     if (href) {
       a.href = href;
       a.target = "_blank";
@@ -68,41 +68,6 @@
   const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 4);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  /* ---------- Hero video ---------- */
-  const hero = $("[data-hero]");
-  const heroVideo = $("[data-hero-video]");
-  if (hero && heroVideo) {
-    const pauseBtn = $("[data-hero-pause]", hero);
-    const pauseUse = $("use", pauseBtn);
-    let userPaused = reduceMotion;
-    let onScreen = true;
-
-    const sync = () => {
-      pauseBtn.dataset.paused = String(userPaused);
-      pauseBtn.setAttribute("aria-label", userPaused ? "Play video" : "Pause video");
-      pauseUse.setAttribute("href", userPaused ? "#i-play" : "#i-pause");
-      if (userPaused || !onScreen || document.hidden) heroVideo.pause();
-      else {
-        const p = heroVideo.play();
-        if (p && p.catch) p.catch(() => {});
-      }
-    };
-
-    if (reduceMotion) heroVideo.removeAttribute("autoplay");
-    pauseBtn.addEventListener("click", () => {
-      userPaused = !userPaused;
-      sync();
-    });
-    document.addEventListener("visibilitychange", sync);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => {
-        onScreen = entry.isIntersecting;
-        sync();
-      }).observe(hero);
-    }
-    sync();
-  }
 
   /* ---------- Product gallery ---------- */
   const gallery = $("[data-gallery]");
@@ -237,7 +202,7 @@
     bag.forEach((line) => {
       const li = document.createElement("li");
       li.innerHTML = `
-        <div class="line-img"><img src="${THUMB}" width="240" height="320" alt=""></div>
+        <div class="line-img"><img src="${THUMB}" width="168" height="280" alt=""></div>
         <div>
           <p class="line-name">${PRODUCT}</p>
           <p class="line-meta">Size: ${line.size}</p>
@@ -445,7 +410,7 @@
 
   const buildMessage = () => {
     const notes = $("#f-notes").value.trim();
-    const lines = ["New order from wensh", "", PRODUCT];
+    const lines = ["New order from DENVER", "", PRODUCT];
     bag.forEach((l) => lines.push(`- Size ${l.size} x ${l.qty} = ${money(l.qty * C.price)}`));
     lines.push(
       `Subtotal: ${money(subtotal())} (shipping not included)`,
@@ -518,6 +483,7 @@
   });
 
   /* ---------- Sticky add to bag on phones ---------- */
+  const hero = $(".hero");
   const sticky = $("[data-sticky]");
   const seen = { hero: true, buy: false, footer: false };
   function updateSticky() {
