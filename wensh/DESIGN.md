@@ -53,9 +53,12 @@ Self-hosted in `fonts/` (SIL Open Font License).
 - Gutter: `clamp(16px, 3vw, 40px)`. Content max width 1280px.
 - Olive announcement bar, then a 60px black header (56px on phones): nav links
   left on desktop (menu button on smaller screens), wordmark centred, icons right.
-- Hero: kit campaign photo, full width. Desktop caption is black text centred
-  vertically on the left over the sky; phones get a dark bottom gradient and
-  sand text.
+- Hero: from 721px up, a split. The headline sits on the sand page on the left
+  (5fr) and a looping lookbook video fills the right (7fr; 1fr / 1fr below
+  1024px). Desktop plays `media/hero.mp4`, two 3:5 panels side by side whose
+  shots change 2s apart; tablets and phones play `media/hero-mobile.mp4`, one
+  panel. On phones the video is full bleed with a dark bottom gradient and sand
+  text. The poster photo shows until the video plays, then the video fades in.
 - Product: on desktop the gallery is a 2-column grid of 3:5 photos and the
   details column is sticky. On smaller screens it is a swipe gallery with arrows,
   a counter and 6 thumbnails.
@@ -66,8 +69,8 @@ Self-hosted in `fonts/` (SIL Open Font License).
 
 ## Shape and depth
 
-Square corners everywhere except round gallery arrows, the thread dot and the
-bag count badge. No shadows (the thread dot has a thin sand ring).
+Square corners everywhere except round gallery arrows, the hero pause button,
+the thread dot and the bag count badge. No shadows (the thread dot has a thin sand ring).
 
 ## Components
 
@@ -87,5 +90,9 @@ bag count badge. No shadows (the thread dot has a thin sand ring).
 
 ## Motion
 
-Drawers 0.35s, hover states 0.2s, card image zoom 3% over 0.8s. All of it drops
-to zero under `prefers-reduced-motion`.
+- Hero video: built from the product photos with slow zooms and pans and 0.7–0.9s
+  crossfades, in a seamless loop (12s desktop, 14s phones). It pauses off
+  screen and in a hidden tab, has a round pause/play button, and is not loaded
+  at all under `prefers-reduced-motion`. In that case the poster photo stays.
+- Drawers 0.35s, hover states 0.2s, card image zoom 3% over 0.8s. All of it
+  drops to zero under `prefers-reduced-motion`.

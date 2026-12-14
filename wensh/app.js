@@ -482,8 +482,56 @@
     target.focus({ preventScroll: true });
   });
 
+  /* ---------- Hero video ---------- */
+  // The poster photo shows first; the lookbook loop fades in over it once it plays.
+  // No video under reduced motion. Paused off screen, in a hidden tab, or by the button.
+  const hero = $("[data-hero]");
+  const heroVideo = $("[data-hero-video]");
+  const pauseBtn = $("[data-hero-pause]");
+  if (hero && heroVideo && !reduceMotion) {
+    const phone = window.matchMedia("(max-width: 1023px)");
+    const pick = () => (phone.matches ? heroVideo.dataset.srcMobile : heroVideo.dataset.src);
+    let userPaused = false;
+    let onScreen = true;
+
+    heroVideo.src = pick();
+    heroVideo.preload = "auto";
+    if (pauseBtn) pauseBtn.hidden = false;
+
+    const sync = () => {
+      if (userPaused || !onScreen || document.hidden) {
+        heroVideo.pause();
+      } else {
+        const p = heroVideo.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+      if (pauseBtn) {
+        pauseBtn.dataset.paused = String(userPaused);
+        pauseBtn.setAttribute("aria-label", userPaused ? "Play video" : "Pause video");
+        $("use", pauseBtn).setAttribute("href", userPaused ? "#i-play" : "#i-pause");
+      }
+    };
+    heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-playing"));
+    pauseBtn?.addEventListener("click", () => {
+      userPaused = !userPaused;
+      sync();
+    });
+    document.addEventListener("visibilitychange", sync);
+    phone.addEventListener?.("change", () => {
+      heroVideo.classList.remove("is-playing");
+      heroVideo.src = pick();
+      sync();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        sync();
+      }).observe(hero);
+    }
+    sync();
+  }
+
   /* ---------- Sticky add to bag on phones ---------- */
-  const hero = $(".hero");
   const sticky = $("[data-sticky]");
   const seen = { hero: true, buy: false, footer: false };
   function updateSticky() {

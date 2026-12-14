@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>DENVER · Baggy Sweatpant, Heather Grey</title>
-  <meta name="claude:search" content="DENVER: online store for baggy sweatpants, in English. Opens on a campaign photo with a black italic headline, then a photo gallery of grey baggy sweatpants with an olive embroidered DENVER wordmark, pick a size and quantity, add to a bag and check out by sending the order as a WhatsApp message. Earth palette of sand, washed black and olive, Inter Black Italic headlines. Also: streetwear brand site, product page, clothing shop.">
+  <meta name="claude:search" content="DENVER: online store for baggy sweatpants, in English. Opens on a looping lookbook video of the sweatpants beside a black italic headline, then a photo gallery of grey baggy sweatpants with an olive embroidered DENVER wordmark, pick a size and quantity, add to a bag and check out by sending the order as a WhatsApp message. Earth palette of sand, washed black and olive, Inter Black Italic headlines. Also: streetwear brand site, product page, clothing shop.">
   <meta name="description" content="DENVER Baggy Sweatpant in heather grey, with an olive embroidered DENVER wordmark on the front. Sizes M to 2X. Cash on delivery across Egypt.">
   <meta name="theme-color" content="#171717">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -61,6 +61,8 @@
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -101,17 +103,22 @@
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <picture>
-        <source media="(max-width: 720px)" srcset="images/hero-mobile.jpg" width="1080" height="1240">
-        <img class="hero-img" src="images/hero-desktop.jpg" width="2100" height="1000" alt="A model in an oversized black sweatshirt and baggy black pants standing on concrete steps" fetchpriority="high">
-      </picture>
-      <div class="hero-shade" aria-hidden="true"></div>
+    <section class="hero" aria-labelledby="hero-title" data-hero>
       <div class="hero-caption">
         <p class="hero-kicker">DENVER · Baggy goods</p>
         <h2 class="hero-title display" id="hero-title">Baggy pants.<br>Built for movement.</h2>
         <p class="hero-sub">Relaxed silhouettes. Everyday essentials. Made to move.</p>
         <a class="hero-link" href="#product">Shop the collection <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hero-media">
+        <picture>
+          <source media="(max-width: 1023px)" srcset="images/hero-poster-mobile.jpg" width="600" height="1000">
+          <img class="hero-img" src="images/hero-poster.jpg" width="1208" height="1000" alt="A model in the heather grey DENVER hoodie and baggy sweatpant, next to a close-up of the olive embroidered wordmark" fetchpriority="high">
+        </picture>
+        <video class="hero-video" data-hero-video muted loop playsinline preload="none" aria-hidden="true"
+          data-src="media/hero.mp4" data-src-mobile="media/hero-mobile.mp4"></video>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <button class="hero-pause" type="button" data-hero-pause aria-label="Pause video" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
       </div>
     </section>
 
