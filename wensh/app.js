@@ -2,7 +2,7 @@
   "use strict";
 
   const C = Object.assign(
-    { whatsapp: "", phone: "", instagram: "", email: "", instapay: "", wallet: "", price: 690, currency: "LE", maxQty: 5 },
+    { whatsapp: "", phone: "", instagram: "", email: "", card: false, instapay: "", wallet: "", price: 690, currency: "LE", maxQty: 5 },
     window.DENVER || {}
   );
   const PRODUCT = "DENVER Baggy Sweatpant - Heather Grey";
@@ -55,12 +55,14 @@
   });
 
   /* ---------- Payment methods (from config.js) ---------- */
-  // Cash on delivery is always on; InstaPay and the wallet show only when config.js fills them.
+  // Cash on delivery is always on. Card shows when config.js sets card: true;
+  // InstaPay and the wallet show only when config.js fills them.
   const instapay = String(C.instapay || "").trim();
   let walletNum = toLatinDigits(C.wallet).replace(/\D/g, "");
   if (/^20\d{10}$/.test(walletNum)) walletNum = `0${walletNum.slice(2)}`;
   const PAY = {
     cod: { on: true, label: "Cash on delivery", short: "Cash", long: "cash on delivery" },
+    card: { on: C.card === true, label: "Card (payment link)", short: "card", long: "card" },
     instapay: { on: Boolean(instapay), label: "InstaPay", short: "InstaPay", long: "InstaPay", to: instapay, show: instapay },
     wallet: {
       on: /^01[0125]\d{8}$/.test(walletNum),
@@ -508,7 +510,9 @@
       `Subtotal: ${money(subtotal())} (shipping not included)`,
       payKey === "cod"
         ? "Payment: Cash on delivery"
-        : `Payment: ${pay.label} to ${pay.show}. I’ll transfer once you confirm the total with shipping.`,
+        : payKey === "card"
+          ? "Payment: Visa/Mastercard. Please send me a card payment link with the total."
+          : `Payment: ${pay.label} to ${pay.show}. I’ll transfer once you confirm the total with shipping.`,
       "",
       `Name: ${fields.name.el.value.trim()}`,
       `Mobile: ${toLatinDigits(fields.phone.el.value).trim()}`,
@@ -563,7 +567,9 @@
     const next =
       payChoice() === "cod"
         ? ""
-        : ` We’ll reply with your total, then transfer it to ${pay.show} and send us the screenshot.`;
+        : payChoice() === "card"
+          ? " We’ll reply with your total and a secure card payment link."
+          : ` We’ll reply with your total, then transfer it to ${pay.show} and send us the screenshot.`;
     setStatus(
       "ok",
       `Almost done. Press “Send” in WhatsApp to place your order.${next} If WhatsApp didn’t open, <a href="${href}" target="_blank" rel="noopener">tap here</a>.`

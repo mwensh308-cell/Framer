@@ -81,7 +81,8 @@ the thread dot and the bag count badge. No shadows (the thread dot has a thin sa
   border. Red border on all boxes when the shopper skips the size.
 - **Payment cards** (checkout): full-width square cards, `--surface` with a
   `--line` border, line icon left, bold name and muted 12px line, round radio dot
-  right. The picked card gets the same 2px ink border as a size box. InstaPay and
+  right. The picked card gets the same 2px ink border as a size box. The card
+  (Visa or Mastercard) option opens three short steps only. InstaPay and
   wallet cards open a panel with the address or number in a sand box, a solid
   black "Copy" button (turns `--ok` green with "Copied") and three short steps.
   A method left empty in `config.js` is hidden, and the payment copy across the
