@@ -1,1 +1,20 @@
-{"redirects":[{"source":"/cv","destination":"/","permanent":true},{"source":"/cv/:path*","destination":"/:path*","permanent":true}]}
+{
+  "redirects": [
+    {
+      "source": "/cv",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/cv/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/cv.pdf",
+      "destination": "/assets/Mostafa-Nasser-CV.pdf"
+    }
+  ]
+}
